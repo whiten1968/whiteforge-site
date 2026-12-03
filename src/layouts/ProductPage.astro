@@ -14,9 +14,23 @@ else if (p.channel === 'both') primary = { href: p.checkout, label: p.price ? `B
 else if (p.channel === 'appstore') primary = { href: p.appStore, label: 'View on the App Store' };
 
 const desc = `${p.name} — ${p.tagline} ${p.description}`.slice(0, 180);
+
+// Structured data (SoftwareApplication). Only include an Offer when we have a real price.
+const priceNum = p.price ? Number(String(p.price).replace(/[^0-9.]/g, '')) : null;
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: p.name,
+  description: p.description,
+  operatingSystem: (p.platforms || []).join(', '),
+  applicationCategory: 'UtilitiesApplication',
+  publisher: { '@type': 'Organization', name: 'Whiteforge Technologies Ltd' },
+  ...(priceNum != null ? { offers: { '@type': 'Offer', price: priceNum, priceCurrency: 'GBP' } } : {}),
+};
 ---
 <BaseLayout title={p.name} description={desc} path={`/${p.slug}/`} ogImage={p.icon}>
   <article class="pp">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonld)} is:inline></script>
     <!-- HERO -->
     <section class="pp-hero">
       <div class="wrap pp-hero__grid">
