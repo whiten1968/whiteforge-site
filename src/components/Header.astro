@@ -1,9 +1,10 @@
 ---
 import Seal from './Seal.astro';
 const links = [
-  { href: '/#products', label: 'Products' },
-  { href: '/opening-research-studio/', label: 'Opening Research Studio' },
-  { href: '/#privacy-first', label: 'Privacy' },
+  { href: '/#software', label: 'Software' },
+  { href: '/#media', label: 'Media' },
+  { href: '/#publishing', label: 'Publishing' },
+  { href: '/#whiteforge', label: 'About' },
 ];
 ---
 <header class="hdr">
@@ -33,9 +34,9 @@ const links = [
   .nav a { font-size: 0.95rem; color: var(--ink-2); transition: color 0.2s; }
   .nav a:hover { color: var(--ink); }
   .nav__cta { color: var(--ink) !important; font-weight: 500; }
-  /* Hide the longer links on small screens; Products + Support remain */
+  /* On small screens keep Software + Support; collapse the rest */
   @media (max-width: 720px) {
-    .nav a:nth-child(2) { display: none; }
+    .nav a:not(:first-child):not(.nav__cta) { display: none; }
     .brand__name { font-size: 0.9rem; letter-spacing: 0.1em; }
     .nav { gap: 1.1rem; }
   }
