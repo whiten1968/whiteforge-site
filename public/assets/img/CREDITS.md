@@ -1,32 +1,31 @@
-# Homepage image library — sources & licences
+# Homepage image library — sources, provenance & licences
 
-All imagery is either **genuine Whiteforge product material** or **CC0 (public domain)** — no AI-generated
-chessboards/positions, no fabricated interfaces. Chess imagery is real photography or diagrams rendered
-from valid games (PGN).
+All imagery is **genuine Whiteforge product/media material** or **authentic, provenance-verified
+photography** from established libraries. No AI-generated chessboards/positions, no fabricated interfaces.
+Chess imagery is real photography or diagrams rendered from valid games (PGN).
 
-| File | Source | Licence |
-|---|---|---|
-| `hero-chess.webp` | StockSnap (via Openverse) — wooden chess pieces, shallow DoF | **CC0** (commercial OK, no attribution required) |
-| `ors-research.webp` | **Genuine ORS screenshot** — King's Indian Defence (Bayonet Attack) study | Whiteforge product |
-| `ors-desktop.webp` | **Genuine ORS screenshot** — research desktop | Whiteforge product |
-| `ors-annotated.webp` | **Genuine ORS screenshot** — annotated game | Whiteforge product |
-| `ors-reading.webp` | **Genuine ORS screenshot** — reading view | Whiteforge product |
-| `ors-study.webp` | **Genuine ORS export** — study booklet page | Whiteforge product |
-| `chess-replays-still.webp` | **Genuine Chess Replays content** — frame from the Paris Opera 1858 game (Morphy), rendered from PGN | Whiteforge content |
-| `chessshorts-home.webp` | **Genuine Chess Shorts** app screenshot | Whiteforge product |
-| (TG Timer) `/assets/tgtimer-measure.webp` | **Genuine TG Timer** app screenshot | Whiteforge product |
+## Photography (authentic, traceable provenance)
+| File | Subject | Source / provenance | Licence |
+|---|---|---|---|
+| `hero-chess.webp` | Wooden Staunton chess set (correct setup) | Wikimedia Commons — *Chess game Staunton No. 6*, by **Wilfredo Rodríguez (Wilfredor)**, shot on a **Nikon Z 7II** (EXIF) | **CC0** (no attribution required) |
+| `watch-movement.webp` | Mechanical pocket-watch movement (Léon L. Gallet, 1879) | Wikimedia Commons — *Leon l gallet pocket watch movement 1879*, uploader **Time Maven** (en.wikipedia → Commons) | **Public domain** |
 
-## Source files (originals, not in repo)
-- ORS screenshots: `~/Projects/Opening Research Studio/Design/Milestone-1-Screenshots/`
-- ORS study export: `~/Projects/Opening Research Studio/.build/study-portrait.png`
-- Chess Replays still: frame from `~/Projects/chess-shorts/app/Resources/hero.mp4`
-- Rebuild: `scratchpad/raster/img_build.mjs` (sharp) + `ffmpeg` frame grab.
+## Genuine Whiteforge material
+| File | What |
+|---|---|
+| `ors-research.webp`, `ors-annotated.webp`, `ors-reading.webp`, `ors-desktop.webp` | Real **Opening Research Studio** screenshots (Concept 3 UI, correct boards) |
+| `ors-study.webp` | Real **ORS exported study booklet** page |
+| `cr1.webp` / `cr2.webp` / `cr3.webp` | Genuine **Chess Replays** video frames — Ruy Lopez / Najdorf / French Defence (rendered from real games) |
+| `chess-replays-still.webp` | Genuine Chess Replays still — Paris Opera 1858 (Morphy), rendered from PGN |
+| `chessshorts-home.webp` | Genuine **Chess Shorts** app screenshot |
+| (`/assets/tgtimer-*.webp`) | Genuine **TG Timer** app screenshots |
 
-## Genuine gaps (identified — not fabricated)
-- **Chess Replays logo** — not present in any local project. The media section currently uses a genuine
-  Chess Replays video still + the "Chess Replays" name set in the brand type. The real channel logo would
-  replace/accompany it. (One asset I could not locate; needed from the channel.)
-- **Privacy-tools screenshot** — none exists; the Privacy card uses a deliberate typographic/redaction
-  treatment (no fabricated UI).
-- **Watchmaking photography** — none in-project; the Watch card uses a genuine TG Timer screenshot. A CC0
-  watch photo could be added if a lifestyle shot is preferred.
+## Channel links (verified live, 2026-12-03)
+- YouTube `https://www.youtube.com/@chessreplays101` (200) · Instagram `https://www.instagram.com/chessreplays/` (200) · TikTok `https://www.tiktok.com/@chessreplays101` (200). (The `@chessreplays` YouTube handle 404s and is **not** used.)
+
+## Remaining genuine gap
+- **Chess Replays logo** — not present in any local project; the feature uses genuine video thumbnails +
+  the channel name in brand type. The real logo would slot in when available.
+
+## Rebuild
+`scratchpad/raster/*.mjs` (sharp) + `ffmpeg` frame grabs. Commons/Openverse queried via their open APIs.
