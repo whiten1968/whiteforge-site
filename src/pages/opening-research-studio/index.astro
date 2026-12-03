@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DeviceWindow from '../../components/DeviceWindow.astro';
+import Seal from '../../components/Seal.astro';
+import { flagship } from '../../data/products.js';
+const p = flagship;
+---
+<BaseLayout
+  title="Opening Research Studio"
+  description="Opening Research Studio — a research desk for the serious chess student. Curated opening dossiers, a live engine and the Lichess Masters database, your games searchable by position, and spaced-repetition training, synced between iPad and Mac. In development for macOS and iPadOS."
+  path="/opening-research-studio/"
+>
+  <!-- HERO -->
+  <section class="ors-hero">
+    <div class="wrap ors-hero__grid">
+      <div class="ors-hero__text">
+        <p class="eyebrow">Flagship · In development</p>
+        <div class="ors-hero__id">
+          <img src={p.icon} width="96" height="96" alt="" class="ors-hero__icon" />
+          <div>
+            <h1 class="ors-hero__name">Opening Research Studio</h1>
+            <p class="ors-hero__plat">iPadOS &amp; macOS · a <span class="wordmark" style="font-size:0.78rem">WHITE<span class="dot">·</span>FORGE</span> app</p>
+          </div>
+        </div>
+        <p class="ors-hero__tag lede">A research desk for the serious chess student — not just another database.</p>
+        <div class="ors-hero__cta">
+          <span class="badge-soon">Coming soon to the App Store · macOS &amp; iPadOS</span>
+          <a href="mailto:support@whiteforgetech.co.uk?subject=Opening%20Research%20Studio" class="btn btn--ghost">Register your interest</a>
+        </div>
+      </div>
+      <div class="ors-hero__media" data-reveal>
+        <DeviceWindow title="Opening Research Studio — guided tour">
+          <video src={p.video} poster={p.poster} controls preload="none" playsinline width="1280" height="800"></video>
+        </DeviceWindow>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT IT IS -->
+  <section class="ors-sec">
+    <div class="wrap wrap--narrow" data-reveal>
+      <p class="eyebrow">What it is</p>
+      <h2 class="h2">A workspace for studying openings properly.</h2>
+      <p class="ors-lede lede">{p.description}</p>
+    </div>
+  </section>
+
+  <!-- HOW IT'S DIFFERENT -->
+  <section class="ors-sec ors-sec--alt">
+    <div class="wrap">
+      <header class="ors-sec__head" data-reveal>
+        <p class="eyebrow">How it’s different</p>
+        <h2 class="h2">More than a database or an engine.</h2>
+        <p class="lede">Conventional tools give you a move tree or an evaluation. Opening Research Studio is built around how people actually <em>learn</em> an opening.</p>
+      </header>
+      <div class="ors-diff">
+        <div class="ors-diff__item" data-reveal><h3>Explained, from both sides</h3><p>Curated research guides set out the ideas, plans and typical structures of an opening — for White and for Black — not just a list of moves.</p></div>
+        <div class="ors-diff__item" data-reveal><h3>Test it yourself</h3><p>A live engine and the Lichess Masters database are a keystroke away, so you can interrogate any position rather than take a line on faith.</p></div>
+        <div class="ors-diff__item" data-reveal><h3>Your own repertoire</h3><p>Your games are searchable down to the individual position, so study connects to the openings you actually play.</p></div>
+        <div class="ors-diff__item" data-reveal><h3>Made to stick</h3><p>Spaced-repetition training turns what you’ve studied into recall, and print-ready materials let you work away from the screen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKFLOW / CONTENT -->
+  <section class="ors-sec">
+    <div class="wrap ors-two">
+      <div data-reveal>
+        <p class="eyebrow">The workflow</p>
+        <h2 class="h2">Research, test, train, review.</h2>
+        <ul class="ors-list">
+          <li><strong>Research.</strong> Read a curated dossier that explains the opening’s ideas from both sides.</li>
+          <li><strong>Test.</strong> Challenge any position against the engine and the Masters database.</li>
+          <li><strong>Train.</strong> Commit lines and ideas to memory with spaced repetition.</li>
+          <li><strong>Review.</strong> Search your own games by position to see where theory meets practice.</li>
+        </ul>
+      </div>
+      <div data-reveal>
+        <p class="eyebrow">What’s included</p>
+        <h2 class="h2">Curated opening dossiers.</h2>
+        <p class="ors-lede lede">Each dossier is a proper study of one opening — the plans, the key structures and the critical lines — written to be studied, not just scrolled. The library grows over time, and your work syncs privately through your own iCloud between iPad and Mac.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUE / CLOSE -->
+  <section class="ors-close">
+    <div class="wrap wrap--narrow" data-reveal>
+      <Seal size={44} />
+      <h2 class="h2">For players who are serious about study.</h2>
+      <p class="lede">If you want to understand your openings rather than memorise them, Opening Research Studio is built for you. It is in active development for macOS and iPadOS and will launch on the App Store.</p>
+      <p class="ors-close__note">Want to know when it’s ready? <a href="mailto:support@whiteforgetech.co.uk?subject=Opening%20Research%20Studio">Register your interest</a>.</p>
+    </div>
+  </section>
+
+  <style>
+    .ors-hero { padding: clamp(2.5rem,6vw,5rem) 0 clamp(2rem,4vw,3rem); }
+    .ors-hero__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem,5vw,4rem); align-items: center; }
+    .ors-hero__id { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 1.2rem; }
+    .ors-hero__icon { border-radius: 20px; }
+    .ors-hero__name { font-size: clamp(2rem,4.5vw,3rem); line-height: 1.02; }
+    .ors-hero__plat { font-family: var(--font-sans); font-size: 0.85rem; color: var(--ink-2); margin-top: 0.3rem; }
+    .ors-hero__plat .wordmark { color: var(--ink); }
+    .ors-hero__tag { max-width: 36ch; }
+    .ors-hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.6rem; }
+    .badge-soon { font-family: var(--font-sans); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.04em; color: var(--slate); border: 1px solid var(--line-strong); border-radius: 100px; padding: 0.5rem 1rem; }
+    @media (max-width:860px){ .ors-hero__grid { grid-template-columns: 1fr; } .ors-hero__media { order: -1; } }
+
+    .ors-sec { padding: clamp(2.5rem,6vw,5rem) 0; }
+    .ors-sec--alt { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .ors-lede { margin-top: 1rem; }
+    .ors-sec__head { max-width: 50ch; margin-bottom: clamp(1.8rem,4vw,3rem); }
+    .ors-sec__head .lede { margin-top: 0.8rem; }
+    .ors-sec__head em, .ors-two em { font-style: italic; color: var(--slate); }
+    .ors-diff { display: grid; grid-template-columns: repeat(2,1fr); gap: clamp(1.4rem,3vw,2.4rem); }
+    .ors-diff__item h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .ors-diff__item p { color: var(--ink-2); line-height: 1.55; }
+    @media (max-width:680px){ .ors-diff { grid-template-columns: 1fr; } }
+
+    .ors-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem,5vw,4rem); }
+    @media (max-width:760px){ .ors-two { grid-template-columns: 1fr; } }
+    .ors-list { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: 0.9rem; }
+    .ors-list li { position: relative; padding-left: 1.6rem; color: var(--ink-2); line-height: 1.5; }
+    .ors-list li::before { content: "→"; position: absolute; left: 0; color: var(--bronze); }
+    .ors-list strong { color: var(--ink); }
+
+    .ors-close { padding: clamp(3rem,7vw,6rem) 0; text-align: center; background: var(--paper-2); border-top: 1px solid var(--line); }
+    .ors-close .seal { margin: 0 auto 1.2rem; color: var(--ink); }
+    .ors-close h2 { max-width: 20ch; margin: 0 auto 1rem; }
+    .ors-close .lede { max-width: 54ch; margin: 0 auto; }
+    .ors-close__note { margin-top: 1.4rem; color: var(--ink-2); }
+    .ors-close__note a { color: var(--slate); text-decoration: underline; text-underline-offset: 2px; }
+  </style>
+</BaseLayout>

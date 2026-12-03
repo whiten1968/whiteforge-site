@@ -1,0 +1,7 @@
+---
+import ProductPage from '../../layouts/ProductPage.astro';
+import { products } from '../../data/products.js';
+const product = products.find((p) => p.slug === "caliber");
+const legal = ["privacy", "support"];
+---
+<ProductPage product={product} legal={legal} />

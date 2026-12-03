@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Seal from '../components/Seal.astro';
+---
+<BaseLayout title="About" description="Whiteforge Technologies Ltd is an independent British studio building software, specialist media and digital publishing. Crafted with intent." path="/about/">
+  <section class="ab-hero">
+    <div class="wrap wrap--narrow">
+      <Seal size={52} />
+      <p class="eyebrow">About</p>
+      <h1 class="display" style="font-size:var(--step-4)">An independent British studio.</h1>
+      <p class="lede" style="margin-top:1.2rem;max-width:56ch">Whiteforge Technologies Ltd designs and publishes its own work — precise software, specialist media and digital publishing — made thoughtfully, and made to last.</p>
+    </div>
+  </section>
+
+  <section class="ab-sec">
+    <div class="wrap wrap--narrow">
+      <div class="ab-block" data-reveal>
+        <h2 class="h3">What we do</h2>
+        <p>Software is our principal commercial work: watch-timing instruments, chess research tools and document-privacy utilities for Mac, iPhone and iPad. Alongside it, <strong>Chess Replays</strong> is our media channel, and we are developing specialist study material under the Whiteforge imprint.</p>
+      </div>
+      <div class="ab-block" data-reveal>
+        <h2 class="h3">How we work</h2>
+        <p>We build a small number of applications and look after them properly. Where an app processes your files it does so on your device, and we don’t ask you to sign up for things that don’t need an account. The specifics for each product are on its own page.</p>
+      </div>
+      <div class="ab-block" data-reveal>
+        <h2 class="h3">Who we are</h2>
+        <p>Whiteforge Technologies Ltd is a company registered in England &amp; Wales (Company No. 17224707). You can reach us any time at <a href="mailto:hello@whiteforgetech.co.uk">hello@whiteforgetech.co.uk</a>.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .ab-hero{padding:clamp(3rem,7vw,6rem) 0 clamp(1.5rem,3vw,2.5rem)}
+  .ab-hero .seal{color:var(--ink);margin-bottom:1.4rem}
+  .ab-sec{padding:clamp(1rem,3vw,2rem) 0 clamp(3rem,7vw,5rem)}
+  .ab-block{padding:1.6rem 0;border-top:1px solid var(--line)}
+  .ab-block h2{margin-bottom:0.5rem}
+  .ab-block p{color:var(--ink-2);line-height:1.65;max-width:62ch}
+  .ab-block a{color:var(--slate);text-decoration:underline;text-underline-offset:2px}
+</style>

@@ -128,3 +128,21 @@ section{position:relative}
 @media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1!important;transform:none!important;transition:none}}
 
 .rule{height:1px;background:var(--line);border:0;margin:0}
+
+/* Ported legal / support pages (prose) */
+.legal{padding:clamp(2.5rem,6vw,4.5rem) 0}
+.prose{color:var(--ink-2);font-size:1.02rem;line-height:1.7}
+.prose :where(h1,h2,h3){font-family:var(--font-display);color:var(--ink);line-height:1.1;margin:1.8em 0 0.5em}
+.prose h1{font-size:var(--step-3);margin-top:0}
+.prose h2{font-size:var(--step-2)}
+.prose h3{font-size:1.3rem}
+.prose p{margin:0 0 1em}
+.prose a{color:var(--slate);text-decoration:underline;text-underline-offset:2px}
+.prose ul,.prose ol{margin:0 0 1em;padding-left:1.3em}
+.prose li{margin:0.3em 0}
+.prose strong{color:var(--ink)}
+.prose :where(img,.app-icon){margin:1.5em 0}
+.prose hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+/* neutralise legacy base.css class names that may appear in ported markup */
+.prose .app-icon{width:72px;height:72px;border-radius:16px}
+.prose .site-footer,.prose .site-header{display:none}

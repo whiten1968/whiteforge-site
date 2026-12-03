@@ -75,6 +75,10 @@ export const products = [
     icon: '/assets/pdfredaction-icon.png', price: '£14.99',
     channel: 'lemonsqueezy',
     checkout: 'https://whiteforge.lemonsqueezy.com/checkout/buy/13e83c1a-5114-48e0-8ed2-6899ccd434da',
+    downloads: {
+      aarch64: 'https://github.com/whiten1968/PDFRedaction-downloads/releases/latest/download/PDFRedaction-aarch64.dmg',
+      x86_64: 'https://github.com/whiten1968/PDFRedaction-downloads/releases/latest/download/PDFRedaction-x86_64.dmg',
+    },
   },
   {
     slug: 'pdfsanitizer', name: 'PDF Sanitizer', category: 'privacy', status: 'available',
@@ -84,6 +88,10 @@ export const products = [
     icon: '/assets/pdfsanitizer-icon.png', price: '£9.99',
     channel: 'lemonsqueezy',
     checkout: 'https://whiteforge.lemonsqueezy.com/checkout/buy/85525300-7ba0-426d-8a34-8c0d3b907267',
+    downloads: {
+      aarch64: 'https://github.com/whiten1968/PDFSanitizer-downloads/releases/latest/download/PDFSanitizer-aarch64.dmg',
+      x86_64: 'https://github.com/whiten1968/PDFSanitizer-downloads/releases/latest/download/PDFSanitizer-x86_64.dmg',
+    },
   },
   {
     slug: 'imagesanitizer', name: 'Image Sanitizer', category: 'privacy', status: 'available',
@@ -93,6 +101,10 @@ export const products = [
     icon: '/assets/imagesanitizer-icon.png', price: '£7.99',
     channel: 'lemonsqueezy',
     checkout: 'https://whiteforge.lemonsqueezy.com/checkout/buy/7130e423-d1d2-49e4-ba88-e50db7d913a3',
+    downloads: {
+      aarch64: 'https://github.com/whiten1968/ImageSanitizer-downloads/releases/latest/download/ImageSanitizer-aarch64.dmg',
+      x86_64: 'https://github.com/whiten1968/ImageSanitizer-downloads/releases/latest/download/ImageSanitizer-x86_64.dmg',
+    },
   },
   {
     slug: 'docsanitizer', name: 'Doc Sanitizer', category: 'privacy', status: 'available',
@@ -102,6 +114,10 @@ export const products = [
     icon: '/assets/docsanitizer-icon.png', price: '£9.99',
     channel: 'lemonsqueezy',
     checkout: 'https://whiteforge.lemonsqueezy.com/checkout/buy/13528694-c554-468c-a06d-532e09cf3b14',
+    downloads: {
+      aarch64: 'https://github.com/whiten1968/DocSanitizer-downloads/releases/latest/download/DocSanitizer-aarch64.dmg',
+      x86_64: 'https://github.com/whiten1968/DocSanitizer-downloads/releases/latest/download/DocSanitizer-x86_64.dmg',
+    },
   },
   {
     slug: 'mailsearchmac', name: 'MailSearch for Mac', category: 'mail', status: 'soon',
