@@ -5,6 +5,7 @@ const links = [
   { href: '/media/', label: 'Media' },
   { href: '/publishing/', label: 'Publishing' },
   { href: '/about/', label: 'About' },
+  { href: '/support/', label: 'Support' },
 ];
 ---
 <header class="hdr">
@@ -13,31 +14,56 @@ const links = [
       <Seal size={34} />
       <span class="wordmark brand__name">WHITE<span class="dot">·</span>FORGE</span>
     </a>
-    <nav class="nav" aria-label="Primary">
+
+    <button class="hdr__burger" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="site-nav" class="nav" aria-label="Primary">
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
-      <a href="mailto:support@whiteforgetech.co.uk" class="nav__cta">Support</a>
     </nav>
   </div>
 </header>
 
+<script is:inline>
+  (() => {
+    const b = document.querySelector('.hdr__burger');
+    const h = document.querySelector('.hdr');
+    if (!b || !h) return;
+    b.addEventListener('click', () => {
+      const open = h.classList.toggle('is-open');
+      b.setAttribute('aria-expanded', String(open));
+    });
+    h.querySelectorAll('.nav a').forEach((a) =>
+      a.addEventListener('click', () => { h.classList.remove('is-open'); b.setAttribute('aria-expanded', 'false'); }));
+  })();
+</script>
+
 <style>
-  .hdr {
-    position: sticky; top: 0; z-index: 50;
-    background: color-mix(in oklab, var(--paper) 88%, transparent);
-    backdrop-filter: saturate(140%) blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  .hdr__row { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .hdr { position: sticky; top: 0; z-index: 50; background: color-mix(in oklab, var(--paper) 90%, transparent); backdrop-filter: saturate(140%) blur(8px); border-bottom: 1px solid var(--line); }
+  .hdr__row { display: flex; align-items: center; justify-content: space-between; height: 66px; }
   .brand { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--ink); }
   .brand__name { font-size: 1.02rem; }
-  .nav { display: flex; align-items: center; gap: clamp(0.8rem, 2vw, 1.9rem); }
+  .nav { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2rem); }
   .nav a { font-size: 0.95rem; color: var(--ink-2); transition: color 0.2s; }
   .nav a:hover { color: var(--ink); }
-  .nav__cta { color: var(--ink) !important; font-weight: 500; }
-  /* On small screens keep Software + Support; collapse the rest */
-  @media (max-width: 720px) {
-    .nav a:not(:first-child):not(.nav__cta) { display: none; }
-    .brand__name { font-size: 0.9rem; letter-spacing: 0.1em; }
-    .nav { gap: 1.1rem; }
+  .nav a:last-child { color: var(--ink); font-weight: 500; }
+
+  .hdr__burger { display: none; background: none; border: 0; width: 42px; height: 42px; padding: 10px; cursor: pointer; }
+  .hdr__burger span { display: block; height: 2px; background: var(--ink); border-radius: 2px; margin: 4px 0; transition: transform 0.3s, opacity 0.3s; }
+
+  @media (max-width: 760px) {
+    .hdr__burger { display: block; }
+    .nav {
+      position: absolute; top: 66px; left: 0; right: 0;
+      flex-direction: column; align-items: flex-start; gap: 0;
+      background: var(--paper); border-bottom: 1px solid var(--line);
+      max-height: 0; overflow: hidden; transition: max-height 0.3s var(--ease);
+    }
+    .nav a { width: 100%; padding: 0.9rem var(--gutter); border-top: 1px solid var(--line); font-size: 1.05rem; }
+    .hdr.is-open .nav { max-height: 60vh; }
+    .hdr.is-open .hdr__burger span:nth-child(1){ transform: translateY(6px) rotate(45deg); }
+    .hdr.is-open .hdr__burger span:nth-child(2){ opacity: 0; }
+    .hdr.is-open .hdr__burger span:nth-child(3){ transform: translateY(-6px) rotate(-45deg); }
   }
 </style>
