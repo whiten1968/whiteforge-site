@@ -7,7 +7,7 @@ const {
   title,
   description = 'Independent UK software studio building privacy-respecting applications for Apple platforms.',
   path = '/',
-  ogImage = '/assets/whiteforge-logo-v2.png',
+  ogImage = '/assets/og.png',
 } = Astro.props;
 
 const site = 'https://whiteforgetech.co.uk';
@@ -33,12 +33,14 @@ const org = {
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  <link rel="icon" type="image/svg+xml" href="/assets/whiteforge-icon-v2.svg" />
-  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#151210" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141B20" media="(prefers-color-scheme: dark)" />
 
-  <!-- Preload the one webfont so display type paints fast -->
+  <!-- Preload the display + body webfonts so first paint is on-brand -->
   <link rel="preload" href="/fonts/fraunces-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/hanken-grotesk-wght.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website" />

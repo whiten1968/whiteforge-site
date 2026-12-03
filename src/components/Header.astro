@@ -1,4 +1,5 @@
 ---
+import Seal from './Seal.astro';
 const links = [
   { href: '/#products', label: 'Products' },
   { href: '/opening-research-studio/', label: 'Opening Research Studio' },
@@ -7,9 +8,9 @@ const links = [
 ---
 <header class="hdr">
   <div class="wrap hdr__row">
-    <a href="/" class="brand" aria-label="Whiteforge Technologies — home">
-      <img src="/assets/whiteforge-mark.png" width="40" height="40" alt="" class="brand__mark" />
-      <span class="brand__name">Whiteforge</span>
+    <a href="/" class="brand" aria-label="Whiteforge — home">
+      <Seal size={34} />
+      <span class="wordmark brand__name">WHITE<span class="dot">·</span>FORGE</span>
     </a>
     <nav class="nav" aria-label="Primary">
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
@@ -26,9 +27,8 @@ const links = [
     border-bottom: 1px solid var(--line);
   }
   .hdr__row { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-  .brand { display: inline-flex; align-items: center; gap: 0.6rem; }
-  .brand__mark { border-radius: 7px; }
-  .brand__name { font-family: var(--font-display); font-size: 1.3rem; letter-spacing: -0.02em; font-weight: 500; }
+  .brand { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--ink); }
+  .brand__name { font-size: 1.02rem; }
   .nav { display: flex; align-items: center; gap: clamp(0.8rem, 2vw, 1.9rem); }
   .nav a { font-size: 0.95rem; color: var(--ink-2); transition: color 0.2s; }
   .nav a:hover { color: var(--ink); }
@@ -36,7 +36,7 @@ const links = [
   /* Hide the longer links on small screens; Products + Support remain */
   @media (max-width: 720px) {
     .nav a:nth-child(2) { display: none; }
-    .brand__name { font-size: 1.15rem; }
+    .brand__name { font-size: 0.9rem; letter-spacing: 0.1em; }
     .nav { gap: 1.1rem; }
   }
 </style>

@@ -127,15 +127,15 @@ import { categories, byCategory, bundles, flagship } from '../data/products.js';
     /* HERO */
     .hero { padding: clamp(3.5rem, 9vw, 8rem) 0 clamp(2.5rem, 5vw, 4rem); position: relative; overflow: clip; }
     .hero__title { font-size: var(--step-5); max-width: 15ch; }
-    .hero__title em { font-style: italic; color: var(--ember-ink); }
+    .hero__title em { font-style: italic; color: var(--slate); }
     .hero__lede { max-width: 58ch; margin-top: 1.6rem; }
     .hero__actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.2rem; }
     .hero__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: clamp(2.8rem, 6vw, 4.5rem) 0 0; padding-top: 2rem; border-top: 1px solid var(--line); }
-    .hero__stats dt { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ember-ink); }
+    .hero__stats dt { font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--slate); }
     .hero__stats dd { margin: 0.5rem 0 0; color: var(--ink-2); font-size: 0.95rem; line-height: 1.45; }
     .hero__glow {
       position: absolute; inset: auto -10% 30% auto; width: 46rem; height: 46rem; z-index: -1;
-      background: radial-gradient(circle, var(--glow), transparent 62%); pointer-events: none;
+      background: radial-gradient(circle, color-mix(in oklab, var(--bronze) 14%, transparent), transparent 62%); pointer-events: none;
     }
     @media (max-width: 640px) { .hero__stats { grid-template-columns: 1fr; gap: 1rem; } }
 
@@ -145,7 +145,7 @@ import { categories, byCategory, bundles, flagship } from '../data/products.js';
     .flagship__desc { margin-top: 1.2rem; }
     .flagship__pts { list-style: none; margin: 1.6rem 0 2rem; padding: 0; display: grid; gap: 0.7rem; }
     .flagship__pts li { position: relative; padding-left: 1.5rem; color: var(--ink-2); }
-    .flagship__pts li::before { content: "→"; position: absolute; left: 0; color: var(--ember-ink); }
+    .flagship__pts li::before { content: "→"; position: absolute; left: 0; color: var(--slate); }
     @media (max-width: 860px) { .flagship__grid { grid-template-columns: 1fr; } .flagship__media { order: -1; } }
 
     /* CATALOGUE */
@@ -159,9 +159,9 @@ import { categories, byCategory, bundles, flagship } from '../data/products.js';
     .group__tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
     @media (max-width: 760px) { .group__tiles { grid-template-columns: 1fr; } }
 
-    .bundle { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-top: 1rem; padding: 1.4rem 1.6rem; border: 1px dashed var(--line-strong); border-radius: var(--radius); background: var(--ember-wash); }
+    .bundle { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-top: 1rem; padding: 1.4rem 1.6rem; border: 1px dashed var(--line-strong); border-radius: var(--radius); background: color-mix(in oklab, var(--bronze) 12%, var(--paper-2)); }
     .bundle__name { font-family: var(--font-display); font-size: 1.3rem; }
-    .bundle__name span { color: var(--ember-ink); }
+    .bundle__name span { color: var(--slate); }
     .bundle__blurb { color: var(--ink-2); font-size: 0.92rem; margin-top: 0.25rem; max-width: 52ch; }
 
     /* ETHOS */
