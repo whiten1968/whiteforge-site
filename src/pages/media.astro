@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Media" description="Chess Replays — Whiteforge's chess media channel. Games, ideas and moments from across the chess world." path="/media/">
+  <section class="md">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow" style="color:var(--bronze)">Media · A Whiteforge brand</p>
+      <h1 class="display" style="font-size:var(--step-4)">Chess Replays</h1>
+      <p class="lede" style="margin-top:1rem;max-width:54ch">Games, ideas and moments from across the chess world — on YouTube, Instagram and TikTok. Chess Replays keeps its own identity, backed by Whiteforge.</p>
+      <p class="md-note">If you enjoy the channel, you’ll like our chess software too: <a href="/chessshorts/">Chess Shorts</a> turns any game into a share-ready video, and <a href="/opening-research-studio/">Opening Research Studio</a> is the serious study companion.</p>
+      <ul class="md-chan">
+        <li>YouTube</li><li>Instagram</li><li>TikTok</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .md{padding:clamp(3rem,7vw,5rem) 0}
+  .md-note{margin-top:1.2rem;color:var(--ink-2);max-width:56ch}
+  .md-note a{color:var(--slate);text-decoration:underline;text-underline-offset:2px}
+  .md-chan{list-style:none;display:flex;gap:0.6rem;padding:0;margin:1.6rem 0 0;flex-wrap:wrap}
+  .md-chan li{font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line-strong);border-radius:100px;padding:0.35rem 0.9rem}
+</style>

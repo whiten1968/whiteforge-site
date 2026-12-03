@@ -8,3 +8,5 @@ dist/
 
 # Cloudflare Wrangler local state
 .wrangler/
+home-desktop.png
+home-mobile.png
