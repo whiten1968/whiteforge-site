@@ -1,0 +1,40 @@
+---
+// A CSS-drawn macOS window frame around real app media (image or video).
+// No stock photography — just chrome + the genuine screenshot/trailer.
+const { title = '', tone = 'default' } = Astro.props;
+---
+<figure class={`win win--${tone}`}>
+  <div class="win__bar">
+    <span class="win__dots"><i></i><i></i><i></i></span>
+    {title && <span class="win__title">{title}</span>}
+  </div>
+  <div class="win__screen">
+    <slot />
+  </div>
+</figure>
+
+<style>
+  .win {
+    margin: 0;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transform: translateZ(0);
+  }
+  .win__bar {
+    display: flex; align-items: center; gap: 0.7rem;
+    height: 38px; padding: 0 0.9rem;
+    background: color-mix(in oklab, var(--paper-2) 70%, var(--card));
+    border-bottom: 1px solid var(--line);
+  }
+  .win__dots { display: inline-flex; gap: 0.45rem; }
+  .win__dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--line-strong); }
+  .win__dots i:nth-child(1) { background: #ec6a5e; }
+  .win__dots i:nth-child(2) { background: #f4bf4f; }
+  .win__dots i:nth-child(3) { background: #61c554; }
+  .win__title { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-3); letter-spacing: 0.02em; }
+  .win__screen { display: block; background: var(--paper-sunk); }
+  .win__screen :global(img), .win__screen :global(video) { width: 100%; display: block; }
+</style>

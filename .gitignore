@@ -1,28 +1,10 @@
 # macOS
 .DS_Store
-.AppleDouble
-.LSOverride
 
-# Editor / IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# Node (in case tooling gets added later)
+# Node / Astro
 node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# Build / temp
-*.log
-.cache/
 dist/
-.tmp/
+.astro/
 
-# Python (local preview server)
-__pycache__/
-*.pyc
+# Cloudflare Wrangler local state
+.wrangler/

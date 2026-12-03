@@ -1,0 +1,59 @@
+---
+import { categories, byCategory } from '../data/products.js';
+---
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__grid">
+      <div class="ft__brand">
+        <div class="brand">
+          <img src="/assets/whiteforge-mark.png" width="36" height="36" alt="" class="brand__mark" />
+          <span class="brand__name">Whiteforge</span>
+        </div>
+        <p class="ft__tag">Independent software, made in the UK. Our applications run on your device — your data stays with you.</p>
+      </div>
+
+      {categories.map((cat) => (
+        <nav class="ft__col" aria-label={cat.name}>
+          <h2 class="ft__h">{cat.name}</h2>
+          {byCategory(cat.id).map((p) => <a href={`/${p.slug}/`}>{p.name}</a>)}
+        </nav>
+      ))}
+    </div>
+
+    <hr class="rule" />
+
+    <div class="ft__base">
+      <div class="ft__legal">
+        <strong>WHITEFORGE TECHNOLOGIES LTD</strong>
+        <span>Registered in England &amp; Wales · Company No. 17224707</span>
+      </div>
+      <nav class="ft__mini" aria-label="Legal">
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="mailto:support@whiteforgetech.co.uk">support@whiteforgetech.co.uk</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ft { background: var(--paper-2); border-top: 1px solid var(--line); margin-top: clamp(4rem, 10vw, 9rem); padding: clamp(3rem, 6vw, 5rem) 0 2.5rem; }
+  .ft__grid { display: grid; grid-template-columns: 1.6fr repeat(5, 1fr); gap: 2rem; }
+  .ft__brand { max-width: 30ch; }
+  .brand { display: inline-flex; align-items: center; gap: 0.55rem; }
+  .brand__mark { border-radius: 7px; }
+  .brand__name { font-family: var(--font-display); font-size: 1.2rem; letter-spacing: -0.02em; }
+  .ft__tag { margin-top: 1rem; color: var(--ink-2); font-size: 0.92rem; line-height: 1.55; }
+  .ft__col { display: flex; flex-direction: column; gap: 0.5rem; }
+  .ft__h { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 0.5rem; font-weight: 500; }
+  .ft__col a { font-size: 0.9rem; color: var(--ink-2); transition: color 0.2s; }
+  .ft__col a:hover { color: var(--ember-ink); }
+  .ft__base { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem; }
+  .ft__legal { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.82rem; color: var(--ink-3); }
+  .ft__legal strong { color: var(--ink-2); letter-spacing: 0.02em; }
+  .ft__mini { display: flex; gap: 1.4rem; font-size: 0.85rem; }
+  .ft__mini a { color: var(--ink-2); }
+  .ft__mini a:hover { color: var(--ink); }
+  @media (max-width: 900px) { .ft__grid { grid-template-columns: 1fr 1fr 1fr; } .ft__brand { grid-column: 1 / -1; } }
+  @media (max-width: 560px) { .ft__grid { grid-template-columns: 1fr 1fr; } }
+</style>

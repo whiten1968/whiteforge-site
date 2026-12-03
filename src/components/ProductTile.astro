@@ -1,0 +1,51 @@
+---
+const { product: p } = Astro.props;
+const soon = p.status === 'soon';
+const cta =
+  p.channel === 'lemonsqueezy' ? (p.price ? `${p.price} · Buy` : 'Buy')
+  : p.channel === 'both' ? `${p.price ?? ''} · Get`.trim().replace(/^·\s*/, 'Get')
+  : p.channel === 'appstore' ? 'App Store'
+  : soon ? 'Coming soon' : 'Learn more';
+---
+<a href={`/${p.slug}/`} class={`tile ${soon ? 'tile--soon' : ''}`} data-reveal>
+  <img src={p.icon} width="60" height="60" alt="" class="tile__icon" loading="lazy" />
+  <div class="tile__body">
+    <div class="tile__head">
+      <h3 class="tile__name">{p.name}</h3>
+      <span class="tile__plat">{p.platforms.join(' · ')}</span>
+    </div>
+    <p class="tile__tag">{p.tagline}</p>
+  </div>
+  <span class="tile__cta">
+    <span class="tile__price">{cta}</span>
+    <span class="btn__arrow" aria-hidden="true">→</span>
+  </span>
+</a>
+
+<style>
+  .tile {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 1.25rem 1.4rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: transform 0.4s var(--ease), border-color 0.3s, box-shadow 0.4s var(--ease);
+    will-change: transform;
+  }
+  .tile:hover { transform: translateY(-3px); border-color: var(--line-strong); box-shadow: var(--shadow); }
+  .tile__icon { border-radius: 13px; align-self: start; }
+  .tile__head { display: flex; align-items: baseline; gap: 0.7rem; flex-wrap: wrap; }
+  .tile__name { font-size: 1.28rem; font-weight: 480; }
+  .tile__plat { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+  .tile__tag { margin-top: 0.3rem; color: var(--ink-2); font-size: 0.98rem; line-height: 1.5; }
+  .tile__cta { display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; color: var(--ember-ink); font-weight: 500; font-size: 0.95rem; }
+  .tile--soon .tile__cta { color: var(--ink-3); }
+  .tile--soon .tile__icon { filter: saturate(0.6) opacity(0.85); }
+  @media (max-width: 620px) {
+    .tile { grid-template-columns: auto 1fr; gap: 0.9rem 1rem; padding: 1.1rem; }
+    .tile__cta { grid-column: 2; justify-content: flex-start; margin-top: 0.1rem; }
+  }
+</style>

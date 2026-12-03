@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DeviceWindow from '../components/DeviceWindow.astro';
+import ProductTile from '../components/ProductTile.astro';
+import { categories, byCategory, bundles, flagship } from '../data/products.js';
+---
+<BaseLayout
+  title=""
+  description="Whiteforge Technologies is an independent UK studio building meticulous, privacy-respecting software for Apple platforms — watch-timing instruments, chess research tools and document-privacy utilities that run entirely on your device."
+  path="/"
+>
+  <!-- ░░ HERO ░░ -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Independent software · Made in the UK</p>
+      <h1 class="hero__title">
+        Meticulous software,<br />
+        <em>forged</em> for Apple platforms.
+      </h1>
+      <p class="hero__lede lede">
+        Whiteforge builds precise, privacy-respecting applications for Mac, iPhone and iPad —
+        watch-timing instruments, chess research tools, document-privacy utilities. Every one
+        runs entirely on your device. No accounts, no tracking, no cloud.
+      </p>
+      <div class="hero__actions">
+        <a href="#products" class="btn btn--primary">Explore the catalogue <span class="btn__arrow">→</span></a>
+        <a href={`/${flagship.slug}/`} class="btn btn--ghost">Meet the flagship</a>
+      </div>
+      <dl class="hero__stats">
+        <div><dt>On-device</dt><dd>Your data never leaves your Mac or iPhone</dd></div>
+        <div><dt>No accounts</dt><dd>Nothing to sign up for, nothing to track</dd></div>
+        <div><dt>UK studio</dt><dd>Whiteforge Technologies Ltd · Co. 17224707</dd></div>
+      </dl>
+    </div>
+    <div class="hero__glow" aria-hidden="true"></div>
+  </section>
+
+  <!-- ░░ FLAGSHIP: Opening Research Studio ░░ -->
+  <section class="flagship" aria-labelledby="flag-h">
+    <div class="wrap flagship__grid">
+      <div class="flagship__text" data-reveal>
+        <p class="eyebrow">Flagship · Coming soon</p>
+        <h2 id="flag-h" class="h2">{flagship.name}</h2>
+        <p class="flagship__desc lede">{flagship.description}</p>
+        <ul class="flagship__pts">
+          <li>Curated research guides, both sides of every opening</li>
+          <li>A live engine and the Lichess Masters database</li>
+          <li>Your own games, searchable by position</li>
+          <li>Print-ready study material, synced iPad ↔ Mac</li>
+        </ul>
+        <a href={`/${flagship.slug}/`} class="btn btn--primary">Explore Opening Research Studio <span class="btn__arrow">→</span></a>
+      </div>
+      <div class="flagship__media" data-reveal>
+        <DeviceWindow title="Opening Research Studio">
+          <video
+            src={flagship.video}
+            poster={flagship.poster}
+            controls preload="none" playsinline
+            width="1280" height="800"
+          ></video>
+        </DeviceWindow>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ CATALOGUE ░░ -->
+  <section id="products" class="cat">
+    <div class="wrap">
+      <header class="cat__intro" data-reveal>
+        <p class="eyebrow">The catalogue</p>
+        <h2 class="h2">Eleven applications, five disciplines.</h2>
+        <p class="lede">Each one built to do a single serious job exceptionally well.</p>
+      </header>
+
+      {categories.map((cat) => {
+        const items = byCategory(cat.id).filter((p) => !p.flagship);
+        if (!items.length) return null;
+        return (
+          <div class="group">
+            <div class="group__head" data-reveal>
+              <h3 class="group__name">{cat.name}</h3>
+              <p class="group__blurb">{cat.blurb}</p>
+            </div>
+            <div class="group__tiles">
+              {items.map((p) => <ProductTile product={p} />)}
+            </div>
+            {cat.id === 'privacy' && bundles.map((b) => (
+              <a href={b.checkout} class="bundle" data-reveal>
+                <div>
+                  <p class="bundle__name">{b.name} · <span>{b.price}</span></p>
+                  <p class="bundle__blurb">{b.blurb}</p>
+                </div>
+                <span class="btn btn--primary">Buy the bundle <span class="btn__arrow">→</span></span>
+              </a>
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- ░░ PRIVACY-FIRST ETHOS ░░ -->
+  <section id="privacy-first" class="ethos">
+    <div class="wrap">
+      <div class="ethos__head" data-reveal>
+        <p class="eyebrow">Why Whiteforge</p>
+        <h2 class="h2">Software that keeps your data yours.</h2>
+      </div>
+      <div class="ethos__grid">
+        <div class="ethos__item" data-reveal>
+          <h3>Runs on your device</h3>
+          <p>Indexing, analysis and processing happen locally — on your Mac or iPhone. There are no Whiteforge servers in the data path.</p>
+        </div>
+        <div class="ethos__item" data-reveal>
+          <h3>No accounts, ever</h3>
+          <p>Nothing to sign up for. No profiles, no analytics shadowing you between apps. You buy the software and it simply works.</p>
+        </div>
+        <div class="ethos__item" data-reveal>
+          <h3>Independent &amp; accountable</h3>
+          <p>A UK limited company with a name and a registration number — not an anonymous app factory. Built for the long term.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    /* HERO */
+    .hero { padding: clamp(3.5rem, 9vw, 8rem) 0 clamp(2.5rem, 5vw, 4rem); position: relative; overflow: clip; }
+    .hero__title { font-size: var(--step-5); max-width: 15ch; }
+    .hero__title em { font-style: italic; color: var(--ember-ink); }
+    .hero__lede { max-width: 58ch; margin-top: 1.6rem; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.2rem; }
+    .hero__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: clamp(2.8rem, 6vw, 4.5rem) 0 0; padding-top: 2rem; border-top: 1px solid var(--line); }
+    .hero__stats dt { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ember-ink); }
+    .hero__stats dd { margin: 0.5rem 0 0; color: var(--ink-2); font-size: 0.95rem; line-height: 1.45; }
+    .hero__glow {
+      position: absolute; inset: auto -10% 30% auto; width: 46rem; height: 46rem; z-index: -1;
+      background: radial-gradient(circle, var(--glow), transparent 62%); pointer-events: none;
+    }
+    @media (max-width: 640px) { .hero__stats { grid-template-columns: 1fr; gap: 1rem; } }
+
+    /* FLAGSHIP */
+    .flagship { padding: clamp(2.5rem, 6vw, 5rem) 0; }
+    .flagship__grid { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+    .flagship__desc { margin-top: 1.2rem; }
+    .flagship__pts { list-style: none; margin: 1.6rem 0 2rem; padding: 0; display: grid; gap: 0.7rem; }
+    .flagship__pts li { position: relative; padding-left: 1.5rem; color: var(--ink-2); }
+    .flagship__pts li::before { content: "→"; position: absolute; left: 0; color: var(--ember-ink); }
+    @media (max-width: 860px) { .flagship__grid { grid-template-columns: 1fr; } .flagship__media { order: -1; } }
+
+    /* CATALOGUE */
+    .cat { padding: clamp(2.5rem, 6vw, 5rem) 0; }
+    .cat__intro { max-width: 42ch; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+    .cat__intro .lede { margin-top: 0.8rem; }
+    .group { margin-top: clamp(2.5rem, 5vw, 4rem); }
+    .group__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-bottom: 1.1rem; margin-bottom: 1.4rem; border-bottom: 1px solid var(--line); }
+    .group__name { font-size: var(--step-2); }
+    .group__blurb { color: var(--ink-3); font-size: 0.95rem; }
+    .group__tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    @media (max-width: 760px) { .group__tiles { grid-template-columns: 1fr; } }
+
+    .bundle { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-top: 1rem; padding: 1.4rem 1.6rem; border: 1px dashed var(--line-strong); border-radius: var(--radius); background: var(--ember-wash); }
+    .bundle__name { font-family: var(--font-display); font-size: 1.3rem; }
+    .bundle__name span { color: var(--ember-ink); }
+    .bundle__blurb { color: var(--ink-2); font-size: 0.92rem; margin-top: 0.25rem; max-width: 52ch; }
+
+    /* ETHOS */
+    .ethos { padding: clamp(3rem, 7vw, 6rem) 0; background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .ethos__head { max-width: 40ch; margin-bottom: clamp(1.8rem, 4vw, 3rem); }
+    .ethos__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); }
+    .ethos__item h3 { font-size: 1.4rem; margin-bottom: 0.6rem; }
+    .ethos__item p { color: var(--ink-2); line-height: 1.55; }
+    @media (max-width: 760px) { .ethos__grid { grid-template-columns: 1fr; gap: 1.8rem; } }
+  </style>
+</BaseLayout>
