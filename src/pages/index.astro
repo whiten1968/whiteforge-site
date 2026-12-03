@@ -1,211 +1,378 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DeviceWindow from '../components/DeviceWindow.astro';
+import Seal from '../components/Seal.astro';
 import { products, flagship } from '../data/products.js';
-const strip = ['chessshorts', 'tgtimer', 'horocalc', 'pdfredaction', 'caliber']
-  .map((s) => products.find((p) => p.slug === s)).filter(Boolean);
+
+const pick = (...slugs) => slugs.map((s) => products.find((p) => p.slug === s)).filter(Boolean);
+const mailApps = pick('mailsearchmac'); // one icon serves both MailSearch apps
+const privacyApps = pick('pdfredaction', 'pdfsanitizer', 'imagesanitizer', 'docsanitizer');
+const watchApps = pick('tgtimer', 'tg', 'horocalc', 'caliber');
+const chessApps = pick('opening-research-studio', 'chessshorts');
+const cleared = products.find((p) => p.slug === 'cleared');
+
 const yt = 'https://www.youtube.com/@chessreplays101';
 const ig = 'https://www.instagram.com/chessreplays/';
 const tt = 'https://www.tiktok.com/@chessreplays101';
+
+// The software ledger — four disciplines, equal billing, no category dominant.
+const ledger = [
+  {
+    num: '01', accent: '#223A4B', name: 'Productivity',
+    h: 'Every email you’ve ever received, searchable.',
+    p: 'MailSearch indexes Gmail, Outlook, iCloud and any IMAP mailbox on your own device — even the text inside attachments.',
+    spec: '25,249 emails indexed · on-device',
+    apps: mailApps, href: '/software/#mail', link: 'MailSearch for Mac & iPhone',
+  },
+  {
+    num: '02', accent: '#2E4A3A', name: 'Privacy',
+    h: 'Your files remember more than you think.',
+    p: 'Four Mac tools that reveal the hidden data in PDFs, photos and Office files — then strip it cleanly, with every save verified.',
+    spec: 'author ████ · location ████ · verified',
+    apps: privacyApps, href: '/software/#privacy', link: 'The privacy tools',
+  },
+  {
+    num: '03', accent: '#8F6B3C', name: 'Watchmaking',
+    h: 'Bench-grade instruments for the watchmaker’s desk.',
+    p: 'Rate, beat error and amplitude on Mac or iPhone, a pocket workshop of calculators, and a record of every watch you own.',
+    spec: '+9.2 s/d · 0.4 ms · 227° · 21,600 bph',
+    apps: watchApps, href: '/software/#watch', link: 'The watch-timing tools',
+  },
+  {
+    num: '04', accent: '#7E4A3A', name: 'Chess',
+    h: 'For players who take their study seriously.',
+    p: 'A research environment for serious opening study, and Chess Shorts, which turns any game into a share-ready vertical video.',
+    spec: '1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 · ±0.3',
+    apps: chessApps, href: '/software/#chess', link: 'The chess software',
+  },
+];
 ---
-<BaseLayout title="" description="Whiteforge Technologies — independent British studio for software, specialist chess media and digital publishing. Crafted with intent." path="/">
-  <!-- ░░ INTEGRATED PHOTOGRAPHIC HERO ░░ -->
-  <section class="hero">
-    <div class="hero__photo" role="img" aria-label="A wooden Staunton chess set, set up to start"></div>
-    <div class="wrap hero__inner">
-      <div class="hero__text">
-        <p class="eyebrow">Independent software &amp; media</p>
-        <h1 class="hero__title">Crafted with <em>intent.</em></h1>
-        <p class="hero__lede">Independent software, specialist media and digital publishing. Thoughtfully created in Britain.</p>
-        <div class="hero__actions">
-          <a href="/software/" class="btn btn--primary">Explore our software <span class="btn__arrow">→</span></a>
-          <a href="/about/" class="btn btn--ghost">About Whiteforge</a>
+<BaseLayout
+  title=""
+  description="Whiteforge Technologies — an independent British studio making software for productivity, privacy, watchmaking and chess, alongside specialist media and digital publishing."
+  path="/"
+>
+  <!-- ░░ FILM HERO — the corporate headline married to the studio showreel.
+       The reel is the architecture: it straddles the paper masthead and an ink
+       proscenium band that carries the credits and the calls to action. ░░ -->
+  <section class="fh" aria-label="Whiteforge Technologies — studio showreel">
+    <div class="fh__light">
+      <div class="wrap fh__mast">
+        <p class="fh__kicker"><Seal size={40} class="fh__seal" /> Whiteforge Technologies · Britain</p>
+        <h1 class="fh__title">Crafted with <em>intent.</em></h1>
+        <p class="fh__lede">Independent software, specialist media and digital publishing. Thoughtfully created in Britain.</p>
+      </div>
+    </div>
+    <div class="fh__dark">
+      <div class="wrap">
+        <figure class="fh__cinema">
+          <video
+            controls preload="none" playsinline
+            poster="/assets/showreel-poster.jpg"
+            width="1920" height="1080"
+            aria-label="Whiteforge studio showreel — 24 seconds of our software and productions in motion">
+            <source src="/assets/showreel.mp4" type="video/mp4" />
+          </video>
+        </figure>
+        <div class="fh__meta">
+          <p class="fh__credit"><span class="fh__reel">Studio showreel — 24 s</span> Every frame is our own software and our own productions. Sound on, if you like.</p>
+          <div class="fh__actions">
+            <a href="/software/" class="btn btn--paper">Explore our software <span class="btn__arrow">→</span></a>
+            <a href="/about/" class="btn btn--outline">About Whiteforge</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ░░ TRUST STRIP ░░ -->
-  <section class="strip">
-    <div class="wrap strip__row">
-      <div class="strip__item"><svg viewBox="0 0 24 24" class="strip__i"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M2 20h20"/></svg><span>Thoughtful software</span></div>
-      <div class="strip__item"><svg viewBox="0 0 24 24" class="strip__i"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z" fill="currentColor" stroke="none"/></svg><span>Chess content</span></div>
-      <div class="strip__item"><svg viewBox="0 0 24 24" class="strip__i"><path d="M4 5c3-1 5-1 8 0v14c-3-1-5-1-8 0z"/><path d="M20 5c-3-1-5-1-8 0v14c3-1 5-1 8 0z"/></svg><span>Specialist publishing</span></div>
-      <div class="strip__item"><svg viewBox="0 0 24 24" class="strip__i"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 5l18 14M21 5L3 19"/></svg><span>Created in Britain</span></div>
-    </div>
-  </section>
-
-  <!-- ░░ ORS FLAGSHIP ░░ -->
-  <section class="flag">
+  <!-- ░░ SOFTWARE — an editorial ledger, not a wall of cards. Four disciplines,
+       equal billing, hairline-ruled like an index page. ░░ -->
+  <section id="software" class="led">
     <div class="wrap">
-      <div class="flag__head" data-reveal>
-        <p class="eyebrow eyebrow--b">Flagship · Opening Research Studio</p>
-        <h2 class="flag__h">Study your openings, properly.</h2>
-        <p class="flag__p">A dedicated research environment for serious players: curated opening dossiers, a live engine and the Masters database, and your own games searchable by position — on Mac and iPad.</p>
-        <a href="/opening-research-studio/" class="btn btn--primary">Discover ORS <span class="btn__arrow">→</span></a>
-      </div>
-      <div class="flag__media" data-reveal>
-        <DeviceWindow title="Opening Research Studio">
-          <img src="/assets/img/ors-research.webp" width="1600" height="1000" alt="Opening Research Studio — a King's Indian Defence study with stored engine analysis and master-game statistics" loading="lazy" />
-        </DeviceWindow>
-        <img class="flag__study" src="/assets/img/ors-study.webp" width="760" height="1013" alt="An exported Opening Research Studio study booklet page" loading="lazy" />
-      </div>
-    </div>
-  </section>
+      <header class="led__head" data-reveal>
+        <p class="eyebrow">Software</p>
+        <h2 class="led__h">One studio, four disciplines.</h2>
+        <p class="led__p">Small, serious apps for Mac, iPhone and iPad — each built to do one job properly, from searching a decade of email to timing a hundred-year-old watch.</p>
+      </header>
 
-  <!-- ░░ CHESS REPLAYS — dedicated feature ░░ -->
-  <section class="cr">
-    <div class="wrap">
-      <div class="cr__top" data-reveal>
-        <div>
-          <p class="eyebrow cr__eye">Media · A Whiteforge brand</p>
-          <h2 class="cr__h">Chess Replays</h2>
-          <p class="cr__p">Over <strong>250 chess videos</strong> — great games, ideas and moments, brought to life for a wider audience. From the same studio as our chess software.</p>
-        </div>
-        <div class="cr__links">
-          <a href={yt} class="cr__btn cr__btn--yt" target="_blank" rel="noopener">YouTube</a>
-          <a href={ig} class="cr__btn cr__btn--ig" target="_blank" rel="noopener">Instagram</a>
-          <a href={tt} class="cr__btn cr__btn--ghost" target="_blank" rel="noopener">TikTok</a>
-        </div>
-      </div>
-      <div class="cr__grid" data-reveal>
-        <a href={yt} target="_blank" rel="noopener" class="cr__thumb"><img src="/assets/img/cr1.webp" width="430" height="242" alt="Chess Replays — the Ruy Lopez" loading="lazy" /><span class="cr__pl">▶</span></a>
-        <a href={yt} target="_blank" rel="noopener" class="cr__thumb"><img src="/assets/img/cr2.webp" width="430" height="242" alt="Chess Replays — the Najdorf Sicilian" loading="lazy" /><span class="cr__pl">▶</span></a>
-        <a href={yt} target="_blank" rel="noopener" class="cr__thumb"><img src="/assets/img/cr3.webp" width="430" height="242" alt="Chess Replays — the French Defence" loading="lazy" /><span class="cr__pl">▶</span></a>
-      </div>
-      <p class="cr__note" data-reveal>Enjoy the channel? Turn any game into a share-ready video with <a href="/chessshorts/">Chess Shorts</a>, or go deeper with <a href="/opening-research-studio/">Opening Research Studio</a>.</p>
-    </div>
-  </section>
-
-  <!-- ░░ SOFTWARE: watch-timing spotlight + curated strip ░░ -->
-  <section class="soft">
-    <div class="wrap soft__spot" data-reveal>
-      <figure class="soft__photo"><img src="/assets/img/watch-movement.webp" width="760" height="760" alt="A mechanical pocket-watch movement" loading="lazy" /></figure>
-      <div class="soft__text">
-        <p class="eyebrow eyebrow--b">Watch timing</p>
-        <h2 class="soft__h">Bench-grade instruments for the watchmaker’s desk.</h2>
-        <p class="soft__p">Measure rate, beat error and amplitude on your Mac or iPhone — the same readings as a bench timegrapher. Alongside a workshop full of precision calculators and reference tools.</p>
-        <a href="/software/#watch" class="link-arrow">Explore watch tools →</a>
-      </div>
-    </div>
-
-    <div class="wrap">
-      <div class="more__head" data-reveal>
-        <h3 class="more__h">More from the studio</h3>
-        <a href="/software/" class="link-arrow">See all software →</a>
-      </div>
-      <div class="more__row">
-        {strip.map((p) => (
-          <a href={`/${p.slug}/`} class="chip" data-reveal>
-            <img src={p.icon} width="56" height="56" alt={`${p.name} icon`} loading="lazy" />
-            <span class="chip__name">{p.name}</span>
-            <span class="chip__plat">{p.platforms[0]}</span>
-          </a>
+      <ol class="led__rows">
+        {ledger.map((row) => (
+          <li class="led__row" style={`--accent:${row.accent}`} data-reveal>
+            <span class="led__num" aria-hidden="true">{row.num}</span>
+            <div class="led__body">
+              <h3 class="led__name">{row.name}</h3>
+              <p class="led__claim">{row.h}</p>
+              <p class="led__desc">{row.p}</p>
+            </div>
+            <div class="led__side">
+              <p class="led__spec" aria-hidden="true">{row.spec}</p>
+              <div class="led__icons">
+                {row.apps.map((p) => (
+                  <img src={p.icon} width="40" height="40" alt={`${p.name} app icon`} loading="lazy" title={p.name} />
+                ))}
+              </div>
+              <a href={row.href} class="led__link">{row.link} <span aria-hidden="true">→</span></a>
+            </div>
+          </li>
         ))}
+      </ol>
+
+      <p class="led__also" data-reveal>
+        <img src={cleared.icon} width="26" height="26" alt="" loading="lazy" />
+        <span>Also from the studio — <a href="/cleared/">A New Dawn</a>, a calm companion for quitting smoking.</span>
+        <a href="/software/" class="led__all">See all software →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ░░ FLAGSHIP — Opening Research Studio, in its own dark room. ░░ -->
+  <section id="flagship" class="ors">
+    <div class="wrap ors__grid">
+      <div class="ors__copy" data-reveal>
+        <p class="ors__eyebrow">Flagship — in development</p>
+        <h2 class="ors__h">Opening Research Studio</h2>
+        <p class="ors__tag">{flagship.tagline}</p>
+        <p class="ors__p">Curated research guides that explain an opening from both sides, a live engine with the Lichess Masters database, your own games searchable by position, and print-ready study material — synced privately between Mac and iPad.</p>
+        <ul class="ors__feats">
+          <li>Evidence-first dossiers, not move-dumps</li>
+          <li>Stored engine analysis &amp; master-game statistics</li>
+          <li>Spaced-repetition training on your repertoire</li>
+        </ul>
+        <div class="ors__actions">
+          <a href="/opening-research-studio/" class="btn btn--paper">Discover ORS <span class="btn__arrow">→</span></a>
+          <span class="ors__status">macOS &amp; iPadOS</span>
+        </div>
+      </div>
+      <div class="ors__media" data-reveal>
+        <DeviceWindow title="kings-indian.orsproj">
+          <img src="/assets/img/ors-research.webp" width="1600" height="1000"
+            alt="Opening Research Studio on Mac — a Bayonet Attack study with stored Stockfish analysis and master-game statistics" loading="lazy" />
+        </DeviceWindow>
+        <p class="ors__note">A flagship, not the whole studio — one product among many.</p>
       </div>
     </div>
   </section>
 
-  <!-- ░░ PUBLISHING ░░ -->
-  <section class="pub">
-    <div class="wrap pub__grid" data-reveal>
-      <figure class="pub__photo"><img src="/assets/img/ors-study.webp" width="760" height="1013" alt="A Whiteforge opening-study booklet, exported from Opening Research Studio" loading="lazy" /></figure>
-      <div class="pub__text">
-        <p class="eyebrow eyebrow--b">Publishing</p>
-        <h2 class="pub__h">Specialist study material.</h2>
-        <p class="pub__p">Curated opening dossiers that explain an opening from both sides — built evidence-first with real games and engine analysis, and typeset like a proper chess book. Today they ship inside Opening Research Studio; standalone publications will follow.</p>
-        <a href="/publishing/" class="link-arrow">Explore publishing →</a>
+  <!-- ░░ MEDIA — Chess Replays, an established and active brand. ░░ -->
+  <section id="media" class="cr">
+    <div class="wrap">
+      <header class="cr__head" data-reveal>
+        <p class="eyebrow">Media · A Whiteforge brand</p>
+        <div class="cr__row">
+          <h2 class="cr__h">Chess Replays</h2>
+          <p class="cr__count" aria-label="Over 250 videos published">250<span>+</span> <em>videos</em></p>
+        </div>
+        <p class="cr__p">Great games, openings and moments from chess history — researched with our own software, rendered with our own tools, and published for a wider audience on YouTube, Instagram and TikTok.</p>
+      </header>
+
+      <div class="cr__strip">
+        <a href={yt} target="_blank" rel="noopener" class="cr__thumb" data-reveal>
+          <img src="/assets/img/cr1.webp" width="430" height="242" alt="Chess Replays video — the Ruy Lopez, main line" loading="lazy" />
+          <span class="cr__pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span>
+        </a>
+        <a href={yt} target="_blank" rel="noopener" class="cr__thumb cr__thumb--up" data-reveal>
+          <img src="/assets/img/cr2.webp" width="430" height="242" alt="Chess Replays video — the Najdorf Sicilian" loading="lazy" />
+          <span class="cr__pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span>
+        </a>
+        <a href={yt} target="_blank" rel="noopener" class="cr__thumb" data-reveal>
+          <img src="/assets/img/cr3.webp" width="430" height="242" alt="Chess Replays video — the French Defence" loading="lazy" />
+          <span class="cr__pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span>
+        </a>
       </div>
+
+      <div class="cr__foot" data-reveal>
+        <div class="cr__links">
+          <a href={yt} class="cr__btn cr__btn--yt" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2ZM9.8 15.3V8.7l6 3.3Z"/></svg>
+            YouTube
+          </a>
+          <a href={ig} class="cr__btn cr__btn--ig" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2a3.8 3.8 0 0 1-.9 1.4c-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4a3.8 3.8 0 0 1-1.4-.9 3.8 3.8 0 0 1-.9-1.4c-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1Zm0 1.8c-3.1 0-3.5 0-4.8.1-1.1.1-1.5.2-1.8.3-.5.2-.8.4-1.1.7-.3.3-.5.6-.7 1.1-.1.3-.3.8-.3 1.8-.1 1.3-.1 1.7-.1 4.8s0 3.5.1 4.8c.1 1.1.2 1.5.3 1.8.2.5.4.8.7 1.1.3.3.6.5 1.1.7.3.1.8.3 1.8.3 1.3.1 1.7.1 4.8.1s3.5 0 4.8-.1c1.1-.1 1.5-.2 1.8-.3.5-.2.8-.4 1.1-.7.3-.3.5-.6.7-1.1.1-.3.3-.8.3-1.8.1-1.3.1-1.7.1-4.8s0-3.5-.1-4.8c-.1-1.1-.2-1.5-.3-1.8a2 2 0 0 0-.7-1.1 2 2 0 0 0-1.1-.7c-.3-.1-.8-.3-1.8-.3-1.3-.1-1.7-.1-4.8-.1Zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Zm5.2-3.1a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
+            Instagram
+          </a>
+          <a href={tt} class="cr__btn cr__btn--tt" target="_blank" rel="noopener">TikTok</a>
+        </div>
+        <p class="cr__note">Enjoy the channel? Turn any game into a share-ready video with <a href="/chessshorts/">Chess Shorts</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ PUBLISHING — specialist study material, honestly framed. ░░ -->
+  <section id="publishing" class="pub">
+    <div class="wrap pub__grid">
+      <div class="pub__copy" data-reveal>
+        <p class="pub__kicker">Publishing</p>
+        <h2 class="pub__h">Specialist study material, properly made.</h2>
+        <p class="pub__p">Research volumes that explain a chess opening from both sides — built evidence-first from master games and engine analysis, then typeset with the care of a proper book. Today they ship inside Opening Research Studio; standalone publications will follow.</p>
+        <a href="/publishing/" class="pub__link">Explore publishing <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="pub__plate" data-reveal>
+        <img src="/assets/img/ors-study.webp" width="760" height="1013"
+          alt="A Whiteforge research volume — Ruy Lopez, Complete Guide (C60–C99) — open at the Cozio Defence" loading="lazy" />
+      </figure>
     </div>
   </section>
 
   <style>
-    .eyebrow--b { color: var(--bronze); }
-    .link-arrow { color: var(--ink); font-weight: 500; font-size: 0.92rem; border-bottom: 1px solid var(--bronze); padding-bottom: 1px; white-space: nowrap; }
+    /* ============ FILM HERO ============ */
+    .fh { --overlap: clamp(4.5rem, 13vw, 10.5rem); }
+    .fh__light { background:
+      radial-gradient(52rem 30rem at 85% -6rem, color-mix(in oklab, var(--bronze) 13%, transparent), transparent 62%),
+      radial-gradient(44rem 28rem at 0% 120%, color-mix(in oklab, var(--slate) 7%, transparent), transparent 60%),
+      #FAF8F3; }
+    .fh__mast { display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding-top: clamp(2.6rem, 5vw, 4.2rem);
+      /* reserve room for the reel to ride up into the paper */
+      padding-bottom: calc(clamp(1.8rem, 3.6vw, 3rem) + var(--overlap)); }
+    .fh__kicker { display: inline-flex; align-items: center; gap: 0.9rem;
+      font: 600 0.74rem/1 var(--font-sans); letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--ink-3); margin-bottom: 1.4rem; }
+    .fh__seal { color: var(--ink); }
+    .fh__title { font-size: clamp(3rem, 1.8rem + 6.2vw, 5.9rem); line-height: 0.94; letter-spacing: -0.03em; }
+    .fh__title em { font-style: italic; font-weight: 420; }
+    .fh__lede { font-size: var(--step-1); color: var(--ink-2); line-height: 1.45; max-width: 38ch; margin-top: 1.2rem; }
 
-    /* HERO — integrated, photo bleeds right, text over a naturally light area */
-    .hero { position: relative; background: #FBFAF6; overflow: hidden; }
-    .hero__photo { position: absolute; top: 0; right: 0; bottom: 0; width: 60%;
-      background: url('/assets/img/hero-chess.webp') center right / cover no-repeat; }
-    .hero__photo::after { content: ""; position: absolute; inset: 0;
-      background: linear-gradient(90deg, #FBFAF6 2%, rgba(251,250,246,0) 48%); }
-    .hero__inner { position: relative; display: flex; align-items: center; min-height: clamp(420px, 56vw, 580px); }
-    .hero__text { max-width: 30rem; padding: 2rem 0; }
-    .hero__title { font-size: clamp(3rem,2rem + 5.5vw,5.6rem); line-height: 0.94; letter-spacing: -0.03em; }
-    .hero__title em { font-style: italic; }
-    .hero__lede { font-size: var(--step-1); color: var(--ink-2); max-width: 26ch; margin-top: 1.2rem; line-height: 1.45; }
-    .hero__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; }
-    @media (max-width: 820px){
-      .hero__photo { position: relative; width: 100%; height: 42vw; min-height: 240px; }
-      .hero__photo::after { background: linear-gradient(0deg, #FBFAF6 2%, rgba(251,250,246,0) 55%); }
-      .hero__inner { display: block; min-height: 0; }
-      .hero__text { max-width: none; padding: 1.5rem 0 2.5rem; }
+    /* The ink proscenium: the reel straddles paper and ink. */
+    .fh__dark { display: flow-root; /* keep the negative margin from collapsing through */
+      background:
+      radial-gradient(60rem 26rem at 78% 118%, color-mix(in oklab, var(--bronze) 16%, transparent), transparent 62%),
+      var(--ink);
+      padding-bottom: clamp(1.6rem, 3vw, 2.4rem); }
+    .fh__cinema { margin: calc(var(--overlap) * -1) 0 0;
+      border-radius: 10px; overflow: hidden; background: #0d1419;
+      border: 1px solid color-mix(in oklab, var(--bronze) 36%, transparent);
+      box-shadow: 0 40px 90px -40px rgba(10, 16, 20, 0.65); }
+    .fh__cinema video { display: block; width: 100%; height: auto; }
+    .fh__meta { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; flex-wrap: wrap;
+      padding-top: clamp(1.2rem, 2.4vw, 1.8rem); }
+    .fh__credit { font-size: 0.92rem; color: color-mix(in oklab, var(--paper) 62%, transparent); max-width: 52ch; line-height: 1.55; }
+    .fh__reel { display: inline-block; margin-right: 0.9rem; padding: 0.32em 0.75em; border-radius: 100px;
+      font: 600 0.7rem/1 var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--bronze); border: 1px solid color-mix(in oklab, var(--bronze) 55%, transparent); white-space: nowrap; }
+    .fh__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+    .btn--paper { --_bg: var(--paper); --_fg: var(--ink); }
+    .btn--paper:hover { box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.55); }
+    .btn--outline { --_bg: transparent; --_fg: var(--paper); border-color: color-mix(in oklab, var(--paper) 38%, transparent); }
+    .btn--outline:hover { border-color: color-mix(in oklab, var(--paper) 75%, transparent); }
+
+    /* ============ SOFTWARE LEDGER ============ */
+    .led { padding: clamp(3.2rem, 6.5vw, 5.4rem) 0 clamp(2.6rem, 5vw, 4rem); }
+    .led__head { max-width: 58ch; margin-bottom: clamp(2rem, 3.6vw, 3rem); }
+    .led__h { font-size: var(--step-3); letter-spacing: -0.02em; }
+    .led__p { color: var(--ink-2); margin-top: 0.8rem; line-height: 1.55; max-width: 54ch; }
+
+    .led__rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+    .led__row { display: grid; grid-template-columns: 4.2rem minmax(0, 1.25fr) minmax(0, 0.9fr);
+      gap: 0.6rem clamp(1.4rem, 3vw, 3rem); align-items: start;
+      padding: clamp(1.5rem, 2.6vw, 2.2rem) 0; border-bottom: 1px solid var(--line); }
+    .led__num { font: 500 0.95rem/1 var(--font-mono); color: var(--accent); padding-top: 0.45rem; }
+    .led__name { font-size: clamp(1.45rem, 2vw, 1.8rem); letter-spacing: -0.015em; }
+    .led__claim { font-family: var(--font-display); font-style: italic; font-size: 1.08rem; color: var(--ink-2); margin-top: 0.45rem; }
+    .led__desc { font-size: 0.95rem; color: var(--ink-2); line-height: 1.6; margin-top: 0.7rem; max-width: 52ch; }
+    .led__side { display: flex; flex-direction: column; align-items: flex-start; gap: 0.95rem; padding-top: 0.3rem; }
+    .led__spec { width: 100%; font: 400 0.74rem/1.5 var(--font-mono); letter-spacing: 0.01em; color: var(--ink-3);
+      border-bottom: 1px solid var(--line); padding-bottom: 0.55rem; white-space: nowrap; overflow: hidden; }
+    .led__icons { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+    .led__icons img { width: 40px; height: 40px; border-radius: 9px; box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.45); }
+    .led__link { font: 600 0.9rem/1 var(--font-sans); color: var(--ink); border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; }
+    .led__link span { display: inline-block; transition: transform 0.35s var(--ease); }
+    .led__link:hover span { transform: translateX(4px); }
+
+    .led__also { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 0.7rem; margin-top: 1.7rem;
+      font-size: 0.92rem; color: var(--ink-2); }
+    .led__also img { border-radius: 6px; }
+    .led__also a { font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--bronze); }
+    .led__all { margin-left: auto; white-space: nowrap; }
+
+    @media (max-width: 900px) {
+      .led__row { grid-template-columns: 2.6rem minmax(0, 1fr); }
+      .led__side { grid-column: 2; }
     }
 
-    /* TRUST STRIP */
-    .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .strip__row { display: grid; grid-template-columns: repeat(4,1fr); }
-    .strip__item { display: flex; align-items: center; gap: 0.7rem; padding: 1.1rem 0.5rem; justify-content: center; font-size: 0.92rem; color: var(--ink-2); border-left: 1px solid var(--line); }
-    .strip__item:first-child { border-left: 0; }
-    .strip__i { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; flex: none; }
-    @media (max-width: 680px){ .strip__row { grid-template-columns: 1fr 1fr; } .strip__item:nth-child(odd){ border-left: 0; } .strip__item:nth-child(n+3){ border-top: 1px solid var(--line); } }
+    /* ============ ORS — the dark room ============ */
+    .ors { background:
+      radial-gradient(56rem 30rem at 85% -12rem, color-mix(in oklab, var(--bronze) 14%, transparent), transparent 58%),
+      #141B20; color: #E9E4D8;
+      padding: clamp(3.2rem, 6.5vw, 5.6rem) 0; }
+    .ors__grid { display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      gap: clamp(2rem, 4vw, 3.6rem); align-items: center; }
+    .ors__eyebrow { font: 600 0.72rem/1 var(--font-sans); letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--bronze); margin-bottom: 1.1rem; display: inline-flex; align-items: center; gap: 0.6em; }
+    .ors__eyebrow::before { content: ""; width: 1.7rem; height: 1px; background: var(--bronze); }
+    .ors__h { font-size: clamp(2.1rem, 3.4vw, 3.1rem); letter-spacing: -0.02em; line-height: 1; color: #F6F2E9; }
+    .ors__tag { font-family: var(--font-display); font-style: italic; font-size: var(--step-1); color: #BFB9AB; margin-top: 0.7rem; }
+    .ors__p { color: #BFB9AB; line-height: 1.6; margin-top: 1rem; max-width: 46ch; }
+    .ors__feats { list-style: none; margin: 1.3rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
+    .ors__feats li { position: relative; padding-left: 1.5rem; font-size: 0.95rem; color: #BFB9AB; }
+    .ors__feats li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.95rem; height: 1px; background: var(--bronze); }
+    .ors__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 1.7rem; }
+    .ors__status { font: 600 0.72rem/1.4 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: #8d8577; }
+    .ors__note { margin-top: 0.9rem; font-size: 0.82rem; color: #8d8577; text-align: right; }
+    @media (max-width: 880px) {
+      .ors__grid { grid-template-columns: 1fr; }
+      .ors__note { text-align: left; }
+    }
 
-    /* ORS FLAGSHIP */
-    .flag { padding: clamp(2.8rem,5vw,4.5rem) 0; }
-    .flag__head { max-width: 46ch; margin-bottom: 2rem; }
-    .flag__h { font-size: clamp(2rem,3.5vw,3.2rem); line-height: 1.0; letter-spacing: -0.02em; }
-    .flag__p { color: var(--ink-2); margin: 1rem 0 1.4rem; line-height: 1.55; }
-    .flag__media { position: relative; }
-    .flag__study { position: absolute; right: 1.5rem; bottom: -1.8rem; width: 15%; max-width: 135px; border-radius: 5px; box-shadow: var(--shadow); border: 1px solid var(--line); transform: rotate(3deg); }
-    @media (max-width: 560px){ .flag__study { display: none; } }
-
-    /* CHESS REPLAYS — dark feature */
-    .cr { background: #14110D; color: #F2EEE6; padding: clamp(2.8rem,5vw,4.5rem) 0; }
-    .cr__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.8rem; }
-    .cr__eye { color: var(--bronze); }
-    .cr__h { font-size: clamp(2.2rem,4vw,3.4rem); color: #F2EEE6; }
-    .cr__p { color: #C9C2B4; max-width: 46ch; margin-top: 0.8rem; line-height: 1.55; }
-    .cr__p strong { color: #F2EEE6; }
-    .cr__links { display: flex; gap: 0.7rem; flex-wrap: wrap; }
-    .cr__btn { font-family: var(--font-sans); font-weight: 600; font-size: 0.9rem; padding: 0.7em 1.3em; border-radius: 7px; color: #14110D; }
-    .cr__btn--yt { background: #FF4136; color: #fff; }
-    .cr__btn--ig { background: #E1306C; color: #fff; }
-    .cr__btn--ghost { background: transparent; color: #F2EEE6; border: 1px solid rgba(242,238,230,0.4); }
-    .cr__grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; }
-    .cr__thumb { position: relative; display: block; border-radius: 10px; overflow: hidden; border: 1px solid rgba(242,238,230,0.12); }
+    /* ============ CHESS REPLAYS — warm light, colour earns its keep ============ */
+    .cr { background: var(--tint); border-block: 1px solid var(--line);
+      padding: clamp(3.2rem, 6.5vw, 5.4rem) 0; overflow: hidden; }
+    .cr__row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; }
+    .cr__h { font-size: clamp(2.3rem, 4.2vw, 3.6rem); letter-spacing: -0.02em; }
+    .cr__count { font-family: var(--font-display); font-size: clamp(1.6rem, 2.6vw, 2.3rem); color: var(--ink);
+      white-space: nowrap; }
+    .cr__count span { color: var(--bronze); }
+    .cr__count em { font: 600 0.7rem/1 var(--font-sans); letter-spacing: 0.24em; text-transform: uppercase;
+      font-style: normal; color: var(--ink-3); margin-left: 0.5rem; }
+    .cr__p { color: var(--ink-2); max-width: 58ch; margin-top: 0.9rem; line-height: 1.55; }
+    .cr__strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.9rem, 1.6vw, 1.3rem);
+      margin-top: clamp(1.8rem, 3.2vw, 2.6rem); }
+    .cr__thumb { position: relative; display: block; border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--line-strong); box-shadow: var(--shadow-sm); background: #15110B; }
+    .cr__thumb--up { transform: translateY(-0.9rem); }
     .cr__thumb img { width: 100%; display: block; transition: transform 0.5s var(--ease); }
-    .cr__thumb:hover img { transform: scale(1.04); }
-    .cr__pl { position: absolute; inset: 0; margin: auto; width: 46px; height: 46px; border-radius: 50%; background: rgba(20,17,13,0.6); color: #fff; display: grid; place-items: center; font-size: 0.9rem; }
-    .cr__note { margin-top: 1.5rem; color: #C9C2B4; font-size: 0.95rem; }
-    .cr__note a { color: var(--bronze); text-decoration: underline; text-underline-offset: 2px; }
-    @media (max-width: 680px){ .cr__grid { grid-template-columns: 1fr; } }
+    .cr__thumb:hover img { transform: scale(1.05); }
+    .cr__pl { position: absolute; inset: 0; margin: auto; width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(13, 10, 6, 0.6); border: 1px solid rgba(255, 253, 249, 0.35); color: #fff;
+      display: grid; place-items: center; transition: background 0.3s, border-color 0.3s; }
+    .cr__thumb:hover .cr__pl { background: #E62117; border-color: transparent; }
+    .cr__foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap;
+      margin-top: clamp(1.6rem, 3vw, 2.2rem); }
+    .cr__links { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    .cr__btn { display: inline-flex; align-items: center; gap: 0.5em; font: 650 0.9rem/1 var(--font-sans);
+      padding: 0.75em 1.25em; border-radius: 100px; transition: transform 0.35s var(--ease), box-shadow 0.35s; }
+    .cr__btn:hover { transform: translateY(-2px); }
+    .cr__btn--yt { background: #E62117; color: #fff; }
+    .cr__btn--yt:hover { box-shadow: 0 12px 28px -12px rgba(230, 33, 23, 0.6); }
+    .cr__btn--ig { background: linear-gradient(45deg, #F58529, #DD2A7B 55%, #8134AF); color: #fff; }
+    .cr__btn--ig:hover { box-shadow: 0 12px 28px -12px rgba(221, 42, 123, 0.55); }
+    .cr__btn--tt { color: var(--ink); border: 1px solid var(--line-strong); background: var(--card); }
+    .cr__btn--tt:hover { border-color: var(--ink); }
+    .cr__note { font-size: 0.92rem; color: var(--ink-2); }
+    .cr__note a { font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--bronze); }
+    @media (max-width: 820px) {
+      .cr__strip { grid-template-columns: 1fr; }
+      .cr__thumb--up { transform: none; }
+    }
 
-    /* SOFTWARE spotlight + strip */
-    .soft { padding: clamp(2.8rem,5vw,4.5rem) 0; }
-    .soft__spot { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(1.8rem,4vw,3.5rem); align-items: center; margin-bottom: clamp(2.5rem,5vw,3.5rem); }
-    .soft__photo { margin: 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: #000; }
-    .soft__photo img { width: 100%; display: block; }
-    .soft__h { font-size: clamp(1.8rem,3vw,2.6rem); line-height: 1.04; letter-spacing: -0.02em; }
-    .soft__p { color: var(--ink-2); margin: 1rem 0 1.2rem; line-height: 1.55; max-width: 44ch; }
-    @media (max-width: 760px){ .soft__spot { grid-template-columns: 1fr; } }
-    .more__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-bottom: 1rem; margin-bottom: 1.3rem; border-bottom: 1px solid var(--line); }
-    .more__h { font-size: var(--step-2); }
-    .more__row { display: grid; grid-template-columns: repeat(5,1fr); gap: 1rem; }
-    .chip { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; padding: 1.3rem 0.8rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); transition: border-color 0.3s, transform 0.3s var(--ease); }
-    .chip:hover { border-color: var(--line-strong); transform: translateY(-3px); }
-    .chip img { border-radius: 13px; width: 56px; height: 56px; object-fit: cover; }
-    .chip__name { font-family: var(--font-display); font-size: 1rem; }
-    .chip__plat { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); }
-    @media (max-width: 760px){ .more__row { grid-template-columns: repeat(3,1fr); } }
-    @media (max-width: 440px){ .more__row { grid-template-columns: repeat(2,1fr); } }
-
-    /* PUBLISHING */
-    .pub { padding: 0 0 clamp(3rem,6vw,5rem); }
-    .pub__grid { display: grid; grid-template-columns: 0.5fr 1fr; gap: clamp(2rem,4vw,3.5rem); align-items: center; }
-    .pub__photo { margin: 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); max-width: 260px; }
-    .pub__photo img { width: 100%; display: block; }
-    .pub__h { font-size: clamp(1.8rem,3vw,2.6rem); }
-    .pub__p { color: var(--ink-2); margin: 1rem 0 1.2rem; line-height: 1.6; max-width: 48ch; }
-    @media (max-width: 680px){ .pub__grid { grid-template-columns: 1fr; } .pub__photo { max-width: 200px; } }
+    /* ============ PUBLISHING ============ */
+    .pub { padding: clamp(3.2rem, 6.5vw, 5.2rem) 0; }
+    .pub__grid { display: grid; grid-template-columns: minmax(0, 0.58fr) minmax(0, 0.42fr);
+      gap: clamp(2rem, 4.5vw, 4rem); align-items: center; }
+    .pub__plate { margin: 0; justify-self: center; width: min(100%, 330px); padding: clamp(1rem, 2vw, 1.5rem);
+      background: var(--photo); border-radius: var(--radius-lg); }
+    .pub__plate img { width: 100%; display: block; border-radius: 8px; border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow); }
+    .pub__kicker { font: 650 0.7rem/1 var(--font-sans); letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--forest); margin-bottom: 1rem; display: inline-flex; align-items: center; gap: 0.6em; }
+    .pub__kicker::before { content: ""; width: 1.7rem; height: 1px; background: var(--bronze); }
+    .pub__h { font-size: clamp(1.9rem, 3vw, 2.7rem); letter-spacing: -0.02em; line-height: 1.04; }
+    .pub__p { color: var(--ink-2); line-height: 1.6; margin: 1rem 0 1.4rem; max-width: 52ch; }
+    .pub__link { font: 600 0.95rem/1 var(--font-sans); color: var(--ink); border-bottom: 1.5px solid var(--forest); padding-bottom: 2px; }
+    .pub__link span { display: inline-block; transition: transform 0.35s var(--ease); }
+    .pub__link:hover span { transform: translateX(4px); }
+    @media (max-width: 760px) {
+      .pub__grid { grid-template-columns: 1fr; }
+      .pub__plate { justify-self: start; width: min(100%, 280px); }
+    }
   </style>
 </BaseLayout>
