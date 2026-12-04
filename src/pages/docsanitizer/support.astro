@@ -12,14 +12,14 @@ const html = `<header class="page-title">
         <strong>Contents</strong>
         <ol>
           <li><a href="#what-is">What is Doc Sanitizer?</a></li>
-          <li><a href="#beta">Is Doc Sanitizer stable? What does the beta status mean?</a></li>
+          <li><a href="#stable">Is Doc Sanitizer stable and ready to use?</a></li>
           <li><a href="#how-works">How does sanitisation work?</a></li>
           <li><a href="#what-its-finding">What kinds of hidden data does it actually find?</a></li>
           <li><a href="#quick-action">Can I right-click a document in Finder to sanitise it?</a></li>
           <li><a href="#vs-others">How is this different from PDF Sanitizer / Image Sanitizer?</a></li>
           <li><a href="#privacy">Where is my data stored?</a></li>
           <li><a href="#requirements">System requirements</a></li>
-          <li><a href="#download">How do I download the beta?</a></li>
+          <li><a href="#download">How do I download it?</a></li>
           <li><a href="#install">How do I install it?</a></li>
           <li><a href="#first-launch">What happens on first launch?</a></li>
           <li><a href="#unidentified">macOS says the app is from an unidentified developer</a></li>
@@ -35,12 +35,12 @@ const html = `<header class="page-title">
       <p>Doc Sanitizer is a local-first macOS app that strips hidden data from Word (<code>.docx</code>), Excel (<code>.xlsx</code>) and PowerPoint (<code>.pptx</code>) documents &mdash; authors and editors, tracked changes, comments, speaker notes, pivot caches, hidden sheets and slides, custom XML compliance tags, embedded files, VBA macros. Every save is re-inspected and verified before the app reports success.</p>
       <p>It is a companion to <a href="/imagesanitizer/">Image Sanitizer</a> (hidden data in JPEG/PNG/HEIC/WebP/TIFF), <a href="/pdfsanitizer/">PDF Sanitizer</a> (hidden data in PDFs), and <a href="/pdfredaction/">PDF Redaction</a> (visible content in PDFs). Use Doc Sanitizer when you need to share an Office document without revealing who wrote it, who edited it, what they changed, what they wrote in the comments, or what data sat behind a pivot table before you filtered it.</p>
 
-      <h2 id="beta">Is Doc Sanitizer stable? What does the beta status mean?</h2>
-      <p>Doc Sanitizer is currently in beta. The core sanitisation engine is feature-complete and every save is verified before completing, but the app has not yet had wide real-world exercise across every kind of document in the wild. Treat beta builds accordingly:</p>
+      <h2 id="stable">Is Doc Sanitizer stable and ready to use?</h2>
+      <p>Yes. Doc Sanitizer is a released, paid app. Its core sanitisation engine is feature-complete and every save is verified before completing. As with any tool that handles sensitive documents, a few sensible habits are worth keeping:</p>
       <ul>
         <li>Always keep the original document. Doc Sanitizer never overwrites it by default, but you should keep your own backups regardless.</li>
         <li>If the sanitised output is going somewhere sensitive (publication, court filing, news outlet, FOIA response), open it in a different OOXML viewer and re-check the metadata using a separate tool such as <code>unzip</code> + <code>cat docProps/core.xml</code> or one of the open-source OOXML inspectors.</li>
-        <li>Report anything unexpected &mdash; that&rsquo;s what beta is for.</li>
+        <li>Report anything unexpected &mdash; we read every message.</li>
       </ul>
 
       <h2 id="how-works">How does sanitisation work?</h2>
@@ -100,8 +100,8 @@ const html = `<header class="page-title">
         <li>Around 100 MB of free disk space.</li>
       </ul>
 
-      <h2 id="download">How do I download the beta?</h2>
-      <p>Doc Sanitizer is in public beta. Download the disk image matching your Mac&rsquo;s processor:</p>
+      <h2 id="download">How do I download it?</h2>
+      <p>Doc Sanitizer is available now. Download the disk image matching your Mac&rsquo;s processor:</p>
       <ul>
         <li><a href="https://github.com/whiten1968/DocSanitizer-downloads/releases/latest/download/DocSanitizer-aarch64.dmg">DocSanitizer-aarch64.dmg</a> &mdash; Apple Silicon (M1, M2, M3, M4).</li>
         <li><a href="https://github.com/whiten1968/DocSanitizer-downloads/releases/latest/download/DocSanitizer-x86_64.dmg">DocSanitizer-x86_64.dmg</a> &mdash; Intel Macs.</li>

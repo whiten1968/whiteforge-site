@@ -42,7 +42,7 @@ export const products = [
     slug: 'tgtimer', name: 'TG Timer', category: 'watch', status: 'available',
     platforms: ['iOS'],
     tagline: 'A timegrapher in your pocket.',
-    description: 'Precision timing instrument for mechanical watches. Measure rate, beat error, and amplitude — the same readings as a bench timegrapher — using a piezo contact microphone connected to your iPhone.',
+    description: 'Precision timing instrument for mechanical watches. Measure rate, beat error, and amplitude — the same readings as a bench timegrapher — using your iPhone’s built-in microphone, or an optional piezo contact mic.',
     icon: '/assets/tgtimer-icon.png',
     shots: ['/assets/tgtimer-measure.webp', '/assets/tgtimer-report.webp', '/assets/tgtimer-setup.webp'],
     channel: 'appstore',

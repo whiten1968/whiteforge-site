@@ -8,7 +8,7 @@ valid games (PGN).
 ## Photography (authentic, traceable provenance)
 | File | Subject | Source / provenance | Licence |
 |---|---|---|---|
-| `verge-watch.webp` (1200×1600) | 17th-century gilt verge watch, movement side with pierced balance cock | Wikimedia Commons — *Watch (48709445221).jpg*, **Auckland War Memorial Museum** collections. EXIF verified: **Canon EOS 5DS**, 100 mm macro, f/7.1, ISO 100, 2017-10-26. Cropped from the 8688×5792 original. | **CC BY 2.0** (credited in hero caption + here) |
+| `verge-watch.webp` (1200×1600) | 17th-century gilt verge watch, movement side with pierced balance cock — *not currently used on any page* | Wikimedia Commons — *Watch (48709445221).jpg*, **Auckland War Memorial Museum** collections. EXIF verified: **Canon EOS 5DS**, 100 mm macro, f/7.1, ISO 100, 2017-10-26. Cropped from the 8688×5792 original. | **CC BY 2.0** (no on-page attribution owed while unused; attribution would be required if it is used on any page) |
 | `watch-movement-800.webp` (800×800) | Mechanical pocket-watch movement (Léon L. Gallet, 1879) | Wikimedia Commons — *Leon l gallet pocket watch movement 1879*, uploader **Time Maven** (en.wikipedia → Commons). Re-fetched 2026-12-03 at the full 800×800 original and re-optimised directly from the source JPEG (replaces the older 760 px derivative `watch-movement.webp`). | **Public domain** |
 | `hero-chess.webp` | Wooden Staunton chess set (correct setup) — *not currently used on the homepage* | Wikimedia Commons — *Chess game Staunton No. 6*, by **Wilfredo Rodríguez (Wilfredor)**, shot on a **Nikon Z 7II** (EXIF) | **CC0** |
 
@@ -22,6 +22,11 @@ valid games (PGN).
 | `cr1–4.webp`, `chess-replays-still.webp` | Older, smaller Chess Replays frames — superseded on the homepage by the native-resolution exports above |
 | `chessshorts-home.webp` | Genuine **Chess Shorts** app screenshot |
 | (`/assets/tgtimer-*.webp`) | Genuine **TG Timer** app screenshots |
+
+## Audio / video
+| File | Music / source | Licence |
+|---|---|---|
+| `opening-research-studio-tour.mp4` | Background music is the Pixabay track **"Technology Trailer"** (ID 635597) by user **the_mountain** (`pixabay.com/users/the_mountain-3616498/`), `pixabay.com/music/main-title-technology-trailer-635597/`. Licence certificate on file at `~/Projects/Opening Research Studio/video/audio/the_mountain-LICENSE.txt` (downloaded 2026-11-26). | **Pixabay Content Licence** — commercial use permitted, **no attribution required** |
 
 ## Channel links (verified live, 2026-12-03)
 - YouTube `https://www.youtube.com/@chessreplays101` (200) · Instagram `https://www.instagram.com/chessreplays/` (200) · TikTok `https://www.tiktok.com/@chessreplays101` (200). (The `@chessreplays` YouTube handle 404s and is **not** used.)

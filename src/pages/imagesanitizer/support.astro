@@ -12,14 +12,14 @@ const html = `<header class="page-title">
         <strong>Contents</strong>
         <ol>
           <li><a href="#what-is">What is Image Sanitizer?</a></li>
-          <li><a href="#beta">Is Image Sanitizer stable? What does the beta status mean?</a></li>
+          <li><a href="#stable">Is Image Sanitizer stable and ready to use?</a></li>
           <li><a href="#how-works">How does sanitisation work?</a></li>
           <li><a href="#gps-map">Why does it show my photo on a world map?</a></li>
           <li><a href="#quick-action">Can I right-click an image in Finder to sanitise it?</a></li>
           <li><a href="#vs-others">How is this different from PDF Sanitizer / PDF Redaction?</a></li>
           <li><a href="#privacy">Where is my data stored?</a></li>
           <li><a href="#requirements">System requirements</a></li>
-          <li><a href="#download">How do I download the beta?</a></li>
+          <li><a href="#download">How do I download it?</a></li>
           <li><a href="#install">How do I install it?</a></li>
           <li><a href="#first-launch">What happens on first launch?</a></li>
           <li><a href="#unidentified">macOS says the app is from an unidentified developer</a></li>
@@ -35,12 +35,12 @@ const html = `<header class="page-title">
       <p>Image Sanitizer is a local-first macOS app that strips EXIF, GPS coordinates, IPTC, XMP and other hidden metadata from JPEG, PNG, WebP, TIFF and HEIC/HEIF images. Every save is re-opened and verified before the app reports success.</p>
       <p>It is a companion to <a href="/pdfsanitizer/">PDF Sanitizer</a> (hidden data in PDFs) and <a href="/pdfredaction/">PDF Redaction</a> (visible content in PDFs). Use Image Sanitizer when you need to share a photo without revealing the camera you took it on, where you were when you took it, or any of the other invisible data the photo carries.</p>
 
-      <h2 id="beta">Is Image Sanitizer stable? What does the beta status mean?</h2>
-      <p>Image Sanitizer is currently in beta. The core sanitisation engine is feature-complete and every save is verified before completing, but the app has not yet had wide real-world exercise across every kind of image in the wild. Treat beta builds accordingly:</p>
+      <h2 id="stable">Is Image Sanitizer stable and ready to use?</h2>
+      <p>Yes. Image Sanitizer is a released, paid app. Its core sanitisation engine is feature-complete and every save is verified before completing. As with any tool that handles sensitive files, a few sensible habits are worth keeping:</p>
       <ul>
         <li>Always keep the original image. Image Sanitizer never overwrites it by default, but you should keep your own backups regardless.</li>
         <li>If the sanitised output is going somewhere sensitive (publication, court filing, news outlet), open it in a different image viewer and re-check the metadata using a separate tool such as <code>exiftool</code>.</li>
-        <li>Report anything unexpected &mdash; that&rsquo;s what beta is for.</li>
+        <li>Report anything unexpected &mdash; we read every message.</li>
       </ul>
 
       <h2 id="how-works">How does sanitisation work?</h2>
@@ -82,8 +82,8 @@ const html = `<header class="page-title">
         <li>Around 100 MB of free disk space.</li>
       </ul>
 
-      <h2 id="download">How do I download the beta?</h2>
-      <p>Image Sanitizer is in public beta. Download the disk image matching your Mac&rsquo;s processor:</p>
+      <h2 id="download">How do I download it?</h2>
+      <p>Image Sanitizer is available now. Download the disk image matching your Mac&rsquo;s processor:</p>
       <ul>
         <li><a href="https://github.com/whiten1968/ImageSanitizer-downloads/releases/latest/download/ImageSanitizer-aarch64.dmg">ImageSanitizer-aarch64.dmg</a> &mdash; Apple Silicon (M1, M2, M3, M4).</li>
         <li><a href="https://github.com/whiten1968/ImageSanitizer-downloads/releases/latest/download/ImageSanitizer-x86_64.dmg">ImageSanitizer-x86_64.dmg</a> &mdash; Intel Macs.</li>
