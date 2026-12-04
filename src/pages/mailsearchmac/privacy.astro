@@ -47,8 +47,7 @@ const html = `<header class="page-title">
       <p>None of this leaves your device.</p>
 
       <h2 id="received">3. Data Whiteforge receives</h2>
-      <p>None. MailSearch does not send your email, your tokens, your search queries, or your usage to Whiteforge. There are no Whiteforge servers in the mail-fetching data path. The app contains no analytics SDKs, no crash-reporting SDKs, no advertising SDKs, no third-party tracking libraries.</p>
-      <p>The single optional exception is the auto-update check described below, which (when enabled) makes one HTTPS request per launch to GitHub. That request still does not pass through Whiteforge servers.</p>
+      <p>None. MailSearch does not send your email, your tokens, your search queries, or your usage to Whiteforge. There are no Whiteforge servers in the mail-fetching data path. The app contains no analytics SDKs, no crash-reporting SDKs, no advertising SDKs, no third-party tracking libraries. It runs no update-check requests of its own &mdash; updates are delivered by the App&nbsp;Store (see section 4.3).</p>
 
       <h2 id="network">4. Network activity</h2>
       <p>MailSearch makes the following kinds of network connections:</p>
@@ -67,7 +66,7 @@ const html = `<header class="page-title">
       <p>When you click <em>+ Add Gmail</em> or <em>+ Add Outlook</em>, MailSearch opens the provider&rsquo;s consent page in your default browser. That page is hosted by Google / Microsoft respectively. After you grant access, the browser redirects to a one-shot loopback HTTP listener on <code>127.0.0.1</code> / <code>localhost</code> running inside MailSearch on your Mac. The listener picks up the authorisation code, MailSearch swaps it for access + refresh tokens via the provider&rsquo;s token endpoint, and the loopback server shuts down. The whole exchange happens on your machine; Whiteforge is not involved.</p>
 
       <h3>4.3 App updates</h3>
-      <p>The forthcoming version of MailSearch for Mac is distributed through the Apple App&nbsp;Store, so updates are delivered and managed by the App&nbsp;Store. MailSearch does not run its own update-check requests, and no mail content, tokens, or telemetry are involved.</p>
+      <p>When it returns, MailSearch for Mac will be distributed through the Apple App&nbsp;Store, so updates are delivered and managed by the App&nbsp;Store. MailSearch does not run its own update-check requests, and no mail content, tokens, or telemetry are involved.</p>
 
       <h2 id="tokens">5. How authentication tokens are stored</h2>
       <p>Credentials for each connected account live in the macOS Keychain &mdash; the OS-managed encrypted credential store, the same place Mail.app, Safari, and other native apps store passwords. Specifically:</p>
@@ -92,7 +91,7 @@ const html = `<header class="page-title">
         <li><strong>Search index + body cache</strong>: <code>~/Library/Application&nbsp;Support/uk.co.whiteforgetech.mailsearchmac/mailsearchmac.db</code> (and its <code>-wal</code> / <code>-shm</code> sidecar files).</li>
         <li><strong>Connected-account list</strong>: <code>~/Library/Application&nbsp;Support/uk.co.whiteforgetech.mailsearchmac/accounts.json</code>. Contains the account id (typically your email), provider kind, display name, and the IMAP server hostname for IMAP accounts. No passwords, no tokens.</li>
         <li><strong>Tokens + IMAP passwords</strong>: macOS Keychain (see <a href="#tokens">section 5</a>).</li>
-        <li><strong>Settings preferences</strong> (auto-update toggle, last-used UI state): browser-style <code>localStorage</code> inside MailSearch&rsquo;s WebView, scoped to MailSearch only.</li>
+        <li><strong>Settings preferences</strong> (last-used UI state): browser-style <code>localStorage</code> inside MailSearch&rsquo;s WebView, scoped to MailSearch only.</li>
       </ul>
 
       <h2 id="deletion">8. Deletion</h2>

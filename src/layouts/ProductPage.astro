@@ -17,6 +17,16 @@ const desc = `${p.name} — ${p.tagline} ${p.description}`.slice(0, 180);
 
 // Structured data (SoftwareApplication). Only include an Offer when we have a real price.
 const priceNum = p.price ? Number(String(p.price).replace(/[^0-9.]/g, '')) : null;
+
+// Developer/publisher differs by distribution channel:
+//  - Direct-download apps (sold via Lemon Squeezy): Whiteforge Technologies Ltd
+//    is both the developer (author) and the publisher/seller.
+//  - App Store apps: Whiteforge Technologies Ltd is the developer (author), but
+//    the App Store listing is published under the owner's personal Apple Developer
+//    account, so the publisher reflects that personal identity — not the company.
+const company = { '@type': 'Organization', name: 'Whiteforge Technologies Ltd' };
+const directDownload = p.channel === 'lemonsqueezy' || p.channel === 'both';
+const primaryIsAppStore = p.channel === 'appstore';
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -24,13 +34,15 @@ const jsonld = {
   description: p.description,
   operatingSystem: (p.platforms || []).join(', '),
   applicationCategory: 'UtilitiesApplication',
-  publisher: { '@type': 'Organization', name: 'Whiteforge Technologies Ltd' },
+  author: company,
+  publisher: directDownload ? company : { '@type': 'Person', name: 'Nick White' },
   ...(priceNum != null ? { offers: { '@type': 'Offer', price: priceNum, priceCurrency: 'GBP' } } : {}),
 };
 ---
 <BaseLayout title={p.name} description={desc} path={`/${p.slug}/`} ogImage={p.icon}>
   <article class="pp">
     <script type="application/ld+json" set:html={JSON.stringify(jsonld)} is:inline></script>
+    {directDownload && <script is:inline defer src="https://app.lemonsqueezy.com/js/lemon.js"></script>}
     <!-- HERO -->
     <section class="pp-hero">
       <div class="wrap pp-hero__grid">
@@ -45,8 +57,8 @@ const jsonld = {
           </div>
           <p class="pp-hero__tag lede">{p.tagline}</p>
           <div class="pp-hero__cta">
-            {primary && <a href={primary.href} class={`btn btn--primary ${primary.cls || ''}`}>{primary.label} <span class="btn__arrow">→</span></a>}
-            {p.channel === 'both' && p.appStore && <a href={p.appStore} class="btn btn--ghost">App Store</a>}
+            {primary && <a href={primary.href} class={`btn btn--primary ${primary.cls || ''}`} data-appstore={primaryIsAppStore ? '' : undefined}>{primary.label} <span class="btn__arrow">→</span></a>}
+            {p.channel === 'both' && p.appStore && <a href={p.appStore} class="btn btn--ghost" data-appstore>App Store</a>}
             {p.status === 'soon' && !primary && <span class="badge-soon">Coming soon</span>}
           </div>
           <p class="pp-hero__by">by <span class="wordmark" style="font-size:0.72rem">WHITE<span class="dot">·</span>FORGE</span></p>
@@ -92,8 +104,8 @@ const jsonld = {
           <h2 class="h2">{p.status === 'available' ? 'Available now.' : 'Coming soon.'}</h2>
           {p.price && <p class="pp-price">{p.price}{p.channel === 'both' ? ' · one-time, for Mac' : p.channel === 'lemonsqueezy' ? ' · one-time licence' : ''}</p>}
           <div class="pp-hero__cta">
-            {primary && <a href={primary.href} class={`btn btn--primary ${primary.cls || ''}`}>{primary.label} <span class="btn__arrow">→</span></a>}
-            {p.channel === 'both' && p.appStore && <a href={p.appStore} class="btn btn--ghost">App Store</a>}
+            {primary && <a href={primary.href} class={`btn btn--primary ${primary.cls || ''}`} data-appstore={primaryIsAppStore ? '' : undefined}>{primary.label} <span class="btn__arrow">→</span></a>}
+            {p.channel === 'both' && p.appStore && <a href={p.appStore} class="btn btn--ghost" data-appstore>App Store</a>}
           </div>
           {p.downloads && (
             <p class="pp-dl">Direct download:

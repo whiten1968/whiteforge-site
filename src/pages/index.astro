@@ -20,8 +20,6 @@ const cleared = p('cleared');
 const yt = 'https://www.youtube.com/@chessreplays101';
 const ig = 'https://www.instagram.com/chessreplays/';
 const tt = 'https://www.tiktok.com/@chessreplays101';
-const notifyOrs = 'mailto:support@whiteforgetech.co.uk?subject=Opening%20Research%20Studio';
-const notifyNext = 'mailto:support@whiteforgetech.co.uk?subject=Whiteforge%20launch%20news';
 ---
 <!--
   IMAGE PROVENANCE (full register: /public/assets/img/CREDITS.md)
@@ -161,7 +159,7 @@ const notifyNext = 'mailto:support@whiteforgetech.co.uk?subject=Whiteforge%20lau
             <li><span>Training</span>Spaced repetition built from your own repertoire</li>
           </ul>
           <div class="cta-row">
-            <a class="cta cta--ink" href={notifyOrs}>Get notified</a>
+            <a class="cta cta--ink" href="#signup">Get notified</a>
             <a class="cta cta--line" href="/opening-research-studio/">More about ORS</a>
           </div>
         </div>
@@ -224,14 +222,25 @@ const notifyNext = 'mailto:support@whiteforgetech.co.uk?subject=Whiteforge%20lau
   </section>
 
   <!-- ░░ 5 · THE MODEL — watch → keep ░░ -->
-  <section class="next" aria-label="What’s next">
+  <section class="next" id="signup" aria-label="What’s next">
     <div class="hwrap next__inner" data-reveal>
       <h2 class="next__h">Watch free. <span class="next__keep">Keep the good stuff.</span></h2>
       <p class="next__p">
         The videos are free, every day. The software is paid, and built to last.
         When the next thing ships — Opening Research Studio first — hear about it by email.
       </p>
-      <a class="cta cta--ink" href={notifyNext}>Get launch emails</a>
+      <!--
+        Mailing-list sign-up — restores the EmailOctopus signup that lived on the
+        pre-redesign site. Reuses the EXISTING "Basic" form (id 867be5b4-e9ae-11f1-
+        a0dd-edf389dd376c) on the Opening Research Studio list, preserving the live
+        list/subscribers/config. Must be EmailOctopus's official inline embed: the
+        hosted form has Google reCAPTCHA, whose token only their script can mint.
+        The form's look (button, consent box, success message) is set in the
+        EmailOctopus builder; double opt-in is ON, whiteforgetech.co.uk verified.
+      -->
+      <div class="signup" style="width:100%;max-width:30rem;margin:1.4rem auto 0">
+        <script is:inline async src="https://eocampaign1.com/form/867be5b4-e9ae-11f1-a0dd-edf389dd376c.js" data-form="867be5b4-e9ae-11f1-a0dd-edf389dd376c"></script>
+      </div>
     </div>
   </section>
 

@@ -26,7 +26,7 @@ const p = flagship;
         <p class="ors-hero__price">Free to download · 14-day trial · £99.99 introductory unlock <span class="ors-hero__price-std">(then £129.99)</span></p>
         <div class="ors-hero__cta">
           <span class="badge-soon">Coming soon to the App Store · macOS &amp; iPadOS</span>
-          <a href="mailto:support@whiteforgetech.co.uk?subject=Opening%20Research%20Studio" class="btn btn--ghost">Register your interest</a>
+          <a href="#signup" class="btn btn--ghost">Register your interest</a>
         </div>
       </div>
       <div class="ors-hero__media" data-reveal>
@@ -101,12 +101,22 @@ const p = flagship;
   </section>
 
   <!-- VALUE / CLOSE -->
-  <section class="ors-close">
+  <section class="ors-close" id="signup">
     <div class="wrap wrap--narrow" data-reveal>
       <Seal size={44} />
       <h2 class="h2">For players who are serious about study.</h2>
       <p class="lede">If you want to understand your openings rather than memorise them, Opening Research Studio is built for you. Free to download with a <strong>14-day trial</strong>, then a one-time unlock — <strong>£99.99 introductory</strong> (£129.99 standard), no subscription and no automatic charge, with every dossier included. In active development for macOS and iPadOS.</p>
-      <p class="ors-close__note">Want to know when it’s ready? <a href="mailto:support@whiteforgetech.co.uk?subject=Opening%20Research%20Studio">Register your interest</a>.</p>
+      <p class="ors-close__note">Be the first to know when it’s ready — leave your email and we’ll let you know the moment it lands on the App Store. No spam; one click to unsubscribe.</p>
+      <!--
+        Mailing-list sign-up — restores the EmailOctopus signup that originally
+        lived on this page. Reuses the EXISTING "Basic" form (id 867be5b4-e9ae-
+        11f1-a0dd-edf389dd376c) on the Opening Research Studio list, preserving the
+        live list/subscribers/config. Must be EmailOctopus's official inline embed:
+        the hosted form has Google reCAPTCHA, whose token only their script can mint.
+      -->
+      <div class="signup" style="width:100%;max-width:30rem;margin:1.4rem auto 0">
+        <script is:inline async src="https://eocampaign1.com/form/867be5b4-e9ae-11f1-a0dd-edf389dd376c.js" data-form="867be5b4-e9ae-11f1-a0dd-edf389dd376c"></script>
+      </div>
     </div>
   </section>
 

@@ -61,6 +61,26 @@ const org = {
   </main>
   <Footer />
 
+  <script is:inline>
+    // App Store Connect campaign attribution (restored from the pre-redesign site).
+    // If the page is visited with a ?ct=<token> campaign tag, propagate it onto every
+    // App Store link so App Store Connect attributes the install to that channel.
+    // No-op unless a valid ct token is present. Used for the TG Timer launch campaign
+    // (YouTube Shorts / TikTok / Instagram); harmless on every other App Store link.
+    (function () {
+      var ct = new URLSearchParams(location.search).get('ct');
+      if (!ct || !/^[a-z0-9][a-z0-9-]{0,31}$/.test(ct)) return;
+      var links = document.querySelectorAll('a[data-appstore]');
+      for (var i = 0; i < links.length; i++) {
+        try {
+          var u = new URL(links[i].href);
+          u.searchParams.set('ct', ct);
+          links[i].href = u.toString();
+        } catch (e) { /* leave default link */ }
+      }
+    })();
+  </script>
+
   <script>
     // Progressive, dependency-free scroll reveal. No-op under reduced-motion.
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

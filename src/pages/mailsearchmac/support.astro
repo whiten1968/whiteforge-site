@@ -14,7 +14,7 @@ const html = `<header class="page-title">
         <strong>Contents</strong>
         <ol>
           <li><a href="#what-is">What is MailSearch?</a></li>
-          <li><a href="#beta">Is MailSearch stable? What does beta mean here?</a></li>
+          <li><a href="#status">What state is MailSearch for Mac in?</a></li>
           <li><a href="#how-search">How does the search work?</a></li>
           <li><a href="#connect-gmail">How do I connect a Gmail account?</a></li>
           <li><a href="#connect-outlook">How do I connect an Outlook / Microsoft 365 account?</a></li>
@@ -35,8 +35,8 @@ const html = `<header class="page-title">
       <p>MailSearch is a local-first macOS app that lets you search every email you&rsquo;ve ever received, across every mailbox you connect to it. It indexes your mail on your Mac &mdash; subjects, senders, recipients, body text, plus text extracted from PDF / RTF / plain-text attachments &mdash; and answers searches in milliseconds. Tokens stay in your Keychain; mail flows directly from your provider to MailSearch with no Whiteforge servers in the path.</p>
       <p>MailSearch is a search engine + read-only viewer. It does not reply, send, archive, delete, or modify your mailbox in any way.</p>
 
-      <h2 id="beta">Is MailSearch stable? What does beta mean here?</h2>
-      <p>MailSearch is in public beta. The four mail providers (Gmail, Outlook, iCloud, generic IMAP) are all wired end-to-end and tested against real mailboxes; the local search index uses SQLite&rsquo;s FTS5 (which has been stable since 2015). The beta status reflects:</p>
+      <h2 id="status">What state is MailSearch for Mac in?</h2>
+      <p>MailSearch for Mac is being rebuilt and will return on the App&nbsp;Store; it isn&rsquo;t available to download right now. The notes on this page describe how the app works, so the information is ready for when it returns. The four mail providers (Gmail, Outlook, iCloud, generic IMAP) are wired end-to-end and tested against real mailboxes, and the local search index uses SQLite&rsquo;s FTS5 (stable since 2015). Known limitations being addressed before it returns:</p>
       <ul>
         <li>Limited real-world exposure across the universe of weird MIME / RTF / encoded-word forms in the wild.</li>
         <li>Incremental sync isn&rsquo;t wired yet &mdash; each <em>Sync now</em> fetches the most recent 500 messages from scratch (de-duplicated against the existing index, so re-running is cheap, but new mail since the last sync is what you&rsquo;ll see).</li>
@@ -72,7 +72,7 @@ const html = `<header class="page-title">
       <p>Click <em>+ Add IMAP</em>, fill in: email address, IMAP server (e.g. <code>mail.btinternet.com</code>, <code>imap.fastmail.com</code>), port (usually 993), and your password. If your provider requires an app-specific password (most do once 2FA is on), generate one in their settings first.</p>
 
       <h2 id="how-much">How much of my mail does MailSearch index?</h2>
-      <p>v0.1.0 indexes the most recent 500 messages per mailbox per <em>Sync now</em>. The cap is conservative for a first release; incremental sync + a higher per-run cap arrive in a follow-up.</p>
+      <p>The returning version indexes the most recent 500 messages per mailbox per <em>Sync now</em>. The cap is conservative for a first release; incremental sync and a higher per-run cap arrive in a follow-up.</p>
       <p>Re-running <em>Sync now</em> on the same mailbox is cheap: messages already in the index with byte-identical contents are skipped at insert time, bypassing the FTS triggers entirely.</p>
 
       <h2 id="attachments">Are attachments searchable?</h2>
@@ -98,15 +98,10 @@ const html = `<header class="page-title">
       <p>If you ever update MailSearch and the prompt comes back, that&rsquo;s because the new binary&rsquo;s code signature differs &mdash; <em>Always Allow</em> the new one and you&rsquo;re set until the next update.</p>
 
       <h2 id="bug">How do I report a bug?</h2>
-      <p>Two channels:</p>
-      <ul>
-        <li><strong>Public Issue tracker</strong> at <a href="https://github.com/whiten1968/MailSearchMac-downloads/issues">github.com/whiten1968/MailSearchMac-downloads/issues</a>. Faster for us to triage. Don&rsquo;t attach actual emails here &mdash; it&rsquo;s a public repository.</li>
-        <li><strong>Email</strong> <a href="mailto:support@whiteforgetech.co.uk">support@whiteforgetech.co.uk</a> for anything you&rsquo;d rather keep private.</li>
-      </ul>
-      <p>Either way, please include: what you were doing, what you expected, what actually happened, your macOS version, the MailSearch version (Settings &rarr; bottom of the panel).</p>
+      <p>Email <a href="mailto:support@whiteforgetech.co.uk">support@whiteforgetech.co.uk</a>. Please include: what you were doing, what you expected, what actually happened, your macOS version, and the MailSearch version (Settings &rarr; bottom of the panel).</p>
 
       <h2 id="feature">How do I request a feature?</h2>
-      <p>Open a <a href="https://github.com/whiten1968/MailSearchMac-downloads/discussions">Discussion</a> on the downloads repo, or email <a href="mailto:support@whiteforgetech.co.uk">support@whiteforgetech.co.uk</a>.</p>
+      <p>Email <a href="mailto:support@whiteforgetech.co.uk">support@whiteforgetech.co.uk</a> &mdash; we read every request.</p>
 
       <h2 id="contact">Contact</h2>
       <p>Whiteforge Technologies Ltd<br>
