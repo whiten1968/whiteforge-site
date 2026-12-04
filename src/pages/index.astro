@@ -1,323 +1,251 @@
 ---
+// Whiteforge homepage — Direction C ("bold modern studio"), lightened & brightened.
+// Visual system: heavy Hanken Grotesk, confident colour blocks, 2px ink rules,
+// asymmetric magazine-grid collages, short direct copy. Approved seal as the mark.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Seal from '../components/Seal.astro';
 import { products, bundles } from '../data/products.js';
 
 const p = (slug) => products.find((x) => x.slug === slug);
+const appCount = products.filter((x) => x.status === 'available').length;
 
-// Three disciplines. (MailSearch is intentionally not surfaced on the homepage.)
-const disciplines = [
-  {
-    num: '01', id: 'watch', name: 'Watchmaking', accent: '#8F6B3C',
-    claim: 'Bench-grade instruments for the watchmaker’s desk.',
-    desc: 'Rate, beat error and amplitude on Mac or iPhone; a pocket workshop of twelve calculators; a proper record of every watch you own.',
-    apps: [p('caliber'), p('horocalc'), p('tgtimer'), p('tg')],
-    plate: {
-      src: '/assets/img/watch-movement-800.webp', w: 800, h: 800,
-      alt: 'Léon L. Gallet pocket-watch movement of 1879 — gilt plates, blued screws and a cut bimetallic balance',
-      cap: 'Léon Gallet movement, 1879 — the kind of work these tools serve.',
-    },
-  },
-  {
-    num: '02', id: 'privacy', name: 'Privacy', accent: '#2E4A3A',
-    claim: 'Strip what documents and images quietly reveal.',
-    desc: 'Four Mac utilities that expose the hidden data in PDFs, photos and Office files — authors, locations, pivot caches, scripts — then remove it, with every save verified.',
-    apps: [p('pdfredaction'), p('pdfsanitizer'), p('imagesanitizer'), p('docsanitizer')],
-    bundle: bundles[0],
-  },
-  {
-    num: '03', id: 'chess', name: 'Chess', accent: '#223A4B',
-    claim: 'Serious tools for players who study.',
-    desc: 'A research environment for deep opening work, and an iPhone app that turns any game into a share-ready vertical video.',
-    apps: [p('opening-research-studio'), p('chessshorts')],
-  },
+// The catalogue — shipping apps only; 'soon'-status mail products intentionally absent.
+const groups = [
+  { label: 'Watch timing', apps: [p('caliber'), p('horocalc'), p('tgtimer'), p('tg')] },
+  { label: 'Privacy', apps: [p('pdfredaction'), p('pdfsanitizer'), p('imagesanitizer'), p('docsanitizer')], bundle: bundles[0] },
+  { label: 'Chess', apps: [p('chessshorts')] },
 ];
-
 const cleared = p('cleared');
 
 const yt = 'https://www.youtube.com/@chessreplays101';
 const ig = 'https://www.instagram.com/chessreplays/';
 const tt = 'https://www.tiktok.com/@chessreplays101';
+const notifyOrs = 'mailto:support@whiteforgetech.co.uk?subject=Opening%20Research%20Studio';
+const notifyNext = 'mailto:support@whiteforgetech.co.uk?subject=Whiteforge%20launch%20news';
 ---
 <!--
-  IMAGE PROVENANCE (see /public/assets/img/CREDITS.md for the full register)
-  · verge-watch.webp — crop of "Watch (48709445221).jpg", Auckland War Memorial Museum
-    collections on Wikimedia Commons. CC BY 2.0. Shot on a Canon EOS 5DS, 100 mm macro
-    (EXIF verified). A 17th-century gilt verge watch with pierced balance cock.
-  · watch-movement-800.webp — "Leon l gallet pocket watch movement 1879", Wikimedia
-    Commons, uploader Time Maven (en.wikipedia). Public domain. Fetched at the full
-    800 × 800 original resolution and re-optimised without generational loss.
-  · cr-morphy / cr-byrne / cr-evergreen / cr-lesson-ruy .webp — frames rendered at native
-    resolution from genuine Chess Shorts video output (1080 × 1920 / 1920 × 1080 masters),
-    real games: Morphy–Duke Karl 1858, Byrne–Fischer 1956, Anderssen–Dufresne 1852,
+  IMAGE PROVENANCE (full register: /public/assets/img/CREDITS.md)
+  · cr-morphy / cr-byrne / cr-evergreen / cr-lesson-ruy / chess-replays-still .webp —
+    frames rendered at native resolution from genuine Chess Replays video output.
+    Real games: Morphy–Duke Karl 1858, Byrne–Fischer 1956, Anderssen–Dufresne 1852,
     and the Ruy Lopez opening lesson.
   · ors-*.webp — genuine Opening Research Studio screenshots (Mac & iPad).
-  No AI-generated imagery. No video-frame blow-ups. No fabricated interfaces.
+  No AI-generated imagery. No video elements. No fabricated interfaces.
 -->
 <BaseLayout
   title=""
-  description="Whiteforge Technologies — an independent British studio. Premium software for watchmaking, privacy and chess; original media; independent publishing."
+  description="Media people watch. Software people keep. Whiteforge Technologies makes Chess Replays and premium apps for Mac, iPhone and iPad."
   path="/"
 >
-  <!-- ░░ 1 · COVER — the studio masthead over a slate plate-row: one genuine
-       artefact for each thing the studio is. ░░ -->
+<div class="home">
+
+  <!-- ░░ 1 · HERO ░░ -->
   <section class="hero" aria-label="Whiteforge Technologies">
-    <div class="hero__paper">
-      <div class="wrap">
-        <p class="hero__kicker">
-          <Seal size={38} class="hero__seal" />
-          <span>Whiteforge Technologies · An independent British studio</span>
+    <div class="hwrap hero__grid">
+      <div class="hero__copy">
+        <p class="kicker">
+          <span class="kicker__seal"><Seal size={30} /></span>
+          <span>Whiteforge · Premium software. Original media.</span>
         </p>
-        <h1 class="hero__h">Crafted with <em>intent.</em></h1>
-        <p class="hero__sub">
-          <span>Premium software.</span>
-          <span>Original media.</span>
-          <span>Independent publishing.</span>
+        <h1 class="hero__h">
+          Media people <em>watch.</em><br />
+          Software people <span class="hl">keep.</span>
+        </h1>
+        <p class="hero__lede">
+          Whiteforge makes <strong>Chess Replays</strong> — chess history, retold in
+          minutes on YouTube and Instagram — and premium apps for Mac, iPhone and iPad.
+          <strong>Opening Research Studio</strong> is next.
         </p>
+        <div class="cta-row">
+          <a class="cta cta--ink" href={yt} target="_blank" rel="noopener">Watch Chess Replays</a>
+          <a class="cta cta--line" href="#software">Browse the software</a>
+        </div>
+      </div>
+
+      <div class="hero__stage" aria-label="Chess Replays and Opening Research Studio">
+        <div class="stage__block stage__block--blue" aria-hidden="true"></div>
+        <div class="stage__block stage__block--lime" aria-hidden="true"></div>
+        <figure class="stage__video">
+          <img src="/assets/img/cr-morphy.webp" width="1080" height="1440"
+            alt="Chess Replays episode — Paul Morphy against Duke Karl and Count Isouard, Paris Opera, 1858"
+            loading="eager" fetchpriority="high" />
+          <figcaption><span class="tag tag--red">Series</span> Chess Replays — Morphy at the Opera</figcaption>
+        </figure>
+        <figure class="stage__product">
+          <img src="/assets/img/ors-desktop.webp" width="1600" height="1000"
+            alt="Opening Research Studio running on the Mac" loading="eager" />
+          <figcaption><span class="tag tag--blue">Flagship</span> Opening Research Studio — coming soon</figcaption>
+        </figure>
       </div>
     </div>
 
-    <div class="hero__slate">
-      <div class="wrap">
-        <div class="hero__plates">
-          <figure class="plate plate--watch">
-            <img src="/assets/img/verge-watch.webp" width="1200" height="1600"
-              alt="Gilt verge pocket-watch movement with a pierced, engraved balance cock — a 17th-century watch from the Auckland Museum collection"
-              fetchpriority="high" />
-            <figcaption><b>The standard</b><span>A verge movement, 17th&nbsp;c. · Auckland Museum</span></figcaption>
-          </figure>
-
-          <figure class="plate plate--ors">
-            <a href="/opening-research-studio/">
-              <img src="/assets/img/ors-research.webp" width="1600" height="1000"
-                alt="Opening Research Studio on Mac — a Bayonet Attack position study with stored Stockfish analysis and master-game statistics" />
-            </a>
-            <figcaption><b>Software</b><span>Opening Research Studio · Mac &amp; iPad</span></figcaption>
-          </figure>
-
-          <figure class="plate plate--film">
-            <a href={yt} target="_blank" rel="noopener">
-              <img src="/assets/img/cr-morphy.webp" width="1080" height="1440"
-                alt="Chess Replays film frame — Paul Morphy against Duke Karl and Count Isouard, Paris Opera House, 1858" />
-            </a>
-            <figcaption><b>Media</b><span>Chess Replays · 250+ films</span></figcaption>
-          </figure>
-
-          <figure class="plate plate--vol">
-            <a href="#publishing">
-              <img src="/assets/img/ors-study.webp" width="760" height="1013"
-                alt="A Whiteforge research volume — Ruy Lopez, Complete Guide (C60–C99) — open at the Cozio Defence on iPad" />
-            </a>
-            <figcaption><b>Publishing</b><span>Research volumes</span></figcaption>
-          </figure>
-        </div>
-
-        <div class="hero__foot">
-          <div class="hero__cta">
-            <a href="/software/" class="btn btn--paper">Explore the software <span class="btn__arrow">→</span></a>
-            <a href="/about/" class="btn btn--line">About the studio</a>
-          </div>
-          <nav class="hero__index" aria-label="On this page">
-            <a href="#flagship">Flagship</a>
-            <a href="#software">Software</a>
-            <a href="#media">Media</a>
-            <a href="#publishing">Publishing</a>
-          </nav>
-        </div>
-      </div>
+    <div class="hero__strip" aria-hidden="true">
+      <span>Chess Replays</span><i>●</i>
+      <span>Opening Research Studio</span><i>●</i>
+      <span>{appCount} apps for Mac, iPhone &amp; iPad</span><i>●</i>
+      <span>Whiteforge Technologies Ltd</span>
     </div>
   </section>
 
-  <!-- ░░ 2 · FLAGSHIP — Opening Research Studio in the dark room. ░░ -->
-  <section id="flagship" class="ors">
-    <div class="wrap">
-      <div class="ors__grid">
-        <div class="ors__copy" data-reveal>
-          <p class="ors__eyebrow">Flagship · in development</p>
-          <h2 class="ors__h">Opening Research Studio</h2>
-          <p class="ors__tag">A research desk for the serious chess student.</p>
-          <p class="ors__p">Curated guides that explain an opening from both sides, a live engine beside the Lichess Masters database, your own games searchable by position, and print-ready study material — synced privately between Mac and iPad.</p>
-          <ul class="ors__feats">
-            <li><span>Stockfish 18</span>Stored engine analysis — depth 22, three lines, both perspectives</li>
-            <li><span>7,842 games</span>Master-game statistics cached per position, offline</li>
-            <li><span>Evidence first</span>Every claim traceable to games, engines and sources</li>
-            <li><span>Training</span>Spaced repetition built from your own repertoire</li>
-          </ul>
-          <div class="ors__actions">
-            <a href="/opening-research-studio/" class="btn btn--paper">Discover ORS <span class="btn__arrow">→</span></a>
-            <span class="ors__status">macOS &amp; iPadOS</span>
+  <!-- ░░ 2 · CHESS REPLAYS — the media engine ░░ -->
+  <section class="media" id="media">
+    <div class="hwrap media__inner">
+      <div class="media__head" data-reveal>
+        <h2 class="media__h">Chess<br />Replays</h2>
+        <div class="media__blurb">
+          <p>
+            The games that made chess history — Morphy, Anderssen, Fischer —
+            retold move by move, in minutes. 250+ videos and counting.
+          </p>
+          <div class="media__links">
+            <a class="cta cta--lime" href={yt} target="_blank" rel="noopener">Subscribe on YouTube</a>
+            <a class="cta cta--ghost" href={ig} target="_blank" rel="noopener">Instagram</a>
           </div>
-        </div>
-
-        <div class="ors__media" data-reveal>
-          <img class="ors__shot" src="/assets/img/ors-annotated.webp" width="1300" height="813"
-            alt="Opening Research Studio — annotated model game, So against Nakamura, Sinquefield Cup 2015" loading="lazy" />
-          <img class="ors__shot ors__shot--under" src="/assets/img/ors-reading.webp" width="1300" height="813"
-            alt="Opening Research Studio — strategic explanation of the Bayonet Attack with plans for both colours" loading="lazy" />
+          <p class="media__minorRow">
+            <a class="media__minor" href={tt} target="_blank" rel="noopener">Also on TikTok</a>
+          </p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ░░ 3 · SOFTWARE — the catalogue as an editorial ledger: three disciplines,
-       every product a real route to its page. ░░ -->
-  <section id="software" class="cat">
-    <div class="wrap">
-      <header class="cat__head" data-reveal>
-        <p class="eyebrow">Software</p>
-        <h2 class="cat__h">Three disciplines, one bench.</h2>
-        <p class="cat__p">Small, serious apps for Mac, iPhone and iPad — each built to do one job properly, from timing a hundred-year-old watch to preparing an opening for Sunday’s game.</p>
-      </header>
+      <div class="media__frames" data-reveal>
+        <figure class="frame frame--a">
+          <img src="/assets/img/cr-evergreen.webp" width="1080" height="1440"
+            alt="Chess Replays episode — the Evergreen Game, Anderssen against Dufresne, Berlin 1852" loading="lazy" />
+          <figcaption>The Evergreen Game</figcaption>
+        </figure>
+        <figure class="frame frame--b">
+          <img src="/assets/img/cr-byrne.webp" width="1080" height="1440"
+            alt="Chess Replays episode — the Game of the Century, Byrne against Fischer, New York 1956" loading="lazy" />
+          <figcaption>The Game of the Century</figcaption>
+        </figure>
+        <figure class="frame frame--c">
+          <img src="/assets/img/chess-replays-still.webp" width="760" height="1351"
+            alt="Chess Replays episode frame — a game in progress with the evaluation bar beside the board" loading="lazy" />
+          <figcaption>Every move, explained</figcaption>
+        </figure>
+      </div>
 
-      {disciplines.map((d) => (
-        <article class="dis" id={d.id} style={`--accent:${d.accent}`} data-reveal>
-          <div class="dis__intro">
-            <p class="dis__num" aria-hidden="true">{d.num}</p>
-            <h3 class="dis__name">{d.name}</h3>
-            <p class="dis__claim">{d.claim}</p>
-            <p class="dis__desc">{d.desc}</p>
-            {d.plate && (
-              <figure class="dis__plate">
-                <img src={d.plate.src} width={d.plate.w} height={d.plate.h} alt={d.plate.alt} loading="lazy" />
-                <figcaption>{d.plate.cap}</figcaption>
-              </figure>
-            )}
-          </div>
+      <a class="media__lesson" href={yt} target="_blank" rel="noopener" data-reveal>
+        <img src="/assets/img/cr-lesson-ruy.webp" width="1600" height="900"
+          alt="Chess Replays opening lesson — the Ruy Lopez main line, with the move order beside the board" loading="lazy" />
+        <span class="media__lessonText">
+          <b>Long form</b>
+          Opening lessons, narrated move by move — the Ruy Lopez and more.
+          <i>Watch on YouTube →</i>
+        </span>
+      </a>
 
-          <ul class="dis__apps">
-            {d.apps.map((a) => (
-              <li>
-                <a href={`/${a.slug}/`} class="app">
-                  <img src={a.icon} width="52" height="52" alt="" loading="lazy" />
-                  <span class="app__text">
-                    <span class="app__name">{a.name}</span>
-                    <span class="app__tag">{a.tagline}</span>
-                  </span>
-                  <span class="app__meta">
-                    {a.status === 'soon'
-                      ? <em class="app__soon">Coming&nbsp;soon</em>
-                      : <em class="app__price">{a.price ?? 'App Store'}</em>}
-                    <span class="app__go" aria-hidden="true">→</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-            {d.bundle && (
-              <li class="dis__bundle">
-                <span>All four together — <strong>{d.bundle.name}</strong>, {d.bundle.price}.</span>
-                <a href="/software/#privacy">Details <span aria-hidden="true">→</span></a>
-              </li>
-            )}
-          </ul>
-        </article>
-      ))}
-
-      <p class="cat__also" data-reveal>
-        <img src={cleared.icon} width="26" height="26" alt="" loading="lazy" />
-        <span>Also from the studio — <a href={`/${cleared.slug}/`}>A New Dawn</a>, a calm companion for quitting smoking.</span>
-        <a href="/software/" class="cat__all">All software <span aria-hidden="true">→</span></a>
+      <p class="media__note" data-reveal>
+        Want your own games this way? <a href="/chessshorts/">Chess Shorts</a> renders them on your iPhone.
       </p>
     </div>
   </section>
 
-  <!-- ░░ 4 · MEDIA — Chess Replays, an active production operation. The section
-       sits in the same dark warmth as the films themselves. ░░ -->
-  <section id="media" class="cr">
-    <div class="wrap">
-      <div class="cr__grid">
-        <div class="cr__copy" data-reveal>
-          <p class="cr__eyebrow">Media · A Whiteforge production</p>
-          <h2 class="cr__h">Chess Replays</h2>
-          <p class="cr__count"><strong>250<span>+</span></strong> films published and counting</p>
-          <p class="cr__p">Great games and openings from chess history — the Opera Game, the Game of the Century, the Evergreen — researched with our own software, rendered frame-by-frame with our own tools, and published for a wider audience on YouTube, Instagram and TikTok.</p>
-          <div class="cr__links">
-            <a href={yt} class="cr__btn cr__btn--yt" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2ZM9.8 15.3V8.7l6 3.3Z"/></svg>
-              YouTube
-            </a>
-            <a href={ig} class="cr__btn cr__btn--ig" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2a3.8 3.8 0 0 1-.9 1.4c-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4a3.8 3.8 0 0 1-1.4-.9 3.8 3.8 0 0 1-.9-1.4c-.2-.4-.4-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4 1.3-.1 1.7-.1 4.9-.1Zm0 1.8c-3.1 0-3.5 0-4.8.1-1.1.1-1.5.2-1.8.3-.5.2-.8.4-1.1.7-.3.3-.5.6-.7 1.1-.1.3-.3.8-.3 1.8-.1 1.3-.1 1.7-.1 4.8s0 3.5.1 4.8c.1 1.1.2 1.5.3 1.8.2.5.4.8.7 1.1.3.3.6.5 1.1.7.3.1.8.3 1.8.3 1.3.1 1.7.1 4.8.1s3.5 0 4.8-.1c1.1-.1 1.5-.2 1.8-.3.5-.2.8-.4 1.1-.7.3-.3.5-.6.7-1.1.1-.3.3-.8.3-1.8.1-1.3.1-1.7.1-4.8s0-3.5-.1-4.8c-.1-1.1-.2-1.5-.3-1.8a2 2 0 0 0-.7-1.1 2 2 0 0 0-1.1-.7c-.3-.1-.8-.3-1.8-.3-1.3-.1-1.7-.1-4.8-.1Zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Zm5.2-3.1a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
-              Instagram
-            </a>
-            <a href={tt} class="cr__btn cr__btn--tt" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M19.6 7.1a5 5 0 0 1-3.5-4.4V2.2h-3.3v13.1a2.8 2.8 0 1 1-2.8-2.8c.3 0 .6 0 .8.1V9.2a6.1 6.1 0 1 0 5.3 6V9.6a8.2 8.2 0 0 0 4.6 1.4V7.7c-.4 0-.8-.2-1.1-.3v-.3Z"/></svg>
-              TikTok
-            </a>
+  <!-- ░░ 3 · OPENING RESEARCH STUDIO — the flagship ░░ -->
+  <section class="ors" id="flagship">
+    <div class="hwrap">
+      <div class="ors__grid">
+        <div class="ors__copy" data-reveal>
+          <p class="tag tag--blue">Flagship · coming soon</p>
+          <h2 class="ors__h">Opening Research Studio</h2>
+          <p class="ors__tag">A research desk for the serious chess student.</p>
+          <p class="ors__p">
+            Curated guides that explain an opening from both sides, a live engine beside
+            the Lichess Masters database, your own games searchable by position —
+            synced privately between Mac and iPad.
+          </p>
+          <ul class="ors__feats">
+            <li><span>Guides</span>Whole opening systems, written like books, read inside the app</li>
+            <li><span>Evidence</span>Stockfish analysis and master-game statistics on every position</li>
+            <li><span>Training</span>Spaced repetition built from your own repertoire</li>
+          </ul>
+          <div class="cta-row">
+            <a class="cta cta--ink" href={notifyOrs}>Get notified</a>
+            <a class="cta cta--line" href="/opening-research-studio/">More about ORS</a>
           </div>
-          <p class="cr__note">Want your own games this way? <a href="/chessshorts/">Chess Shorts</a> renders them on your iPhone.</p>
         </div>
 
-        <div class="cr__shelf" data-reveal role="group" aria-label="Recent Chess Replays films">
-          <a href={yt} target="_blank" rel="noopener" class="cr__film cr__film--a">
-            <img src="/assets/img/cr-evergreen.webp" width="1080" height="1440"
-              alt="Chess Replays — the Evergreen Game, Anderssen against Dufresne, Berlin 1852" loading="lazy" />
-            <span class="cr__pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span>
-          </a>
-          <a href={yt} target="_blank" rel="noopener" class="cr__film cr__film--b">
-            <img src="/assets/img/cr-morphy.webp" width="1080" height="1440"
-              alt="Chess Replays — Morphy’s Opera Game, Paris 1858, final combination" loading="lazy" />
-            <span class="cr__pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span>
-          </a>
-          <a href={yt} target="_blank" rel="noopener" class="cr__film cr__film--c">
-            <img src="/assets/img/cr-byrne.webp" width="1080" height="1440"
-              alt="Chess Replays — the Game of the Century, Byrne against Fischer, New York 1956" loading="lazy" />
-            <span class="cr__pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg></span>
-          </a>
+        <div class="ors__media" data-reveal>
+          <img class="ors__shot" src="/assets/img/ors-research.webp" width="1600" height="1000"
+            alt="Opening Research Studio on Mac — a Bayonet Attack position study with stored engine analysis and master-game statistics" loading="lazy" />
+          <img class="ors__shot ors__shot--under" src="/assets/img/ors-annotated.webp" width="1300" height="813"
+            alt="Opening Research Studio — annotated model game, So against Nakamura, Sinquefield Cup 2015" loading="lazy" />
         </div>
-      </div>
-
-      <a href={yt} target="_blank" rel="noopener" class="cr__lesson" data-reveal>
-        <img src="/assets/img/cr-lesson-ruy.webp" width="1600" height="900"
-          alt="Chess Replays opening lesson — the Ruy Lopez main line, with the full move order beside the board" loading="lazy" />
-        <span class="cr__lessonText">
-          <b>Also in long form</b>
-          Opening lessons — the Ruy Lopez, the Najdorf, the French — narrated move by move.
-          <i>Watch on YouTube <span aria-hidden="true">→</span></i>
-        </span>
-      </a>
-    </div>
-  </section>
-
-  <!-- ░░ 5 · PUBLISHING — the research volumes, honestly framed: written and
-       typeset by the studio, read today inside ORS. ░░ -->
-  <section id="publishing" class="pub">
-    <div class="wrap pub__grid">
-      <figure class="pub__volume" data-reveal>
-        <img src="/assets/img/ors-study.webp" width="760" height="1013"
-          alt="Ruy Lopez — Complete Guide (C60–C99), a Whiteforge research volume open at the Cozio Defence on iPad" loading="lazy" />
-      </figure>
-
-      <div class="pub__copy" data-reveal>
-        <p class="pub__eyebrow">Publishing</p>
-        <h2 class="pub__h">Research volumes, written like books.</h2>
-        <p class="pub__p">Whole opening systems explained from both sides — built evidence-first from master games and stored engine analysis, then typeset with the care of a proper book. The volumes are read inside Opening Research Studio, where every diagram stays alive.</p>
-
-        <div class="pub__toc" role="group" aria-label="From Ruy Lopez — Complete Guide, contents">
-          <p class="pub__tocTitle">Ruy Lopez — Complete Guide <span>C60–C99</span></p>
-          <ol>
-            <li>Introduction: The Ruy Lopez from Both Sides</li>
-            <li>Typical Structures &amp; Plans</li>
-            <li>Map of the Whole System</li>
-            <li>Common Mistakes &amp; Critical Decisions</li>
-            <li>Theory &amp; Evidence Review</li>
-            <li class="pub__tocMore">+ twenty position studies, Cozio to Chigorin</li>
-          </ol>
-        </div>
-
-        <a href="/publishing/" class="pub__link">About our publishing <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
-  <!-- ░░ 6 · THE COMPANY — a short, plain statement above the footer. ░░ -->
+  <!-- ░░ 4 · THE SOFTWARE — the catalogue ░░ -->
+  <section class="soft" id="software">
+    <div class="hwrap">
+      <header class="soft__head" data-reveal>
+        <div>
+          <h2 class="soft__h">The software</h2>
+          <p class="soft__lede">Small, serious apps for Mac, iPhone and iPad. Buy once, keep them.</p>
+        </div>
+        <a class="soft__all" href="/software/">All software →</a>
+      </header>
+
+      <div class="ledger" data-reveal>
+        {groups.map((g) => (
+          <section class="ledger__group" aria-label={g.label}>
+            <h3 class="ledger__label">{g.label}</h3>
+            <ul class="ledger__list">
+              {g.apps.map((a) => (
+                <li>
+                  <a href={`/${a.slug}/`} class="row">
+                    <img src={a.icon} width="38" height="38" alt="" loading="lazy" />
+                    <span class="row__name">{a.name}</span>
+                    <span class="row__tag">{a.tagline}</span>
+                    <span class="row__meta">{a.price ?? 'App Store'}</span>
+                  </a>
+                </li>
+              ))}
+              {g.bundle && (
+                <li class="ledger__bundle">
+                  <a href="/software/#privacy">
+                    <span class="row__name">All four together</span>
+                    <span class="row__tag">{g.bundle.name} — one key activates each</span>
+                    <span class="row__meta row__meta--deal">{g.bundle.price}</span>
+                  </a>
+                </li>
+              )}
+            </ul>
+          </section>
+        ))}
+      </div>
+
+      <p class="soft__aside" data-reveal>
+        <img src={cleared.icon} width="24" height="24" alt="" loading="lazy" />
+        <span>Also from the studio — <a href={`/${cleared.slug}/`}>A New Dawn</a>, a calm companion for quitting smoking.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ░░ 5 · THE MODEL — watch → keep ░░ -->
+  <section class="next" aria-label="What’s next">
+    <div class="hwrap next__inner" data-reveal>
+      <h2 class="next__h">Watch free. <span class="next__keep">Keep the good stuff.</span></h2>
+      <p class="next__p">
+        The videos are free, every day. The software is paid, and built to last.
+        When the next thing ships — Opening Research Studio first — hear about it by email.
+      </p>
+      <a class="cta cta--ink" href={notifyNext}>Get launch emails</a>
+    </div>
+  </section>
+
+  <!-- ░░ 6 · THE COMPANY ░░ -->
   <section class="co" aria-label="About the company">
-    <div class="wrap co__grid">
-      <Seal size={56} class="co__seal" />
+    <div class="hwrap co__grid">
+      <span class="co__seal"><Seal size={48} /></span>
       <div>
-        <h2 class="co__h">One mark on everything we make.</h2>
-        <p class="co__p">Whiteforge Technologies Ltd is an independent studio registered in England &amp; Wales. The software, the films and the research volumes are designed, built and published under one roof — and supported directly by the people who made them.</p>
+        <h2 class="co__h">One studio behind all of it.</h2>
+        <p class="co__p">
+          Whiteforge Technologies Ltd, registered in England &amp; Wales (No. 17224707).
+          The videos, the apps and the support come from the same people.
+        </p>
         <p class="co__links">
-          <a href="/about/">About the studio</a>
+          <a href="/about/">About</a>
           <a href="/support/">Support</a>
           <a href="/contact/">Contact</a>
         </p>
@@ -325,264 +253,292 @@ const tt = 'https://www.tiktok.com/@chessreplays101';
     </div>
   </section>
 
-  <style>
-    /* ================= 1 · COVER ================= */
-    .hero { --overlap: clamp(5rem, 14vw, 11.5rem); }
-    .hero__paper { background:
-      radial-gradient(50rem 26rem at 88% -4rem, color-mix(in oklab, var(--bronze) 14%, transparent), transparent 62%),
-      radial-gradient(40rem 24rem at -6% 110%, color-mix(in oklab, var(--slate) 8%, transparent), transparent 60%),
-      var(--paper); }
-    .hero__paper .wrap { display: flex; flex-direction: column; align-items: center; text-align: center;
-      padding-top: clamp(2.6rem, 5vw, 4.4rem);
-      padding-bottom: calc(clamp(1.9rem, 3.4vw, 3rem) + var(--overlap)); }
-    .hero__kicker { display: inline-flex; align-items: center; gap: 0.9rem;
-      font: 600 0.74rem/1.4 var(--font-sans); letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--ink-3); margin-bottom: 1.5rem; }
-    .hero__seal { color: var(--ink); }
-    .hero__h { font-size: clamp(3rem, 1.7rem + 6.4vw, 6rem); line-height: 0.94; letter-spacing: -0.03em; }
-    .hero__h em { font-style: italic; font-weight: 420; }
-    .hero__sub { margin-top: 1.3rem; font-family: var(--font-display); font-size: var(--step-1);
-      color: var(--ink-2); line-height: 1.4; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25em 0; }
-    .hero__sub span { white-space: nowrap; }
-    .hero__sub span + span::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%;
-      background: var(--bronze); margin: 0 0.65em; vertical-align: 0.22em; }
+</div>
 
-    .hero__slate { display: flow-root; color: #E7E2D6; background:
-      radial-gradient(70rem 30rem at 80% 120%, color-mix(in oklab, var(--bronze) 18%, transparent), transparent 60%),
-      var(--slate);
-      padding-bottom: clamp(1.7rem, 3vw, 2.5rem); }
-    .hero__plates { margin-top: calc(var(--overlap) * -1);
-      display: grid; grid-template-columns: 1.1fr 1.62fr 0.95fr 0.88fr;
-      gap: clamp(0.9rem, 1.8vw, 1.6rem); align-items: end; }
-    .plate { margin: 0; min-width: 0; }
-    .plate img { width: 100%; height: auto; display: block; }
-    .plate > a { display: block; transition: transform 0.45s var(--ease); }
-    .plate > a:hover { transform: translateY(-5px); }
-    .plate img { border-radius: 9px; box-shadow: 0 34px 70px -34px rgba(8, 14, 19, 0.75); }
-    .plate--watch img { border: 1px solid color-mix(in oklab, var(--bronze) 45%, transparent); }
-    .plate--ors img { border: 1px solid rgba(231, 226, 214, 0.22); background: var(--card); }
-    .plate--film img { border: 1px solid rgba(231, 226, 214, 0.16); background: #1C1814; }
-    .plate--vol img { border: 1px solid rgba(231, 226, 214, 0.2); background: var(--card); }
-    .plate figcaption { margin-top: 0.75rem; font: 500 0.72rem/1.5 var(--font-mono); letter-spacing: 0.02em;
-      color: color-mix(in oklab, #E7E2D6 62%, transparent); }
-    .plate figcaption b { display: block; font: 700 0.64rem/1.4 var(--font-sans); letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--bronze); }
+<style>
+  /* ============ Direction C, lightened: crisp white base, vivid accents ============ */
+  .home {
+    --bg: #FCFCFA;
+    --ink9: #101015;
+    --blue: #2B3FE4;
+    --lime: #D9F44A;
+    --red: #FF4B21;
+    --thin: rgba(16, 16, 21, 0.12);
+    background: var(--bg);
+    color: var(--ink9);
+    line-height: 1.5;
+  }
+  .home h1, .home h2, .home h3 { font-family: var(--font-sans); font-weight: 850; letter-spacing: -0.03em; }
+  .hwrap { max-width: 1280px; margin: 0 auto; padding-inline: clamp(1.25rem, 4vw, 3.25rem); }
 
-    .hero__foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
-      gap: 1rem 2rem; margin-top: clamp(1.5rem, 2.8vw, 2.2rem);
-      border-top: 1px solid rgba(231, 226, 214, 0.16); padding-top: clamp(1.2rem, 2.4vw, 1.7rem); }
-    .hero__cta { display: flex; flex-wrap: wrap; gap: 0.8rem; }
-    .btn--paper { --_bg: var(--paper); --_fg: var(--ink); }
-    .btn--paper:hover { box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.55); }
-    .btn--line { --_bg: transparent; --_fg: #E7E2D6; border-color: rgba(231, 226, 214, 0.35); }
-    .btn--line:hover { border-color: rgba(231, 226, 214, 0.8); }
-    .hero__index { display: flex; gap: 1.5rem; counter-reset: idx; }
-    .hero__index a { counter-increment: idx; font: 600 0.8rem/1 var(--font-sans); letter-spacing: 0.06em;
-      color: color-mix(in oklab, #E7E2D6 72%, transparent); transition: color 0.2s; }
-    .hero__index a::before { content: counter(idx, decimal-leading-zero) " "; font-family: var(--font-mono);
-      font-weight: 500; color: var(--bronze); margin-right: 0.15em; }
-    .hero__index a:hover { color: #fff; }
+  .tag {
+    display: inline-block;
+    font: 800 0.68rem/1.5 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.18rem 0.5rem;
+  }
+  .tag--red { background: var(--red); color: #fff; }
+  .tag--blue { background: var(--blue); color: #fff; }
 
-    @media (max-width: 920px) {
-      .hero { --overlap: clamp(4rem, 11vw, 7rem); }
-      .hero__plates { grid-template-columns: repeat(3, 1fr); align-items: start; }
-      .plate--ors { order: -1; grid-column: 1 / -1; }
-      .hero__index { display: none; }
-    }
-    @media (max-width: 520px) {
-      .hero__plates { gap: 0.8rem; }
-      .plate figcaption span { display: none; }
-      .plate figcaption b { font-size: 0.58rem; letter-spacing: 0.14em; }
-    }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+  .cta {
+    display: inline-block;
+    font: 750 0.98rem/1.4 var(--font-sans);
+    padding: 0.8rem 1.45rem;
+    border: 2px solid var(--ink9);
+    border-radius: 0;
+    transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+  .cta:hover { transform: translateY(-2px); }
+  .cta--ink { background: var(--ink9); color: #fff; }
+  .cta--ink:hover { background: var(--blue); border-color: var(--blue); }
+  .cta--line { background: transparent; color: var(--ink9); }
+  .cta--line:hover { background: var(--ink9); color: #fff; }
+  .cta--lime { background: var(--lime); color: var(--ink9); border-color: var(--lime); }
+  .cta--lime:hover { background: #fff; border-color: #fff; }
+  .cta--ghost { background: transparent; color: #fff; border-color: #fff; }
+  .cta--ghost:hover { background: #fff; color: var(--blue); }
 
-    /* ================= 2 · FLAGSHIP ================= */
-    .ors { background:
-      radial-gradient(56rem 30rem at 86% -10rem, color-mix(in oklab, var(--bronze) 15%, transparent), transparent 58%),
-      #141B20; color: #E9E4D8;
-      padding: clamp(3.4rem, 7vw, 6rem) 0; }
-    .ors__grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-      gap: clamp(2.2rem, 4.5vw, 4rem); align-items: center; }
-    .ors__eyebrow { font: 600 0.72rem/1 var(--font-sans); letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--bronze); margin-bottom: 1.1rem; display: inline-flex; align-items: center; gap: 0.6em; }
-    .ors__eyebrow::before { content: ""; width: 1.7rem; height: 1px; background: var(--bronze); }
-    .ors__h { font-size: clamp(2.2rem, 3.6vw, 3.3rem); letter-spacing: -0.02em; line-height: 1; color: #F6F2E9; }
-    .ors__tag { font-family: var(--font-display); font-style: italic; font-size: var(--step-1); color: #BFB9AB; margin-top: 0.7rem; }
-    .ors__p { color: #BFB9AB; line-height: 1.6; margin-top: 1rem; max-width: 48ch; }
-    .ors__feats { list-style: none; margin: 1.6rem 0 0; padding: 0; display: grid; gap: 0; }
-    .ors__feats li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; align-items: baseline;
-      padding: 0.65rem 0; border-top: 1px solid rgba(233, 228, 216, 0.12); font-size: 0.93rem; color: #BFB9AB; }
-    .ors__feats li:last-child { border-bottom: 1px solid rgba(233, 228, 216, 0.12); }
-    .ors__feats li span { font: 500 0.78rem/1.4 var(--font-mono); color: var(--bronze); white-space: nowrap; }
-    .ors__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 1.7rem; }
-    .ors__status { font: 600 0.72rem/1.4 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: #8d8577; }
-    .ors__media { position: relative; }
-    .ors__shot { width: 100%; height: auto; display: block; border-radius: 10px;
-      border: 1px solid rgba(233, 228, 216, 0.18); background: var(--card);
-      box-shadow: 0 34px 70px -32px rgba(4, 8, 11, 0.85); }
-    .ors__shot--under { width: 64%; margin: -16% 0 0 auto; position: relative;
-      border-color: rgba(233, 228, 216, 0.28); }
-    @media (max-width: 880px) {
-      .ors__grid { grid-template-columns: 1fr; }
-      .ors__feats li { grid-template-columns: 7.6rem 1fr; }
-    }
+  /* ================= 1 · HERO ================= */
+  .hero { border-bottom: 2px solid var(--ink9); }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+    padding-block: clamp(2.4rem, 5.5vw, 5rem);
+  }
+  .kicker {
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    font: 750 0.8rem/1.4 var(--font-sans); letter-spacing: 0.13em; text-transform: uppercase;
+    margin-bottom: 1.4rem;
+  }
+  .kicker__seal { color: var(--ink9); display: inline-flex; }
+  .hero__h {
+    font-size: clamp(2.45rem, 1rem + 6vw, 5.6rem);
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .hero__h em { font-style: normal; color: var(--blue); }
+  .hl { background: var(--lime); padding: 0 0.12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .hero__lede {
+    margin-top: 1.5rem;
+    font-size: clamp(1.05rem, 1.3vw, 1.22rem);
+    max-width: 34rem;
+    font-weight: 450;
+  }
+  .hero__lede strong { font-weight: 750; }
 
-    /* ================= 3 · SOFTWARE LEDGER ================= */
-    .cat { padding: clamp(3.4rem, 7vw, 5.8rem) 0 clamp(2.8rem, 5vw, 4.2rem); }
-    .cat__head { max-width: 60ch; margin-bottom: clamp(2.2rem, 4vw, 3.2rem); }
-    .cat__h { font-size: var(--step-3); letter-spacing: -0.02em; }
-    .cat__p { color: var(--ink-2); margin-top: 0.8rem; line-height: 1.55; max-width: 56ch; }
+  .hero__stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(12, minmax(0, 1fr));
+    aspect-ratio: 10 / 11;
+    min-height: 420px;
+  }
+  .stage__block--blue { grid-column: 4 / 13; grid-row: 1 / 9; background: var(--blue); }
+  .stage__block--lime { grid-column: 1 / 5; grid-row: 7 / 13; background: var(--lime); }
+  .stage__video { grid-column: 6 / 12; grid-row: 1 / 11; z-index: 4; margin: 0; display: flex; flex-direction: column; }
+  .stage__video img { width: 100%; flex: 1; min-height: 0; object-fit: cover; border: 2px solid var(--ink9); }
+  .stage__video figcaption { order: -1; margin: 0 0 0.5rem; align-self: flex-start; }
+  .stage__product { grid-column: 1 / 9; grid-row: 8 / 13; z-index: 3; align-self: end; margin: 0; }
+  .stage__product img { width: 100%; border: 2px solid var(--ink9); background: #fff; }
+  .hero__stage figcaption {
+    margin-top: 0.5rem;
+    font: 650 0.78rem/1.4 var(--font-sans);
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--bg); padding: 0.3rem 0.5rem 0.3rem 0;
+  }
 
-    .dis { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: 1rem clamp(2rem, 4vw, 4rem);
-      padding: clamp(1.8rem, 3.2vw, 2.6rem) 0; border-top: 1px solid var(--line-strong); }
-    .dis__num { font: 500 0.95rem/1 var(--font-mono); color: var(--accent); margin-bottom: 0.8rem; }
-    .dis__name { font-size: clamp(1.7rem, 2.6vw, 2.3rem); letter-spacing: -0.015em; }
-    .dis__claim { font-family: var(--font-display); font-style: italic; font-size: 1.12rem; color: var(--ink-2); margin-top: 0.5rem; }
-    .dis__desc { font-size: 0.95rem; color: var(--ink-2); line-height: 1.6; margin-top: 0.8rem; max-width: 46ch; }
-    .dis__plate { margin: 1.4rem 0 0; display: flex; align-items: flex-end; gap: 1rem; }
-    .dis__plate img { width: min(46%, 210px); border-radius: 50%; border: 1px solid var(--line-strong);
-      box-shadow: var(--shadow-sm); }
-    .dis__plate figcaption { font: 400 0.78rem/1.55 var(--font-sans); color: var(--ink-3); max-width: 24ch; padding-bottom: 0.4rem; }
+  .hero__strip {
+    border-top: 2px solid var(--ink9);
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 0.4rem 1.1rem;
+    padding: 0.8rem clamp(1.25rem, 4vw, 3.25rem);
+    font: 750 0.8rem/1.5 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .hero__strip i { font-style: normal; color: var(--blue); font-size: 0.6rem; }
 
-    .dis__apps { list-style: none; margin: 0; padding: 0; align-self: center; }
-    .app { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 0.9rem; margin: 0 -0.9rem;
-      border-radius: var(--radius); transition: background 0.25s; }
-    .app:hover { background: var(--card); box-shadow: var(--shadow-sm); }
-    .app img { width: 52px; height: 52px; border-radius: 12px; box-shadow: 0 5px 14px -7px rgba(0, 0, 0, 0.5); flex: none; }
-    .app__text { min-width: 0; }
-    .app__name { display: block; font: 600 1.02rem/1.3 var(--font-sans); color: var(--ink); }
-    .app__tag { display: block; font-size: 0.86rem; color: var(--ink-2); line-height: 1.4; }
-    .app__meta { margin-left: auto; display: flex; align-items: center; gap: 0.8rem; flex: none; }
-    .app__price, .app__soon { font: 600 0.8rem/1 var(--font-sans); font-style: normal; color: var(--accent);
-      letter-spacing: 0.04em; }
-    .app__soon { color: var(--ink-3); text-transform: uppercase; font-size: 0.68rem; letter-spacing: 0.14em; }
-    .app__go { color: var(--ink-3); transition: transform 0.35s var(--ease), color 0.2s; }
-    .app:hover .app__go { transform: translateX(4px); color: var(--accent); }
-    .dis__bundle { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-      margin-top: 0.7rem; padding: 0.75rem 0 0; border-top: 1px dashed var(--line-strong);
-      font-size: 0.9rem; color: var(--ink-2); }
-    .dis__bundle strong { color: var(--ink); }
-    .dis__bundle a { font-weight: 600; color: var(--accent); white-space: nowrap; }
+  /* ================= 2 · CHESS REPLAYS ================= */
+  .media { background: var(--blue); color: #fff; border-bottom: 2px solid var(--ink9); }
+  .media__inner {
+    padding-block: clamp(2.8rem, 5.5vw, 5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .media__h {
+    font-size: clamp(2.9rem, 6.5vw, 6rem);
+    line-height: 0.92;
+    color: var(--lime);
+  }
+  .media__blurb { margin-top: 1.6rem; max-width: 26rem; }
+  .media__blurb > p { font-size: 1.08rem; font-weight: 450; }
+  .media__links { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
+  .media__minorRow { margin-top: 1rem; }
+  .media__minor {
+    font: 650 0.9rem/1.4 var(--font-sans);
+    text-decoration: underline; text-underline-offset: 3px; opacity: 0.85;
+  }
+  .media__minor:hover { opacity: 1; }
 
-    .cat__also { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 0.7rem;
-      border-top: 1px solid var(--line-strong); padding-top: 1.5rem; font-size: 0.92rem; color: var(--ink-2); }
-    .cat__also img { border-radius: 6px; }
-    .cat__also a { font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--bronze); }
-    .cat__all { margin-left: auto; white-space: nowrap; }
+  .media__frames {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 0 1rem;
+    align-items: start;
+  }
+  .frame { min-width: 0; margin: 0; }
+  .frame img { border: 2px solid var(--ink9); width: 100%; }
+  .frame figcaption { margin-top: 0.5rem; font: 700 0.82rem/1.4 var(--font-sans); }
+  .frame--a { grid-column: 1 / 5; margin-top: 2.5rem; }
+  .frame--b { grid-column: 5 / 10; }
+  .frame--b figcaption { font-size: 0.95rem; }
+  .frame--c { grid-column: 10 / 13; margin-top: 1rem; }
 
-    @media (max-width: 820px) {
-      .dis { grid-template-columns: 1fr; }
-      .dis__apps { align-self: stretch; }
-      .dis__plate img { width: min(40%, 170px); }
-    }
+  .media__lesson {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(1.2rem, 2.5vw, 2.2rem);
+    align-items: center;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    border: 2px solid var(--ink9);
+    background: #fff; color: var(--ink9);
+    transition: transform 0.12s ease;
+  }
+  .media__lesson:hover { transform: translateY(-2px); }
+  .media__lesson img { width: 100%; display: block; }
+  .media__lessonText { padding: 1.1rem 1.4rem 1.1rem 0; font-size: 0.95rem; line-height: 1.55; }
+  .media__lessonText b {
+    display: block;
+    font: 800 0.66rem/1.4 var(--font-sans); letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 0.4rem;
+  }
+  .media__lessonText i { display: block; font: 700 0.9rem/1.4 var(--font-sans); font-style: normal; margin-top: 0.6rem; }
+  .media__lesson:hover .media__lessonText i { color: var(--blue); }
 
-    /* ================= 4 · MEDIA ================= */
-    .cr { background:
-      radial-gradient(50rem 30rem at 12% -8rem, rgba(181, 139, 88, 0.14), transparent 60%),
-      #1C1814; color: #EDE7DA;
-      padding: clamp(3.4rem, 7vw, 6rem) 0; overflow: hidden; }
-    .cr__grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-      gap: clamp(2.2rem, 4.5vw, 4rem); align-items: center; }
-    .cr__eyebrow { font: 600 0.72rem/1 var(--font-sans); letter-spacing: 0.22em; text-transform: uppercase;
-      color: var(--bronze); margin-bottom: 1.1rem; display: inline-flex; align-items: center; gap: 0.6em; }
-    .cr__eyebrow::before { content: ""; width: 1.7rem; height: 1px; background: var(--bronze); }
-    .cr__h { font-size: clamp(2.4rem, 4.4vw, 3.8rem); letter-spacing: -0.02em; color: #F7F2E8; }
-    .cr__count { margin-top: 0.9rem; font-size: 0.95rem; color: #B5AC9B; }
-    .cr__count strong { font-family: var(--font-display); font-weight: 460; font-size: 1.9rem; color: #F7F2E8;
-      margin-right: 0.45rem; letter-spacing: -0.02em; }
-    .cr__count span { color: var(--bronze); }
-    .cr__p { color: #B5AC9B; line-height: 1.65; margin-top: 1rem; max-width: 46ch; }
-    .cr__links { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.6rem; }
-    .cr__btn { display: inline-flex; align-items: center; gap: 0.5em; font: 650 0.9rem/1 var(--font-sans);
-      padding: 0.75em 1.25em; border-radius: 100px; transition: transform 0.35s var(--ease), box-shadow 0.35s; }
-    .cr__btn:hover { transform: translateY(-2px); }
-    .cr__btn--yt { background: #E62117; color: #fff; }
-    .cr__btn--yt:hover { box-shadow: 0 12px 28px -12px rgba(230, 33, 23, 0.65); }
-    .cr__btn--ig { background: linear-gradient(45deg, #F58529, #DD2A7B 55%, #8134AF); color: #fff; }
-    .cr__btn--ig:hover { box-shadow: 0 12px 28px -12px rgba(221, 42, 123, 0.6); }
-    .cr__btn--tt { color: #F7F2E8; border: 1px solid rgba(247, 242, 232, 0.35); }
-    .cr__btn--tt:hover { border-color: #F7F2E8; }
-    .cr__note { margin-top: 1.4rem; font-size: 0.9rem; color: #B5AC9B; }
-    .cr__note a { font-weight: 600; color: #F7F2E8; border-bottom: 1px solid var(--bronze); }
+  .media__note { grid-column: 1 / -1; margin-top: 1.6rem; font-size: 0.95rem; opacity: 0.95; }
+  .media__note a { font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
 
-    .cr__shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.8rem, 1.6vw, 1.2rem);
-      align-items: center; }
-    .cr__film { position: relative; display: block; border-radius: 10px; overflow: hidden;
-      border: 1px solid rgba(247, 242, 232, 0.14); background: #15110C;
-      box-shadow: 0 28px 60px -30px rgba(0, 0, 0, 0.8); }
-    .cr__film img { width: 100%; display: block; transition: transform 0.5s var(--ease), opacity 0.3s; }
-    .cr__film--a { transform: translateY(1.2rem); }
-    .cr__film--c { transform: translateY(2.2rem); }
-    .cr__film:hover img { transform: scale(1.04); }
-    .cr__pl { position: absolute; inset: 0; margin: auto; width: 44px; height: 44px; border-radius: 50%;
-      background: rgba(13, 10, 6, 0.62); border: 1px solid rgba(255, 253, 249, 0.4); color: #fff;
-      display: grid; place-items: center; transition: background 0.3s, border-color 0.3s; }
-    .cr__film:hover .cr__pl { background: #E62117; border-color: transparent; }
+  /* ================= 3 · ORS FLAGSHIP ================= */
+  .ors { border-bottom: 2px solid var(--ink9); background: var(--bg); }
+  .ors__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 4.5vw, 4.5rem);
+    align-items: center;
+    padding-block: clamp(2.8rem, 5.5vw, 5rem);
+  }
+  .ors__h { font-size: clamp(2.1rem, 3.6vw, 3.4rem); line-height: 1; margin-top: 1rem; }
+  .ors__tag { margin-top: 0.7rem; font-size: 1.15rem; font-weight: 700; color: var(--blue); }
+  .ors__p { margin-top: 0.9rem; font-weight: 450; max-width: 42ch; }
+  .ors__feats { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+  .ors__feats li {
+    display: grid; grid-template-columns: 6.2rem 1fr; gap: 1rem; align-items: baseline;
+    padding: 0.6rem 0; border-top: 1px solid var(--thin);
+    font-size: 0.93rem; font-weight: 450;
+  }
+  .ors__feats li:last-child { border-bottom: 1px solid var(--thin); }
+  .ors__feats li span {
+    font: 800 0.7rem/1.5 var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--blue); white-space: nowrap;
+  }
+  .ors__media { position: relative; min-width: 0; }
+  .ors__shot { width: 100%; border: 2px solid var(--ink9); background: #fff; }
+  .ors__shot--under { width: 62%; margin: -14% 0 0 auto; position: relative; }
 
-    .cr__lesson { display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr); align-items: center;
-      gap: clamp(1.2rem, 2.6vw, 2.2rem); margin-top: clamp(2.4rem, 4.5vw, 3.6rem);
-      border: 1px solid rgba(247, 242, 232, 0.14); border-radius: 12px; overflow: hidden;
-      background: rgba(247, 242, 232, 0.04); transition: border-color 0.3s, background 0.3s; }
-    .cr__lesson:hover { border-color: rgba(247, 242, 232, 0.3); background: rgba(247, 242, 232, 0.06); }
-    .cr__lesson img { width: 100%; display: block; }
-    .cr__lessonText { padding: 1.1rem 1.4rem 1.1rem 0; font-size: 0.92rem; color: #B5AC9B; line-height: 1.55; }
-    .cr__lessonText b { display: block; font: 700 0.66rem/1 var(--font-sans); letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--bronze); margin-bottom: 0.5rem; }
-    .cr__lessonText i { display: block; font: 600 0.88rem/1 var(--font-sans); font-style: normal;
-      color: #F7F2E8; margin-top: 0.7rem; }
+  /* ================= 4 · SOFTWARE LEDGER ================= */
+  .soft { padding-block: clamp(2.8rem, 5.5vw, 5rem); border-bottom: 2px solid var(--ink9); }
+  .soft__head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .soft__h { font-size: clamp(2.1rem, 4.4vw, 3.6rem); line-height: 1; }
+  .soft__lede { margin-top: 0.7rem; font-size: 1.05rem; font-weight: 450; }
+  .soft__all { font: 750 1rem/1.4 var(--font-sans); white-space: nowrap; padding-bottom: 0.2rem; }
+  .soft__all:hover { color: var(--blue); }
 
-    @media (max-width: 880px) {
-      .cr__grid { grid-template-columns: 1fr; }
-      .cr__film--a, .cr__film--c { transform: none; }
-      .cr__lesson { grid-template-columns: 1fr; }
-      .cr__lessonText { padding: 0 1.3rem 1.2rem; }
-    }
+  .ledger__group + .ledger__group { margin-top: 1.9rem; }
+  .ledger__label {
+    font: 800 0.74rem/1.5 var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--blue);
+    border-bottom: 2px solid var(--ink9);
+    padding-bottom: 0.45rem;
+  }
+  .ledger__list { list-style: none; margin: 0; padding: 0; }
+  .ledger__list li { border-bottom: 1px solid var(--thin); }
+  .ledger__list li:last-child { border-bottom: 0; }
+  .row, .ledger__bundle a {
+    display: grid;
+    grid-template-columns: 38px minmax(9rem, 15rem) 1fr auto;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 0.8rem 0.35rem;
+    transition: background 0.1s ease;
+  }
+  .row:hover, .ledger__bundle a:hover { background: #fff; }
+  .row:hover .row__name, .ledger__bundle a:hover .row__name { color: var(--blue); }
+  .row img { border-radius: 8px; }
+  .row__name { font: 800 1.02rem/1.35 var(--font-sans); letter-spacing: -0.01em; }
+  .row__tag { font-size: 0.92rem; font-weight: 450; opacity: 0.75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row__meta { font: 750 0.88rem/1.4 var(--font-sans); white-space: nowrap; }
+  .row__meta--deal { background: var(--lime); padding: 0.1rem 0.45rem; }
+  .ledger__bundle a { grid-template-columns: 38px minmax(9rem, 15rem) 1fr auto; }
+  .ledger__bundle a::before { content: "＋"; font-weight: 800; text-align: center; color: var(--blue); }
 
-    /* ================= 5 · PUBLISHING ================= */
-    .pub { background: var(--tint-2); border-bottom: 1px solid var(--line);
-      padding: clamp(3.4rem, 7vw, 5.8rem) 0; }
-    .pub__grid { display: grid; grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr);
-      gap: clamp(2.2rem, 5vw, 4.5rem); align-items: center; }
-    .pub__volume { margin: 0; justify-self: center; width: min(100%, 360px);
-      padding: clamp(1rem, 2vw, 1.6rem); background: var(--photo); border-radius: var(--radius-lg); }
-    .pub__volume img { width: 100%; display: block; border-radius: 10px; border: 1px solid var(--line-strong);
-      box-shadow: var(--shadow); }
-    .pub__eyebrow { font: 650 0.72rem/1 var(--font-sans); letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--forest); margin-bottom: 1rem; display: inline-flex; align-items: center; gap: 0.6em; }
-    .pub__eyebrow::before { content: ""; width: 1.7rem; height: 1px; background: var(--bronze); }
-    .pub__h { font-size: clamp(2rem, 3.2vw, 2.9rem); letter-spacing: -0.02em; line-height: 1.02; }
-    .pub__p { color: var(--ink-2); line-height: 1.6; margin-top: 1rem; max-width: 56ch; }
-    .pub__toc { margin-top: 1.6rem; border: 1px solid var(--line-strong); border-radius: var(--radius);
-      background: var(--card); padding: 1.1rem 1.3rem; max-width: 46ch; }
-    .pub__tocTitle { font-family: var(--font-display); font-size: 1.08rem; color: var(--ink);
-      padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); }
-    .pub__tocTitle span { font: 500 0.72rem/1 var(--font-mono); color: var(--ink-3); margin-left: 0.4rem; }
-    .pub__toc ol { list-style: none; margin: 0.6rem 0 0; padding: 0; counter-reset: ch; }
-    .pub__toc li { counter-increment: ch; font-size: 0.88rem; color: var(--ink-2); padding: 0.26rem 0; }
-    .pub__toc li::before { content: counter(ch, upper-roman); display: inline-block; min-width: 2.1em;
-      font: 500 0.72rem/1 var(--font-mono); color: var(--forest); }
-    .pub__toc li.pub__tocMore { font-style: italic; color: var(--ink-3); }
-    .pub__toc li.pub__tocMore::before { content: "·"; }
-    .pub__link { display: inline-block; margin-top: 1.5rem; font: 600 0.95rem/1 var(--font-sans); color: var(--ink);
-      border-bottom: 1.5px solid var(--forest); padding-bottom: 2px; }
-    .pub__link span { display: inline-block; transition: transform 0.35s var(--ease); }
-    .pub__link:hover span { transform: translateX(4px); }
-    @media (max-width: 780px) {
-      .pub__grid { grid-template-columns: 1fr; }
-      .pub__volume { justify-self: start; width: min(100%, 300px); }
-    }
+  .soft__aside {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem;
+    margin-top: 2.2rem; padding-top: 1.2rem; border-top: 1px solid var(--thin);
+    font-size: 0.93rem; font-weight: 450;
+  }
+  .soft__aside img { border-radius: 6px; }
+  .soft__aside a { font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+  .soft__aside a:hover { color: var(--blue); }
 
-    /* ================= 6 · COMPANY ================= */
-    .co { padding: clamp(3rem, 6vw, 4.8rem) 0; }
-    .co__grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.4rem, 3vw, 2.4rem);
-      align-items: start; max-width: 60rem; }
-    .co__seal { color: var(--ink); margin-top: 0.3rem; }
-    .co__h { font-size: clamp(1.7rem, 2.6vw, 2.3rem); letter-spacing: -0.02em; }
-    .co__p { color: var(--ink-2); line-height: 1.65; margin-top: 0.8rem; max-width: 62ch; }
-    .co__links { display: flex; flex-wrap: wrap; gap: 1.6rem; margin-top: 1.3rem; }
-    .co__links a { font: 600 0.92rem/1 var(--font-sans); color: var(--ink);
-      border-bottom: 1.5px solid var(--bronze); padding-bottom: 2px; }
-    .co__links a:hover { border-color: var(--ink); }
-    @media (max-width: 560px) { .co__grid { grid-template-columns: 1fr; } }
-  </style>
+  /* ================= 5 · WATCH → KEEP ================= */
+  .next { background: var(--lime); border-bottom: 2px solid var(--ink9); }
+  .next__inner {
+    padding-block: clamp(2.6rem, 5vw, 4.4rem);
+    max-width: 1280px;
+  }
+  .next__h { font-size: clamp(1.9rem, 3.8vw, 3.2rem); line-height: 1.04; max-width: 24ch; }
+  .next__keep { color: var(--blue); }
+  .next__p { margin-top: 1rem; max-width: 46ch; font-weight: 500; }
+  .next .cta--ink { margin-top: 1.6rem; }
+  .next .cta--ink:hover { background: #fff; color: var(--ink9); border-color: var(--ink9); }
+
+  /* ================= 6 · COMPANY ================= */
+  .co { padding-block: clamp(2.4rem, 4.5vw, 3.8rem); }
+  .co__grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.2rem, 2.6vw, 2rem); align-items: start; }
+  .co__seal { color: var(--ink9); display: inline-flex; margin-top: 0.25rem; }
+  .co__h { font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+  .co__p { margin-top: 0.7rem; font-weight: 450; max-width: 58ch; }
+  .co__links { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.1rem; }
+  .co__links a { font: 750 0.95rem/1.4 var(--font-sans); border-bottom: 2px solid var(--ink9); padding-bottom: 2px; }
+  .co__links a:hover { color: var(--blue); border-color: var(--blue); }
+
+  /* ================= responsive ================= */
+  @media (max-width: 960px) {
+    .hero__grid { grid-template-columns: 1fr; }
+    .hero__stage { max-width: 560px; }
+    .media__inner { grid-template-columns: 1fr; }
+    .ors__grid { grid-template-columns: 1fr; }
+    .media__lesson { grid-template-columns: 1fr; }
+    .media__lessonText { padding: 0 1.3rem 1.2rem; }
+  }
+  @media (max-width: 560px) {
+    .hero__stage { min-height: 340px; }
+    .frame--a { grid-column: 1 / 7; margin-top: 1.6rem; }
+    .frame--b { grid-column: 7 / 13; margin-top: 0; }
+    .frame--c { grid-column: 4 / 10; margin-top: 1rem; }
+    .soft__head { flex-direction: column; align-items: flex-start; }
+    .row, .ledger__bundle a { grid-template-columns: 38px 1fr auto; }
+    .row__tag { display: none; }
+    .ors__shot--under { width: 74%; margin-top: -10%; }
+    .ors__feats li { grid-template-columns: 5.4rem 1fr; }
+    .co__grid { grid-template-columns: 1fr; }
+  }
+</style>
 </BaseLayout>
