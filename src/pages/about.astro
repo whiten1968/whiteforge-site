@@ -1,88 +1,189 @@
 ---
-// About — Direction C. Modern media + software company positioning:
-// Chess Replays grows the audience; the app catalogue is the business;
-// Opening Research Studio is the flagship coming next.
+// About — Direction C. Confident company page: Chess Replays as a fast-growing
+// media brand, a premium app catalogue as the business, and Opening Research
+// Studio as the flagship in development. All imagery is genuine Whiteforge
+// material (provenance register: /public/assets/img/CREDITS.md).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Seal from '../components/Seal.astro';
+import { products } from '../data/products.js';
+
+const shipping = products.filter((x) => x.status === 'available');
+const appCount = shipping.length;
+// The catalogue icons shown in pillar 02 — the shipping chess, watch-timing
+// and privacy apps (eight of them: a clean 4×2 grid of real icons).
+const catalogue = shipping.filter((x) => ['chess', 'watch', 'privacy'].includes(x.category));
+
+const yt = 'https://www.youtube.com/@chessreplays101';
 ---
 <BaseLayout
   title="About"
-  description="Whiteforge Technologies is a modern media and software company — Chess Replays on YouTube and Instagram, and premium apps for Mac, iPhone and iPad."
+  description="Whiteforge Technologies is a media and software company — Chess Replays, a fast-growing chess media brand on YouTube and Instagram, and a premium catalogue of apps for Mac, iPhone and iPad."
   path="/about/"
 >
 <div class="ab">
 
   <!-- ░░ 1 · HERO ░░ -->
   <section class="ab-hero sec--rule">
-    <div class="wrap">
-      <p class="kicker">
-        <span class="ab-kseal"><Seal size={30} /></span>
-        <span>About · Whiteforge Technologies</span>
-      </p>
-      <h1 class="ab-h">The studio behind<br />Chess <span class="hl">Replays</span>.</h1>
-      <p class="lede ab-lede">
-        Whiteforge Technologies is a small media and software studio. We run
-        <strong>Chess Replays</strong> — a chess channel on YouTube and Instagram —
-        and build premium apps for Mac, iPhone and iPad, with
-        <strong>Opening Research Studio</strong> on the way. Everything here is our
-        own work.
-      </p>
+    <div class="wrap ab-hero__grid">
+      <div class="ab-hero__copy">
+        <p class="kicker">
+          <span class="ab-kseal"><Seal size={30} /></span>
+          <span>About · Whiteforge Technologies</span>
+        </p>
+        <h1 class="ab-h">Original media.<br />Premium <span class="hl">software.</span></h1>
+        <p class="lede ab-lede">
+          Whiteforge Technologies is a media and software company. We publish
+          <strong>Chess Replays</strong> — a fast-growing chess media brand on
+          YouTube and Instagram — and build a premium catalogue of apps for Mac,
+          iPhone and iPad. <strong>Opening Research Studio</strong>, our flagship,
+          is next.
+        </p>
+        <div class="cta-row">
+          <a class="cta cta--ink" href={yt} target="_blank" rel="noopener">Watch Chess Replays</a>
+          <a class="cta cta--line" href="/software/">Browse the software</a>
+        </div>
+      </div>
+
+      <figure class="ab-stage" aria-label="Chess Replays">
+        <div class="ab-stage__lime" aria-hidden="true"></div>
+        <div class="ab-stage__blue" aria-hidden="true"></div>
+        <img class="ab-stage__img" src="/assets/img/cr-byrne.webp" width="1080" height="1440"
+          alt="Chess Replays episode — the Game of the Century, Byrne against Fischer, New York 1956"
+          loading="eager" fetchpriority="high" />
+        <span class="ab-stage__seal" aria-hidden="true"><Seal size={44} /></span>
+        <figcaption class="ab-stage__cap">
+          <span class="tag tag--red">Series</span> Chess Replays — The Game of the Century
+        </figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- ░░ 2 · THE MODEL — blue colour block ░░ -->
+  <!-- ░░ 2 · THE RECORD — stat strip ░░ -->
+  <section class="ab-stats sec--rule" aria-label="Whiteforge at a glance">
+    <div class="wrap ab-stats__grid" data-reveal>
+      <div class="ab-stat">
+        <span class="ab-stat__n">250+</span>
+        <span class="ab-stat__l">Videos published</span>
+      </div>
+      <div class="ab-stat">
+        <span class="ab-stat__n">{appCount}</span>
+        <span class="ab-stat__l">Apps shipping</span>
+      </div>
+      <div class="ab-stat">
+        <span class="ab-stat__n">3</span>
+        <span class="ab-stat__l">Platforms — Mac, iPhone &amp; iPad</span>
+      </div>
+      <div class="ab-stat">
+        <span class="ab-stat__n">01</span>
+        <span class="ab-stat__l">Flagship in development</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ 3 · WHAT WE MAKE — blue colour block ░░ -->
   <section class="ab-model sec--rule" aria-label="What Whiteforge makes">
-    <div class="wrap ab-model__grid">
-      <div class="ab-step" data-reveal>
-        <span class="ab-step__n">01</span>
-        <h2>Chess Replays</h2>
-        <p>
-          A chess channel: the biggest games in the game — the latest World
-          Championship and top events as they happen, plus the all-time
-          classics — replayed move by move. New videos most days.
-        </p>
-        <a href="/media/">Chess Replays →</a>
-      </div>
-      <div class="ab-step" data-reveal>
-        <span class="ab-step__n">02</span>
-        <h2>The apps</h2>
-        <p>
-          Focused, premium software for Apple platforms — watch-timing
-          instruments and document-privacy tools. Bought once, run entirely on
-          your device, with no account where none is needed.
-        </p>
-        <a href="/software/">The software →</a>
-      </div>
-      <div class="ab-step" data-reveal>
-        <span class="ab-step__n">03</span>
-        <h2>Opening Research Studio</h2>
-        <p>
-          Our flagship, in the making — a serious study desk for the committed
-          chess player, on Mac and iPad. Coming soon.
-        </p>
-        <a href="/opening-research-studio/">Opening Research Studio →</a>
+    <div class="wrap">
+      <h2 class="ab-model__h" data-reveal>What we make</h2>
+      <div class="ab-model__grid">
+        <div class="ab-step" data-reveal>
+          <span class="ab-step__n">01</span>
+          <h3>Chess Replays</h3>
+          <figure class="ab-step__media">
+            <img src="/assets/img/cr-evergreen.webp" width="1080" height="1440"
+              alt="Chess Replays episode — the Evergreen Game, Anderssen against Dufresne, Berlin 1852"
+              loading="lazy" />
+          </figure>
+          <p>
+            A fast-growing chess media brand. The biggest games in chess — the
+            latest World Championship and the major events as they happen,
+            alongside the all-time classics — replayed move by move. 250+ videos
+            and counting, on YouTube and Instagram.
+          </p>
+          <a href="/media/">Chess Replays →</a>
+        </div>
+        <div class="ab-step" data-reveal>
+          <span class="ab-step__n">02</span>
+          <h3>The software</h3>
+          <div class="ab-step__media ab-step__media--icons" role="img"
+            aria-label={`Icons from the Whiteforge catalogue of ${appCount} shipping apps`}>
+            {catalogue.map((a) => (
+              <img src={a.icon} width="56" height="56" alt={a.name} loading="lazy" />
+            ))}
+          </div>
+          <p>
+            A premium catalogue of focused, privacy-respecting apps for Mac,
+            iPhone and iPad — watch-timing instruments and document-privacy
+            tools. Bought once, run entirely on your device, and built to be
+            kept.
+          </p>
+          <a href="/software/">The software →</a>
+        </div>
+        <div class="ab-step" data-reveal>
+          <span class="ab-step__n">03</span>
+          <h3>Opening Research Studio</h3>
+          <figure class="ab-step__media">
+            <img src="/assets/img/ors-research.webp" width="1600" height="1000"
+              alt="Opening Research Studio on Mac — a position study with stored engine analysis and master-game statistics"
+              loading="lazy" />
+          </figure>
+          <p>
+            The flagship. A serious research desk for the committed chess
+            player, on Mac and iPad — curated opening guides, engine evidence
+            and master-game statistics on every position. Coming soon.
+          </p>
+          <a href="/opening-research-studio/">Opening Research Studio →</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ░░ 3 · THE COMPANY ░░ -->
+  <!-- ░░ 4 · THE FLAGSHIP BAND ░░ -->
+  <section class="ab-band sec--rule" aria-label="Opening Research Studio preview">
+    <div class="wrap ab-band__grid" data-reveal>
+      <div class="ab-band__copy">
+        <p class="tag tag--blue">Flagship · coming soon</p>
+        <h2 class="ab-band__h">The next chapter is already on the bench.</h2>
+        <p class="ab-band__p">
+          Opening Research Studio brings the depth of the Chess Replays archive
+          to the study desk — whole opening systems written like books, read and
+          tested inside the app.
+        </p>
+      </div>
+      <img class="ab-band__shot" src="/assets/img/ors-desktop.webp" width="1600" height="1000"
+        alt="Opening Research Studio running on the Mac" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- ░░ 5 · THE COMPANY ░░ -->
   <section class="ab-facts sec">
-    <div class="wrap">
-      <h2 class="ledger-label">The company</h2>
-      <dl class="ab-facts__list" data-reveal>
-        <div class="ab-fact">
-          <dt>Registered</dt>
-          <dd>Whiteforge Technologies Ltd, registered in England &amp; Wales (Company No. 17224707).</dd>
-        </div>
-        <div class="ab-fact">
-          <dt>One studio</dt>
-          <dd>The videos, the apps and the support all come from the same people. If something isn&rsquo;t right, the person who built it answers.</dd>
-        </div>
-        <div class="ab-fact">
-          <dt>Contact</dt>
-          <dd>Reach us any time at <a href="mailto:hello@whiteforgetech.co.uk">hello@whiteforgetech.co.uk</a>.</dd>
-        </div>
-      </dl>
+    <div class="wrap ab-facts__grid">
+      <div class="ab-facts__intro" data-reveal>
+        <span class="ab-facts__seal"><Seal size={48} /></span>
+        <h2 class="ab-facts__h">One company.<br />One standard.</h2>
+        <p class="ab-facts__p">
+          Whiteforge is independent and self-directed. The same team conceives,
+          makes and supports everything that carries the name — the videos, the
+          apps and the releases still to come — so the standard never changes
+          hands.
+        </p>
+      </div>
+      <div data-reveal>
+        <h3 class="ledger-label">The company</h3>
+        <dl class="ab-facts__list">
+          <div class="ab-fact">
+            <dt>Registered</dt>
+            <dd>Whiteforge Technologies Ltd, registered in England &amp; Wales. Company No. 17224707.</dd>
+          </div>
+          <div class="ab-fact">
+            <dt>Independent</dt>
+            <dd>Privately owned and self-directed. Every product is conceived, built, published and supported in-house.</dd>
+          </div>
+          <div class="ab-fact">
+            <dt>Contact</dt>
+            <dd><a href="mailto:hello@whiteforgetech.co.uk">hello@whiteforgetech.co.uk</a> — we read everything.</dd>
+          </div>
+        </dl>
+      </div>
     </div>
   </section>
 
@@ -93,43 +194,144 @@ import Seal from '../components/Seal.astro';
   .ab-kseal { color: var(--ink9); display: inline-flex; }
 
   /* ========== 1 · HERO ========== */
-  .ab-hero { padding-block: clamp(2.8rem, 6vw, 5.5rem); }
+  .ab-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+    padding-block: clamp(2.6rem, 5.5vw, 5rem);
+  }
   .ab-h {
     font-size: clamp(2.5rem, 1rem + 6vw, 5.4rem);
     line-height: 1.02;
     margin-top: 1.4rem;
     text-wrap: balance;
   }
-  .ab-lede { margin-top: 1.5rem; max-width: 42rem; }
+  .ab-lede { margin-top: 1.5rem; max-width: 36rem; }
   .ab-lede strong { font-weight: 750; color: var(--ink9); }
 
-  /* ========== 2 · THE MODEL ========== */
+  .ab-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(12, minmax(0, 1fr));
+    aspect-ratio: 10 / 11;
+    margin: 0;
+    min-height: 380px;
+  }
+  .ab-stage__lime { grid-column: 1 / 8; grid-row: 3 / 13; background: var(--lime); }
+  .ab-stage__blue { grid-column: 9 / 13; grid-row: 1 / 5; background: var(--blue); }
+  .ab-stage__img {
+    grid-column: 3 / 11; grid-row: 1 / 12; z-index: 2;
+    width: 100%; height: 100%; object-fit: cover;
+    border: 2px solid var(--ink9);
+  }
+  .ab-stage__seal {
+    grid-column: 10 / 13; grid-row: 9 / 12; z-index: 3;
+    align-self: center; justify-self: center;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 4.6rem; height: 4.6rem;
+    background: #fff; border: 2px solid var(--ink9); color: var(--ink9);
+  }
+  .ab-stage__cap {
+    position: absolute; left: 0; bottom: -0.4rem; z-index: 4;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font: 650 0.78rem/1.4 var(--font-sans);
+    background: var(--bg); padding: 0.3rem 0.5rem 0.3rem 0;
+  }
+
+  /* ========== 2 · STAT STRIP ========== */
+  .ab-stats { padding-block: clamp(1.6rem, 3vw, 2.6rem); }
+  .ab-stats__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 2rem);
+  }
+  .ab-stat { border-left: 2px solid var(--ink9); padding-left: 1rem; }
+  .ab-stat__n {
+    display: block;
+    font: 850 clamp(2rem, 3.6vw, 3.2rem)/1 var(--font-sans);
+    letter-spacing: -0.03em; color: var(--blue);
+  }
+  .ab-stat__l {
+    display: block; margin-top: 0.5rem;
+    font: 800 0.72rem/1.5 var(--font-sans);
+    letter-spacing: 0.13em; text-transform: uppercase;
+  }
+
+  /* ========== 3 · WHAT WE MAKE ========== */
   .ab-model { background: var(--blue); color: #fff; padding-block: clamp(2.8rem, 5.5vw, 5rem); }
+  .ab-model__h {
+    font-size: clamp(2.1rem, 4vw, 3.4rem);
+    line-height: 1;
+    color: var(--lime);
+    margin-bottom: clamp(1.8rem, 3.5vw, 2.8rem);
+  }
   .ab-model__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(1.6rem, 3.5vw, 3rem);
   }
-  .ab-step { border-top: 2px solid #fff; padding-top: 1.1rem; }
+  .ab-step { border-top: 2px solid #fff; padding-top: 1.1rem; display: flex; flex-direction: column; }
   .ab-step__n {
     display: block;
     font: 850 2.2rem/1 var(--font-sans); letter-spacing: -0.03em;
     color: var(--lime);
   }
-  .ab-step h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin-top: 0.7rem; }
-  .ab-step p { margin-top: 0.7rem; font-size: 0.97rem; font-weight: 450; line-height: 1.6; max-width: 36ch; }
+  .ab-step h3 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); margin-top: 0.7rem; }
+  .ab-step__media {
+    margin: 1.1rem 0 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+  .ab-step__media > img {
+    width: 100%; height: 100%; object-fit: cover;
+    border: 2px solid var(--ink9); background: #fff;
+  }
+  .ab-step__media--icons {
+    display: grid;
+    grid-template-columns: repeat(4, 56px);
+    place-content: center;
+    gap: clamp(0.9rem, 1.6vw, 1.4rem);
+    background: #fff;
+    border: 2px solid var(--ink9);
+  }
+  .ab-step__media--icons img { border-radius: 12px; width: 56px; height: 56px; }
+  .ab-step p { margin-top: 1rem; font-size: 0.97rem; font-weight: 450; line-height: 1.6; max-width: 38ch; }
   .ab-step a {
-    display: inline-block; margin-top: 1rem;
+    display: inline-block; margin-top: auto; padding-top: 1rem;
+    align-self: flex-start;
     font: 750 0.92rem/1.4 var(--font-sans);
     border-bottom: 2px solid #fff; padding-bottom: 2px;
   }
   .ab-step a:hover { color: var(--lime); border-color: var(--lime); }
 
-  /* ========== 3 · THE COMPANY ========== */
+  /* ========== 4 · FLAGSHIP BAND ========== */
+  .ab-band { background: var(--lime); padding-block: clamp(2.6rem, 5vw, 4.4rem); }
+  .ab-band__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(1.6rem, 4vw, 4rem);
+    align-items: center;
+  }
+  .ab-band__h { font-size: clamp(1.8rem, 3.2vw, 2.8rem); line-height: 1.05; margin-top: 1rem; max-width: 18ch; }
+  .ab-band__p { margin-top: 0.9rem; font-weight: 500; max-width: 44ch; }
+  .ab-band__shot { width: 100%; border: 2px solid var(--ink9); background: #fff; }
+
+  /* ========== 5 · THE COMPANY ========== */
+  .ab-facts__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 4.5vw, 4.5rem);
+    align-items: start;
+  }
+  .ab-facts__seal { color: var(--ink9); display: inline-flex; }
+  .ab-facts__h { font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.04; margin-top: 1.1rem; }
+  .ab-facts__p { margin-top: 1rem; font-weight: 450; color: var(--ink-2); max-width: 46ch; }
   .ab-facts__list { margin: 1.4rem 0 0; }
   .ab-fact {
     display: grid;
-    grid-template-columns: minmax(7rem, 11rem) 1fr;
+    grid-template-columns: minmax(7rem, 10rem) 1fr;
     gap: 1.2rem;
     padding: 0.9rem 0;
     border-bottom: 1px solid var(--thin);
@@ -145,10 +347,16 @@ import Seal from '../components/Seal.astro';
 
   /* ========== responsive ========== */
   @media (max-width: 960px) {
+    .ab-hero__grid { grid-template-columns: 1fr; }
+    .ab-stage { max-width: 480px; }
+    .ab-stats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ab-model__grid { grid-template-columns: 1fr; }
     .ab-step p { max-width: 52ch; }
+    .ab-band__grid { grid-template-columns: 1fr; }
+    .ab-facts__grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
+    .ab-stage { min-height: 320px; }
     .ab-fact { grid-template-columns: 1fr; gap: 0.3rem; }
   }
 </style>
