@@ -1,40 +1,155 @@
 ---
+// About — Direction C. Modern media + software company positioning:
+// Chess Replays grows the audience; the app catalogue is the business;
+// Opening Research Studio is the flagship coming next.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Seal from '../components/Seal.astro';
 ---
-<BaseLayout title="About" description="Whiteforge Technologies Ltd is an independent British studio building software, specialist media and digital publishing. Crafted with intent." path="/about/">
-  <section class="ab-hero">
-    <div class="wrap wrap--narrow">
-      <Seal size={52} />
-      <p class="eyebrow">About</p>
-      <h1 class="display" style="font-size:var(--step-4)">An independent British studio.</h1>
-      <p class="lede" style="margin-top:1.2rem;max-width:56ch">Whiteforge Technologies Ltd designs and publishes its own work — precise software, specialist media and digital publishing — made thoughtfully, and made to last.</p>
+<BaseLayout
+  title="About"
+  description="Whiteforge Technologies is a modern media and software company — Chess Replays on YouTube and Instagram, and premium apps for Mac, iPhone and iPad."
+  path="/about/"
+>
+<div class="ab">
+
+  <!-- ░░ 1 · HERO ░░ -->
+  <section class="ab-hero sec--rule">
+    <div class="wrap">
+      <p class="kicker">
+        <span class="ab-kseal"><Seal size={30} /></span>
+        <span>About · Whiteforge Technologies</span>
+      </p>
+      <h1 class="ab-h">Media that grows.<br />Software that <span class="hl">sells.</span></h1>
+      <p class="lede ab-lede">
+        Whiteforge is a modern media and software company. <strong>Chess Replays</strong>
+        grows the audience on YouTube and Instagram. A catalogue of premium apps for
+        Mac, iPhone and iPad is the business. <strong>Opening Research Studio</strong>
+        is what&rsquo;s next.
+      </p>
     </div>
   </section>
 
-  <section class="ab-sec">
-    <div class="wrap wrap--narrow">
-      <div class="ab-block" data-reveal>
-        <h2 class="h3">What we do</h2>
-        <p>Software is our principal commercial work: watch-timing instruments, chess research tools and document-privacy utilities for Mac, iPhone and iPad. Alongside it, <strong>Chess Replays</strong> is our media channel, and we are developing specialist study material under the Whiteforge imprint.</p>
+  <!-- ░░ 2 · THE MODEL — blue colour block ░░ -->
+  <section class="ab-model sec--rule" aria-label="How Whiteforge works">
+    <div class="wrap ab-model__grid">
+      <div class="ab-step" data-reveal>
+        <span class="ab-step__n">01</span>
+        <h2>Grow</h2>
+        <p>
+          Chess Replays retells the games that made chess history — 250+ videos
+          and counting, free to watch, every day. The channel is how people
+          find us.
+        </p>
+        <a href="/media/">Chess Replays →</a>
       </div>
-      <div class="ab-block" data-reveal>
-        <h2 class="h3">How we work</h2>
-        <p>We build a small number of applications and look after them properly. Where an app processes your files it does so on your device, and we don’t ask you to sign up for things that don’t need an account. The specifics for each product are on its own page.</p>
+      <div class="ab-step" data-reveal>
+        <span class="ab-step__n">02</span>
+        <h2>Sell</h2>
+        <p>
+          The software pays its way today: watch-timing instruments and
+          document-privacy apps for Apple platforms. Paid up front, processed
+          on your device, no accounts where none are needed.
+        </p>
+        <a href="/software/">The software →</a>
       </div>
-      <div class="ab-block" data-reveal>
-        <h2 class="h3">Who we are</h2>
-        <p>Whiteforge Technologies Ltd is a company registered in England &amp; Wales (Company No. 17224707). You can reach us any time at <a href="mailto:hello@whiteforgetech.co.uk">hello@whiteforgetech.co.uk</a>.</p>
+      <div class="ab-step" data-reveal>
+        <span class="ab-step__n">03</span>
+        <h2>Scale</h2>
+        <p>
+          Opening Research Studio is the flagship in the making — a research
+          desk for the serious chess student, built for the audience the
+          channel reaches every day.
+        </p>
+        <a href="/opening-research-studio/">Opening Research Studio →</a>
       </div>
     </div>
   </section>
-</BaseLayout>
+
+  <!-- ░░ 3 · THE COMPANY ░░ -->
+  <section class="ab-facts sec">
+    <div class="wrap">
+      <h2 class="ledger-label">The company</h2>
+      <dl class="ab-facts__list" data-reveal>
+        <div class="ab-fact">
+          <dt>Registered</dt>
+          <dd>Whiteforge Technologies Ltd, registered in England &amp; Wales (Company No. 17224707).</dd>
+        </div>
+        <div class="ab-fact">
+          <dt>One studio</dt>
+          <dd>The videos, the apps and the support all come from the same people. If something isn&rsquo;t right, the person who built it answers.</dd>
+        </div>
+        <div class="ab-fact">
+          <dt>Contact</dt>
+          <dd>Reach us any time at <a href="mailto:hello@whiteforgetech.co.uk">hello@whiteforgetech.co.uk</a>.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+</div>
+
 <style>
-  .ab-hero{padding:clamp(3rem,7vw,6rem) 0 clamp(1.5rem,3vw,2.5rem)}
-  .ab-hero .seal{color:var(--ink);margin-bottom:1.4rem}
-  .ab-sec{padding:clamp(1rem,3vw,2rem) 0 clamp(3rem,7vw,5rem)}
-  .ab-block{padding:1.6rem 0;border-top:1px solid var(--line)}
-  .ab-block h2{margin-bottom:0.5rem}
-  .ab-block p{color:var(--ink-2);line-height:1.65;max-width:62ch}
-  .ab-block a{color:var(--slate);text-decoration:underline;text-underline-offset:2px}
+  .ab { --ink9: var(--ink); }
+  .ab-kseal { color: var(--ink9); display: inline-flex; }
+
+  /* ========== 1 · HERO ========== */
+  .ab-hero { padding-block: clamp(2.8rem, 6vw, 5.5rem); }
+  .ab-h {
+    font-size: clamp(2.5rem, 1rem + 6vw, 5.4rem);
+    line-height: 1.02;
+    margin-top: 1.4rem;
+    text-wrap: balance;
+  }
+  .ab-lede { margin-top: 1.5rem; max-width: 42rem; }
+  .ab-lede strong { font-weight: 750; color: var(--ink9); }
+
+  /* ========== 2 · THE MODEL ========== */
+  .ab-model { background: var(--blue); color: #fff; padding-block: clamp(2.8rem, 5.5vw, 5rem); }
+  .ab-model__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.6rem, 3.5vw, 3rem);
+  }
+  .ab-step { border-top: 2px solid #fff; padding-top: 1.1rem; }
+  .ab-step__n {
+    display: block;
+    font: 850 2.2rem/1 var(--font-sans); letter-spacing: -0.03em;
+    color: var(--lime);
+  }
+  .ab-step h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin-top: 0.7rem; }
+  .ab-step p { margin-top: 0.7rem; font-size: 0.97rem; font-weight: 450; line-height: 1.6; max-width: 36ch; }
+  .ab-step a {
+    display: inline-block; margin-top: 1rem;
+    font: 750 0.92rem/1.4 var(--font-sans);
+    border-bottom: 2px solid #fff; padding-bottom: 2px;
+  }
+  .ab-step a:hover { color: var(--lime); border-color: var(--lime); }
+
+  /* ========== 3 · THE COMPANY ========== */
+  .ab-facts__list { margin: 1.4rem 0 0; }
+  .ab-fact {
+    display: grid;
+    grid-template-columns: minmax(7rem, 11rem) 1fr;
+    gap: 1.2rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--thin);
+  }
+  .ab-fact:last-child { border-bottom: 0; }
+  .ab-fact dt {
+    font: 800 0.72rem/1.6 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--blue);
+  }
+  .ab-fact dd { margin: 0; font-weight: 450; color: var(--ink-2); max-width: 58ch; }
+  .ab-fact dd a { font-weight: 750; color: var(--ink9); text-decoration: underline; text-underline-offset: 3px; }
+  .ab-fact dd a:hover { color: var(--blue); }
+
+  /* ========== responsive ========== */
+  @media (max-width: 960px) {
+    .ab-model__grid { grid-template-columns: 1fr; }
+    .ab-step p { max-width: 52ch; }
+  }
+  @media (max-width: 560px) {
+    .ab-fact { grid-template-columns: 1fr; gap: 0.3rem; }
+  }
 </style>
+</BaseLayout>

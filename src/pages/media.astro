@@ -1,23 +1,265 @@
 ---
+// Media — Chess Replays brand page, Direction C.
+// Mirrors and expands the homepage's electric-blue Chess Replays band.
+// Genuine frames only (see /public/assets/img/CREDITS.md): real episodes of
+// Morphy–Duke Karl 1858, Byrne–Fischer 1956, Anderssen–Dufresne 1852,
+// and the Ruy Lopez opening lesson. No AI boards, no fabricated UI.
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const yt = 'https://www.youtube.com/@chessreplays101';
+const ig = 'https://www.instagram.com/chessreplays/';
+const tt = 'https://www.tiktok.com/@chessreplays101';
 ---
-<BaseLayout title="Media" description="Chess Replays — Whiteforge's chess media channel. Games, ideas and moments from across the chess world." path="/media/">
-  <section class="md">
-    <div class="wrap wrap--narrow">
-      <p class="eyebrow" style="color:var(--bronze)">Media · A Whiteforge brand</p>
-      <h1 class="display" style="font-size:var(--step-4)">Chess Replays</h1>
-      <p class="lede" style="margin-top:1rem;max-width:54ch">Games, ideas and moments from across the chess world — on YouTube, Instagram and TikTok. Chess Replays keeps its own identity, backed by Whiteforge.</p>
-      <p class="md-note">If you enjoy the channel, you’ll like our chess software too: <a href="/chessshorts/">Chess Shorts</a> turns any game into a share-ready video, and <a href="/opening-research-studio/">Opening Research Studio</a> is the serious study companion.</p>
-      <ul class="md-chan">
-        <li>YouTube</li><li>Instagram</li><li>TikTok</li>
-      </ul>
+<BaseLayout
+  title="Media"
+  description="Chess Replays — chess history retold in minutes. 250+ videos and counting on YouTube and Instagram, from the Whiteforge studio."
+  path="/media/"
+>
+<div class="md">
+
+  <!-- ░░ 1 · BRAND HERO ░░ -->
+  <section class="md-hero sec--rule">
+    <div class="wrap md-hero__grid">
+      <div class="md-hero__copy">
+        <p class="kicker">Media · A Whiteforge brand</p>
+        <h1 class="md-hero__h">Chess<br /><span class="hl">Replays</span></h1>
+        <p class="lede md-hero__lede">
+          The games that made chess history — Morphy, Anderssen, Fischer —
+          retold move by move, in minutes. New videos on YouTube and Instagram,
+          250+ and counting.
+        </p>
+        <div class="cta-row">
+          <a class="cta cta--ink" href={yt} target="_blank" rel="noopener">Subscribe on YouTube</a>
+          <a class="cta cta--line" href={ig} target="_blank" rel="noopener">Follow on Instagram</a>
+        </div>
+      </div>
+
+      <div class="md-hero__stage" aria-label="A Chess Replays episode">
+        <div class="md-stage__blue" aria-hidden="true"></div>
+        <div class="md-stage__lime" aria-hidden="true"></div>
+        <figure class="md-stage__frame">
+          <img src="/assets/img/cr-evergreen.webp" width="1080" height="1440"
+            alt="Chess Replays episode — the Evergreen Game, Anderssen against Dufresne, Berlin 1852"
+            loading="eager" fetchpriority="high" />
+          <figcaption><span class="tag tag--red">Series</span> The Evergreen Game — Berlin, 1852</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
-</BaseLayout>
+
+  <!-- ░░ 2 · THE BLUE BAND — media wall ░░ -->
+  <section class="md-band sec--rule" id="watch">
+    <div class="wrap">
+      <div class="md-band__head" data-reveal>
+        <h2 class="md-band__h">Every move,<br />explained.</h2>
+        <div class="md-band__blurb">
+          <p>
+            Full games in minutes, openings in depth, the stories behind the
+            boards. Every episode is narrated move by move — 250+ videos and
+            counting, free to watch, every day.
+          </p>
+          <div class="md-band__links">
+            <a class="cta cta--lime" href={yt} target="_blank" rel="noopener">Subscribe on YouTube</a>
+            <a class="cta cta--ghost" href={ig} target="_blank" rel="noopener">Follow on Instagram</a>
+          </div>
+          <p class="md-band__minorRow">
+            <a class="md-band__minor" href={tt} target="_blank" rel="noopener">Also on TikTok</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="md-band__frames" data-reveal>
+        <figure class="mframe mframe--morphy">
+          <img src="/assets/img/cr-morphy.webp" width="1080" height="1440"
+            alt="Chess Replays episode — Paul Morphy against Duke Karl and Count Isouard, Paris Opera, 1858" loading="lazy" />
+          <figcaption>Morphy at the Opera — Paris, 1858</figcaption>
+        </figure>
+        <figure class="mframe mframe--byrne">
+          <img src="/assets/img/cr-byrne.webp" width="1080" height="1440"
+            alt="Chess Replays episode — the Game of the Century, Byrne against Fischer, New York 1956" loading="lazy" />
+          <figcaption>The Game of the Century — New York, 1956</figcaption>
+        </figure>
+        <figure class="mframe mframe--still">
+          <img src="/assets/img/chess-replays-still.webp" width="760" height="1351"
+            alt="Chess Replays episode frame — a game in progress with the evaluation bar beside the board" loading="lazy" />
+          <figcaption>Live evaluation, every move</figcaption>
+        </figure>
+      </div>
+
+      <a class="md-lesson" href={yt} target="_blank" rel="noopener" data-reveal>
+        <img src="/assets/img/cr-lesson-ruy.webp" width="1600" height="900"
+          alt="Chess Replays opening lesson — the Ruy Lopez main line, with the move order beside the board" loading="lazy" />
+        <span class="md-lesson__text">
+          <b>Featured lesson</b>
+          The Ruy Lopez, from first principles — a long-form opening lesson,
+          narrated move by move.
+          <i>Watch on YouTube →</i>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ░░ 3 · FROM THE SAME STUDIO ░░ -->
+  <section class="md-make sec">
+    <div class="wrap">
+      <h2 class="ledger-label">From the same studio</h2>
+      <div class="md-make__grid" data-reveal>
+        <a class="md-make__card" href="/chessshorts/">
+          <span class="tag tag--lime">iPhone app</span>
+          <b>Chess Shorts</b>
+          <p>The production tool behind the style — turn any of your own games into a share-ready vertical video, rendered on your iPhone.</p>
+          <i>About Chess Shorts →</i>
+        </a>
+        <a class="md-make__card" href="/opening-research-studio/">
+          <span class="tag tag--blue">Flagship · coming soon</span>
+          <b>Opening Research Studio</b>
+          <p>The serious study companion — curated opening guides, engine evidence and your own games, searchable on Mac and iPad.</p>
+          <i>About ORS →</i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
 <style>
-  .md{padding:clamp(3rem,7vw,5rem) 0}
-  .md-note{margin-top:1.2rem;color:var(--ink-2);max-width:56ch}
-  .md-note a{color:var(--slate);text-decoration:underline;text-underline-offset:2px}
-  .md-chan{list-style:none;display:flex;gap:0.6rem;padding:0;margin:1.6rem 0 0;flex-wrap:wrap}
-  .md-chan li{font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line-strong);border-radius:100px;padding:0.35rem 0.9rem}
+  .md { --ink9: var(--ink); }
+
+  /* ========== 1 · HERO ========== */
+  .md-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+    padding-block: clamp(2.4rem, 5.5vw, 5rem);
+  }
+  .md-hero__h {
+    font-size: clamp(2.9rem, 1rem + 7vw, 6.2rem);
+    line-height: 0.95;
+    margin-top: 1.4rem;
+  }
+  .md-hero__lede { margin-top: 1.5rem; max-width: 34rem; }
+
+  .md-hero__stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(12, minmax(0, 1fr));
+    aspect-ratio: 10 / 11;
+    min-height: 400px;
+  }
+  .md-stage__blue { grid-column: 4 / 13; grid-row: 1 / 9; background: var(--blue); }
+  .md-stage__lime { grid-column: 1 / 5; grid-row: 8 / 13; background: var(--lime); }
+  .md-stage__frame {
+    grid-column: 2 / 11; grid-row: 2 / 12; z-index: 2; margin: 0;
+    display: flex; flex-direction: column;
+  }
+  .md-stage__frame img { width: 100%; flex: 1; min-height: 0; object-fit: cover; border: 2px solid var(--ink9); }
+  .md-stage__frame figcaption {
+    margin-top: 0.5rem;
+    font: 650 0.78rem/1.4 var(--font-sans);
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--bg); padding: 0.3rem 0.5rem 0.3rem 0;
+    align-self: flex-start;
+  }
+
+  /* ========== 2 · BLUE BAND ========== */
+  .md-band { background: var(--blue); color: #fff; padding-block: clamp(2.8rem, 5.5vw, 5rem); }
+  .md-band__head {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .md-band__h {
+    font-size: clamp(2.6rem, 6vw, 5.4rem);
+    line-height: 0.92;
+    color: var(--lime);
+  }
+  .md-band__blurb { max-width: 36rem; }
+  .md-band__blurb > p { font-size: 1.08rem; font-weight: 450; }
+  .md-band__links { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
+  .md-band__minorRow { margin-top: 1rem; }
+  .md-band__minor {
+    font: 650 0.9rem/1.4 var(--font-sans);
+    text-decoration: underline; text-underline-offset: 3px; opacity: 0.85;
+  }
+  .md-band__minor:hover { opacity: 1; }
+
+  .md-band__frames {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 0 1rem;
+    align-items: start;
+    margin-top: clamp(2.2rem, 4.5vw, 3.6rem);
+  }
+  .mframe { min-width: 0; margin: 0; }
+  .mframe img { border: 2px solid var(--ink9); width: 100%; }
+  .mframe figcaption { margin-top: 0.5rem; font: 700 0.82rem/1.4 var(--font-sans); }
+  .mframe--morphy { grid-column: 1 / 5; margin-top: 2.4rem; }
+  .mframe--byrne { grid-column: 5 / 10; }
+  .mframe--byrne figcaption { font-size: 0.95rem; }
+  .mframe--still { grid-column: 10 / 13; margin-top: 4rem; }
+
+  .md-lesson {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(1.2rem, 2.5vw, 2.2rem);
+    align-items: center;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    border: 2px solid var(--ink9);
+    background: #fff; color: var(--ink9);
+    transition: transform 0.12s ease;
+  }
+  .md-lesson:hover { transform: translateY(-2px); }
+  .md-lesson img { width: 100%; display: block; }
+  .md-lesson__text { padding: 1.1rem 1.4rem 1.1rem 0; font-size: 0.95rem; line-height: 1.55; }
+  .md-lesson__text b {
+    display: block;
+    font: 800 0.66rem/1.4 var(--font-sans); letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 0.4rem;
+  }
+  .md-lesson__text i { display: block; font: 700 0.9rem/1.4 var(--font-sans); font-style: normal; margin-top: 0.6rem; }
+  .md-lesson:hover .md-lesson__text i { color: var(--blue); }
+
+  /* ========== 3 · FROM THE SAME STUDIO ========== */
+  .md-make__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+    margin-top: 1.4rem;
+  }
+  .md-make__card {
+    display: block;
+    border: 2px solid var(--ink9);
+    background: #fff;
+    padding: 1.4rem 1.5rem 1.3rem;
+    transition: transform 0.12s ease;
+  }
+  .md-make__card:hover { transform: translateY(-2px); }
+  .md-make__card b {
+    display: block;
+    font: 850 1.35rem/1.15 var(--font-sans); letter-spacing: -0.02em;
+    margin-top: 0.8rem;
+  }
+  .md-make__card p { margin-top: 0.5rem; font-size: 0.95rem; font-weight: 450; color: var(--ink-2); max-width: 44ch; }
+  .md-make__card i { display: block; font: 700 0.9rem/1.4 var(--font-sans); font-style: normal; margin-top: 0.8rem; }
+  .md-make__card:hover i { color: var(--blue); }
+
+  /* ========== responsive ========== */
+  @media (max-width: 960px) {
+    .md-hero__grid { grid-template-columns: 1fr; }
+    .md-hero__stage { max-width: 520px; }
+    .md-band__head { grid-template-columns: 1fr; gap: 1.4rem; }
+    .md-lesson { grid-template-columns: 1fr; }
+    .md-lesson__text { padding: 0 1.3rem 1.2rem; }
+    .md-make__grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .md-hero__stage { min-height: 340px; }
+    .mframe--morphy { grid-column: 1 / 7; margin-top: 1.6rem; }
+    .mframe--byrne { grid-column: 7 / 13; margin-top: 0; }
+    .mframe--still { grid-column: 4 / 10; margin-top: 1rem; }
+  }
 </style>
+</BaseLayout>

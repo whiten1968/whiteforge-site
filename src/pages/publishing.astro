@@ -1,18 +1,81 @@
 ---
+// Publishing — Direction C, light touch. Honest framing: the study material
+// ships inside Opening Research Studio today; standalone publications only
+// if/when released. The visual is a genuine exported study page (ors-study).
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Publishing" description="Whiteforge publishing — specialist chess study material and opening research under the Whiteforge imprint." path="/publishing/">
-  <section class="pub">
-    <div class="wrap wrap--narrow">
-      <p class="eyebrow" style="color:var(--bronze)">Publishing · Emerging</p>
-      <h1 class="display" style="font-size:var(--step-4)">Specialist study material.</h1>
-      <p class="lede" style="margin-top:1rem;max-width:56ch">We are developing in-depth chess study resources — curated opening dossiers that explain an opening from both sides, built evidence-first with real games and engine analysis.</p>
-      <p class="pub-note">Today, this research ships inside <a href="/opening-research-studio/">Opening Research Studio</a>, where the full dossier library is included in the price. Where study material is bundled with an app it is noted as such; any standalone publications will be clearly offered separately as they are released.</p>
+<BaseLayout
+  title="Publishing"
+  description="Whiteforge publishing — specialist chess study material and opening research under the Whiteforge imprint."
+  path="/publishing/"
+>
+<section class="pub sec">
+  <div class="wrap pub__grid">
+    <div class="pub__copy">
+      <p class="eyebrow">Publishing · Emerging</p>
+      <h1 class="pub__h">Specialist <span class="hl">study material.</span></h1>
+      <p class="lede pub__lede">
+        We are developing in-depth chess study resources — curated opening
+        dossiers that explain an opening from both sides, built evidence-first
+        with real games and engine analysis.
+      </p>
+      <p class="pub__note">
+        Today, this research ships inside <a href="/opening-research-studio/">Opening
+        Research Studio</a>, where the full dossier library is included in the price.
+        Where study material is bundled with an app it is noted as such; any standalone
+        publications will be clearly offered separately as they are released.
+      </p>
+      <div class="cta-row">
+        <a class="cta cta--ink" href="/opening-research-studio/">About Opening Research Studio</a>
+      </div>
     </div>
-  </section>
-</BaseLayout>
+
+    <figure class="pub__media" data-reveal>
+      <div class="pub__block" aria-hidden="true"></div>
+      <img src="/assets/img/ors-study.webp" width="760" height="1013"
+        alt="A page from a Whiteforge opening dossier as it reads inside Opening Research Studio" loading="eager" />
+      <figcaption><span class="tag tag--blue">Dossier</span> A study page as it reads inside ORS today</figcaption>
+    </figure>
+  </div>
+</section>
+
 <style>
-  .pub{padding:clamp(3rem,7vw,5rem) 0}
-  .pub-note{margin-top:1.1rem;color:var(--ink-2);max-width:60ch;line-height:1.6}
-  .pub-note a{color:var(--slate);text-decoration:underline;text-underline-offset:2px}
+  .pub { --ink9: var(--ink); padding-block: clamp(2.8rem, 6vw, 5.5rem); }
+  .pub__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2rem, 4.5vw, 4.5rem);
+    align-items: center;
+  }
+  .pub__h {
+    font-size: clamp(2.3rem, 1rem + 4.6vw, 4.2rem);
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .pub__lede { margin-top: 1.2rem; max-width: 56ch; }
+  .pub__note { margin-top: 1.1rem; color: var(--ink-2); max-width: 60ch; line-height: 1.6; font-weight: 450; }
+  .pub__note a { font-weight: 750; color: var(--ink9); text-decoration: underline; text-underline-offset: 3px; }
+  .pub__note a:hover { color: var(--blue); }
+
+  .pub__media { position: relative; margin: 0; max-width: 440px; justify-self: end; width: 100%; }
+  .pub__block {
+    position: absolute; z-index: 0;
+    top: -1.1rem; right: -1.1rem;
+    width: 58%; height: 52%;
+    background: var(--lime);
+  }
+  .pub__media img { position: relative; z-index: 1; width: 100%; border: 2px solid var(--ink9); background: #fff; }
+  .pub__media figcaption {
+    position: relative; z-index: 1;
+    margin-top: 0.6rem;
+    font: 650 0.78rem/1.4 var(--font-sans);
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+
+  @media (max-width: 960px) {
+    .pub__grid { grid-template-columns: 1fr; }
+    .pub__media { justify-self: start; margin-top: 1rem; }
+    .pub__block { right: auto; left: -0.9rem; top: -0.9rem; }
+  }
 </style>
+</BaseLayout>
