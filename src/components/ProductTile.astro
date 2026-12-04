@@ -23,6 +23,7 @@ const cta =
 </a>
 
 <style>
+  /* Direction C — flat ledger tile: white panel, 2px ink border, blue hover */
   .tile {
     display: grid;
     grid-template-columns: auto 1fr auto;
@@ -30,18 +31,18 @@ const cta =
     gap: 1.1rem;
     padding: 1.25rem 1.4rem;
     background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    transition: transform 0.4s var(--ease), border-color 0.3s, box-shadow 0.4s var(--ease);
-    will-change: transform;
+    border: 2px solid var(--ink);
+    transition: transform 0.12s ease;
   }
-  .tile:hover { transform: translateY(-3px); border-color: var(--line-strong); box-shadow: var(--shadow); }
+  .tile:hover { transform: translateY(-2px); }
+  .tile:hover .tile__name { color: var(--blue); }
   .tile__icon { border-radius: 13px; align-self: start; }
   .tile__head { display: flex; align-items: baseline; gap: 0.7rem; flex-wrap: wrap; }
-  .tile__name { font-size: 1.28rem; font-weight: 480; }
-  .tile__plat { font-family: var(--font-sans); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
-  .tile__tag { margin-top: 0.3rem; color: var(--ink-2); font-size: 0.98rem; line-height: 1.5; }
-  .tile__cta { display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; color: var(--slate); font-weight: 500; font-size: 0.95rem; }
+  .tile__name { font-size: 1.22rem; font-weight: 800; letter-spacing: -0.01em; }
+  .tile__plat { font: 800 0.66rem/1.5 var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
+  .tile__tag { margin-top: 0.3rem; color: var(--ink-2); font-size: 0.95rem; font-weight: 450; line-height: 1.5; }
+  .tile__cta { display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; color: var(--ink); font-weight: 750; font-size: 0.9rem; }
+  .tile:hover .tile__cta { color: var(--blue); }
   .tile--soon .tile__cta { color: var(--ink-3); }
   .tile--soon .tile__icon { filter: saturate(0.6) opacity(0.85); }
   @media (max-width: 620px) {

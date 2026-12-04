@@ -6,7 +6,7 @@ export const categories = [
   { id: 'chess',   name: 'Chess',         blurb: 'Serious tools for players who study.' },
   { id: 'watch',   name: 'Watch Timing',  blurb: 'Bench-grade instruments for the watchmaker’s desk.' },
   { id: 'privacy', name: 'Privacy Tools', blurb: 'Strip what documents and images quietly reveal.' },
-  { id: 'mail',    name: 'Mail',          blurb: 'Your whole archive, searchable, on your device.' },
+  { id: 'mail',    name: 'Mail',          blurb: 'Your whole archive, searchable, on your device.', promoted: false },
   { id: 'health',  name: 'Health',        blurb: 'Quiet companions for lasting change.' },
 ];
 
@@ -120,7 +120,7 @@ export const products = [
     },
   },
   {
-    slug: 'mailsearchmac', name: 'MailSearch for Mac', category: 'mail', status: 'soon',
+    slug: 'mailsearchmac', name: 'MailSearch for Mac', category: 'mail', status: 'soon', promoted: false,
     platforms: ['macOS'],
     tagline: 'Search every email you’ve ever received.',
     description: 'MailSearch indexes Gmail, Outlook, iCloud and any IMAP mailbox locally on your Mac — subjects, senders, body text, and the text inside PDF and document attachments. Tokens stay in your Keychain; no Whiteforge servers in the data path.',
@@ -129,7 +129,7 @@ export const products = [
     channel: 'none',
   },
   {
-    slug: 'mailsearch', name: 'MailSearch for iPhone', category: 'mail', status: 'soon',
+    slug: 'mailsearch', name: 'MailSearch for iPhone', category: 'mail', status: 'soon', promoted: false,
     platforms: ['iOS', 'iPadOS'],
     tagline: 'Private full-text search for all your mail.',
     description: 'Fast, private full-text search across your Gmail, Outlook, iCloud, and IMAP mailboxes. Mail is indexed and searched entirely on your device.',
@@ -157,3 +157,10 @@ export const bundles = [
 
 export const byCategory = (id) => products.filter((p) => p.category === id);
 export const flagship = products.find((p) => p.flagship);
+
+// Promotion-aware helpers. Products/categories marked `promoted: false`
+// (currently MailSearch / Mail) keep their pages and URLs but are excluded
+// from every promotional surface — footer columns, catalogue listings, etc.
+export const promotedCategories = categories.filter((c) => c.promoted !== false);
+export const byCategoryPromoted = (id) =>
+  products.filter((p) => p.category === id && p.promoted !== false);

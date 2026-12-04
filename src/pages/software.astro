@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductTile from '../components/ProductTile.astro';
-import { categories, byCategory, bundles } from '../data/products.js';
+import { promotedCategories, byCategoryPromoted, bundles } from '../data/products.js';
 ---
 <BaseLayout title="Software" description="Whiteforge software — chess research tools, watch-timing instruments and document-privacy utilities for Mac, iPhone and iPad." path="/software/">
   <section class="sw-hero">
@@ -12,8 +12,8 @@ import { categories, byCategory, bundles } from '../data/products.js';
     </div>
   </section>
 
-  {categories.map((cat) => {
-    const items = byCategory(cat.id).filter((p) => !p.flagship);
+  {promotedCategories.map((cat) => {
+    const items = byCategoryPromoted(cat.id).filter((p) => !p.flagship);
     if (!items.length) return null;
     return (
       <section id={cat.id} class="sw-group">
@@ -44,8 +44,8 @@ import { categories, byCategory, bundles } from '../data/products.js';
   .sw-group__blurb{color:var(--ink-3);font-size:0.95rem}
   .sw-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
   @media(max-width:760px){.sw-tiles{grid-template-columns:1fr}}
-  .sw-bundle{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin-top:1rem;padding:1.4rem 1.6rem;border:1px dashed var(--line-strong);border-radius:var(--radius);background:var(--tint-2)}
-  .sw-bundle__name{font-family:var(--font-display);font-size:1.3rem}
-  .sw-bundle__name span{color:var(--slate)}
+  .sw-bundle{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin-top:1rem;padding:1.4rem 1.6rem;border:2px solid var(--ink);background:var(--tint-2)}
+  .sw-bundle__name{font:800 1.3rem/1.3 var(--font-sans);letter-spacing:-0.01em}
+  .sw-bundle__name span{color:var(--blue)}
   .sw-bundle__blurb{color:var(--ink-2);font-size:0.92rem;margin-top:0.25rem;max-width:52ch}
 </style>

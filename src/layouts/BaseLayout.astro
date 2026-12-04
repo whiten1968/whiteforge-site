@@ -36,11 +36,10 @@ const org = {
   <link rel="canonical" href={canonical} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#141B20" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#FCFCFA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#101015" media="(prefers-color-scheme: dark)" />
 
-  <!-- Preload the display + body webfonts so first paint is on-brand -->
-  <link rel="preload" href="/fonts/fraunces-wght.woff2" as="font" type="font/woff2" crossorigin />
+  <!-- Preload the single brand webfont (Hanken Grotesk variable) so first paint is on-brand -->
   <link rel="preload" href="/fonts/hanken-grotesk-wght.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Open Graph / Twitter -->
@@ -79,9 +78,11 @@ const org = {
   </script>
   <style>
     .skip {
-      position: absolute; left: 0.75rem; top: -3rem;
-      background: var(--ink); color: var(--paper);
-      padding: 0.6rem 1rem; border-radius: var(--radius-sm); z-index: 100;
+      position: absolute; left: 0.75rem; top: -3.5rem;
+      background: var(--ink); color: #fff;
+      font: 750 0.95rem/1.4 var(--font-sans);
+      border: 2px solid var(--ink);
+      padding: 0.6rem 1rem; z-index: 100;
       transition: top 0.2s;
     }
     .skip:focus { top: 0.75rem; }
