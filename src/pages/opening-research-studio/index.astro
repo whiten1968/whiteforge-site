@@ -4,6 +4,16 @@ import DeviceWindow from '../../components/DeviceWindow.astro';
 import Seal from '../../components/Seal.astro';
 import { flagship } from '../../data/products.js';
 const p = flagship;
+
+// The bundled dossier library — real openings shipped with the app (48 dossiers).
+const library = [
+  { label: '1.e4 e5', items: ['Open Games', 'Ruy Lopez', 'Italian', 'Scotch', 'Vienna & Bishop’s', 'King’s Gambit', 'Centre & Ponziani', 'Petrov'] },
+  { label: 'Sicilian', items: ['Najdorf', 'Dragon', 'Sveshnikov', 'Classical / Rauzer', 'Taimanov / Kan', 'Anti-Sicilians', 'Smith-Morra'] },
+  { label: 'Other 1.e4', items: ['French', 'Caro-Kann (both sides)', 'Scandinavian (both sides)', 'Pirc / Modern', 'Alekhine'] },
+  { label: '1.d4 · Queen’s Pawn', items: ['Queen’s Gambit', 'QGD (both sides)', 'Slav & Semi-Slav', 'Catalan (both sides)', 'Queen’s-pawn sidelines'] },
+  { label: '1.d4 · Indians', items: ['Nimzo-Indian', 'King’s Indian (both sides)', 'Grünfeld', 'Benoni', 'Benko, Budapest & Old Indian', 'Anglo-Indian'] },
+  { label: 'Flank & Dutch', items: ['English (incl. Symmetrical & Reversed Sicilian)', 'Dutch (Classical, Leningrad)', 'London (both sides)', 'King’s Indian Attack (both sides)', 'Bird’s', 'Irregular (A00)'] },
+];
 ---
 <BaseLayout
   title="Opening Research Studio"
@@ -46,6 +56,39 @@ const p = flagship;
     </div>
   </section>
 
+  <!-- SCREENSHOTS — genuine stills from the current build -->
+  <section class="ors-sec ors-shots">
+    <div class="wrap">
+      <header class="ors-sec__head" data-reveal>
+        <p class="kicker">From the current build</p>
+        <h2 class="h2">The research desk, as it stands.</h2>
+        <p class="lede">Genuine screenshots of the app in development — here, the King’s Indian Defence dossier, studied every way the Studio offers.</p>
+      </header>
+      <div class="ors-shots__grid">
+        <figure class="ors-shots__fig ors-shots__fig--wide" data-reveal>
+          <img src="/assets/img/ors-research.webp" width="1600" height="1000"
+            alt="Opening Research Studio on the Mac — a Bayonet Attack position study with stored Stockfish analysis and master-game statistics" loading="lazy" />
+          <figcaption><span class="tag tag--blue">Position study</span><span>The King’s Indian Bayonet Attack on the research desk — stored Stockfish&nbsp;18 analysis and statistics from 7,842 master games, on the exact position.</span></figcaption>
+        </figure>
+        <figure class="ors-shots__fig" data-reveal>
+          <img src="/assets/img/ors-annotated.webp" width="1300" height="813"
+            alt="Opening Research Studio — annotated model game, So against Nakamura, Sinquefield Cup 2015" loading="lazy" />
+          <figcaption><span class="tag tag--blue">Model game</span><span>An annotated game study — So–Nakamura, Sinquefield Cup 2015 — with engine commentary at the critical moments.</span></figcaption>
+        </figure>
+        <figure class="ors-shots__fig" data-reveal>
+          <img src="/assets/img/ors-reading.webp" width="1300" height="813"
+            alt="Opening Research Studio reading view — the Bayonet Attack’s strategy and plans for both colours explained in prose" loading="lazy" />
+          <figcaption><span class="tag tag--blue">Reading view</span><span>The same position as prose — the strategy explained, with plans for both colours.</span></figcaption>
+        </figure>
+        <figure class="ors-shots__fig" data-reveal>
+          <img src="/assets/img/ors-desktop.webp" width="1600" height="1000"
+            alt="Opening Research Studio on the Mac — the King’s Indian Defence dossier with contents sidebar, position study and stored analysis" loading="lazy" />
+          <figcaption><span class="tag tag--blue">On the Mac</span><span>A whole dossier in one window — contents, position studies and model games side by side.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- HOW IT'S DIFFERENT -->
   <section class="ors-sec ors-sec--alt">
     <div class="wrap">
@@ -78,9 +121,37 @@ const p = flagship;
       </div>
       <div data-reveal>
         <p class="kicker">What’s included</p>
-        <h2 class="h2">A library of curated dossiers.</h2>
-        <p class="ors-lede lede">The app ships with a substantial library of engine-grounded opening dossiers — each a proper study of one opening, covering both sides, built evidence-first with real model games and analysis at the exact positions. Every dossier is included in the one-time price; there’s no per-opening paywall. Your work syncs privately through your own iCloud between iPad and Mac.</p>
+        <h2 class="h2">Dossiers built evidence-first.</h2>
+        <p class="ors-lede lede">The app ships with 48 engine-grounded opening dossiers — each a proper study of one opening, covering both sides, with real model games and analysis at the exact positions. Every dossier is included in the one-time price; there’s no per-opening paywall. Your work syncs privately through your own iCloud between iPad and Mac.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- THE DOSSIER LIBRARY — 48 dossiers in the box -->
+  <section class="ors-lib">
+    <div class="wrap">
+      <div class="ors-lib__head" data-reveal>
+        <div>
+          <p class="kicker ors-lib__kicker">The dossier library</p>
+          <h2 class="h2 ors-lib__h">A library of openings, included.</h2>
+          <p class="ors-lib__lede">Opening Research Studio ships with <strong>48 complete opening dossiers</strong> — a full repertoire for White and for Black, from A00 to E99. Every one is in the one-time price: <span class="hl">no per-opening paywall</span>, no add-on packs.</p>
+        </div>
+        <div class="ors-lib__stat" aria-hidden="true">
+          <span class="ors-lib__num">48</span>
+          <span class="ors-lib__numcap">dossiers<br />in the box</span>
+        </div>
+      </div>
+      <div class="ors-lib__wall">
+        {library.map((g) => (
+          <div class="ors-lib__group" data-reveal>
+            <h3 class="ors-lib__label">{g.label}</h3>
+            <ul class="ors-lib__chips">
+              {g.items.map((it) => <li>{it}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="ors-lib__note" data-reveal>Play something we don’t cover? The open research format below lets you build a dossier for it yourself.</p>
     </div>
   </section>
 
@@ -146,6 +217,36 @@ const p = flagship;
     .ors-diff__item h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
     .ors-diff__item p { color: var(--ink-2); line-height: 1.55; }
     @media (max-width:680px){ .ors-diff { grid-template-columns: 1fr; } }
+
+    /* Screenshots — genuine stills, flat 2px ink frames (shots carry their own window chrome) */
+    .ors-shots__grid { display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(1.4rem,3vw,2.2rem); }
+    .ors-shots__fig { margin: 0; min-width: 0; }
+    .ors-shots__fig--wide { grid-column: 1 / -1; }
+    .ors-shots__fig img { width: 100%; border: 2px solid var(--ink); background: #fff; }
+    .ors-shots__fig figcaption { display: flex; align-items: baseline; gap: 0.6rem; margin-top: 0.65rem; font-size: 0.88rem; color: var(--ink-2); line-height: 1.45; }
+    .ors-shots__fig figcaption .tag { flex: none; transform: translateY(-0.1em); }
+    .ors-shots__fig--wide figcaption span:last-child { max-width: 64ch; }
+    @media (max-width:860px){ .ors-shots__grid { grid-template-columns: 1fr; } }
+
+    /* Dossier library — flat C-blue colour block, lime numerals, white chips */
+    .ors-lib { background: var(--blue); color: #fff; padding: clamp(3rem,7vw,5.5rem) 0; border-top: 2px solid var(--ink); }
+    .ors-lib__head { display: grid; grid-template-columns: 1fr auto; gap: clamp(2rem,5vw,4rem); align-items: end; margin-bottom: clamp(2rem,4.5vw,3.2rem); }
+    .ors-lib .ors-lib__kicker { color: var(--lime); }
+    .ors-lib__h { color: #fff; max-width: 16ch; }
+    .ors-lib__lede { margin-top: 1rem; max-width: 56ch; color: rgba(255,255,255,0.85); font-size: var(--step-1); line-height: 1.5; font-weight: 450; }
+    .ors-lib__lede strong { color: #fff; }
+    .ors-lib__lede .hl { color: var(--ink); font-weight: 700; }
+    .ors-lib__stat { text-align: right; }
+    .ors-lib__num { display: block; font-family: var(--font-display); font-weight: 850; font-size: clamp(4.5rem,10vw,8.5rem); line-height: 0.9; letter-spacing: -0.04em; color: var(--lime); }
+    .ors-lib__numcap { display: block; margin-top: 0.5rem; font: 800 0.74rem/1.4 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: #fff; }
+    .ors-lib__wall { display: grid; grid-template-columns: repeat(3,1fr); gap: clamp(1.6rem,3vw,2.4rem); }
+    .ors-lib__label { font: 800 0.74rem/1.5 var(--font-sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--lime); border-bottom: 2px solid rgba(255,255,255,0.9); padding-bottom: 0.45rem; margin: 0 0 0.9rem; }
+    .ors-lib__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; align-content: flex-start; }
+    .ors-lib__chips li { font: 700 0.85rem/1.3 var(--font-sans); background: #fff; color: var(--ink); padding: 0.32rem 0.6rem; }
+    .ors-lib__note { margin-top: clamp(2rem,4vw,2.8rem); color: rgba(255,255,255,0.8); font-size: 0.95rem; }
+    @media (max-width:900px){ .ors-lib__wall { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width:760px){ .ors-lib__head { grid-template-columns: 1fr; align-items: start; } .ors-lib__stat { text-align: left; } }
+    @media (max-width:560px){ .ors-lib__wall { grid-template-columns: 1fr; } }
 
     .ors-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem,5vw,4rem); }
     @media (max-width:760px){ .ors-two { grid-template-columns: 1fr; } }
