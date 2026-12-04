@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Seal from '../components/Seal.astro';
+---
+<BaseLayout title="Page not found" description="The page you were looking for isn’t here." path="/404/">
+  <section class="nf">
+    <div class="wrap wrap--narrow nf__inner">
+      <span class="nf__seal"><Seal size={52} /></span>
+      <p class="eyebrow">Error 404</p>
+      <h1 class="nf__h">This page isn’t <span class="hl">here.</span></h1>
+      <p class="lede nf__lede">
+        The link may be out of date, or the page may have moved. Everything
+        Whiteforge makes is a click or two away below.
+      </p>
+      <div class="cta-row">
+        <a class="cta cta--ink" href="/">Back to home</a>
+        <a class="cta cta--line" href="/software/">Browse the software</a>
+      </div>
+      <nav class="nf__links" aria-label="Site">
+        <a href="/media/">Media</a>
+        <a href="/publishing/">Publishing</a>
+        <a href="/about/">About</a>
+        <a href="/support/">Support</a>
+        <a href="/downloads/">Downloads</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .nf { padding-block: clamp(3rem, 8vw, 6rem); }
+  .nf__seal { color: var(--ink); display: inline-flex; margin-bottom: 1.4rem; }
+  .nf__h { font-size: clamp(2.3rem, 1rem + 5vw, 4.4rem); line-height: 1.02; text-wrap: balance; }
+  .nf__lede { margin-top: 1.2rem; max-width: 48ch; }
+  .nf__links {
+    display: flex; flex-wrap: wrap; gap: 1.4rem;
+    margin-top: 2.4rem; padding-top: 1.4rem; border-top: 1px solid var(--thin);
+  }
+  .nf__links a {
+    font: 750 0.95rem/1.4 var(--font-sans);
+    border-bottom: 2px solid var(--ink); padding-bottom: 2px;
+  }
+  .nf__links a:hover { color: var(--blue); border-color: var(--blue); }
+</style>
