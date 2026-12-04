@@ -14,7 +14,7 @@ const p = flagship;
   <section class="ors-hero">
     <div class="wrap ors-hero__grid">
       <div class="ors-hero__text">
-        <p class="eyebrow">Flagship · In development</p>
+        <p class="kicker">Flagship · In development</p>
         <div class="ors-hero__id">
           <img src={p.icon} width="96" height="96" alt="" class="ors-hero__icon" />
           <div>
@@ -40,7 +40,7 @@ const p = flagship;
   <!-- WHAT IT IS -->
   <section class="ors-sec">
     <div class="wrap wrap--narrow" data-reveal>
-      <p class="eyebrow">What it is</p>
+      <p class="kicker">What it is</p>
       <h2 class="h2">A workspace for studying openings properly.</h2>
       <p class="ors-lede lede">{p.description}</p>
     </div>
@@ -50,7 +50,7 @@ const p = flagship;
   <section class="ors-sec ors-sec--alt">
     <div class="wrap">
       <header class="ors-sec__head" data-reveal>
-        <p class="eyebrow">How it’s different</p>
+        <p class="kicker">How it’s different</p>
         <h2 class="h2">More than a database or an engine.</h2>
         <p class="lede">Conventional tools give you a move tree or an evaluation. Opening Research Studio is built around how people actually <em>learn</em> an opening.</p>
       </header>
@@ -67,7 +67,7 @@ const p = flagship;
   <section class="ors-sec">
     <div class="wrap ors-two">
       <div data-reveal>
-        <p class="eyebrow">The workflow</p>
+        <p class="kicker">The workflow</p>
         <h2 class="h2">Research, test, train, review.</h2>
         <ul class="ors-list">
           <li><strong>Research.</strong> Read a curated dossier that explains the opening’s ideas from both sides.</li>
@@ -77,7 +77,7 @@ const p = flagship;
         </ul>
       </div>
       <div data-reveal>
-        <p class="eyebrow">What’s included</p>
+        <p class="kicker">What’s included</p>
         <h2 class="h2">A library of curated dossiers.</h2>
         <p class="ors-lede lede">The app ships with a substantial library of engine-grounded opening dossiers — each a proper study of one opening, covering both sides, built evidence-first with real model games and analysis at the exact positions. Every dossier is included in the one-time price; there’s no per-opening paywall. Your work syncs privately through your own iCloud between iPad and Mac.</p>
       </div>
@@ -88,12 +88,12 @@ const p = flagship;
   <section class="ors-sec ors-sec--alt">
     <div class="wrap ors-two">
       <div data-reveal>
-        <p class="eyebrow">Beyond the library</p>
+        <p class="kicker">Beyond the library</p>
         <h2 class="h2">Not limited to the openings we chose.</h2>
         <p class="ors-lede lede">Opening Research Studio has an open, documented research format and toolchain. You can build, import, maintain and share your own structured opening research — even generate a new dossier for an opening we don’t yet cover with an external AI tool — and have it live in the same explorable, trainable, exportable environment as the curated library.</p>
       </div>
       <div data-reveal>
-        <p class="eyebrow">Mac &amp; iPad</p>
+        <p class="kicker">Mac &amp; iPad</p>
         <h2 class="h2">Research on the Mac, prepare on the iPad.</h2>
         <p class="ors-lede lede">A native app on both platforms — deep research sessions on the Mac, touch-first preparation on the iPad — with your dossiers, games, collections and training progress following you across devices. One purchase covers both, and requires macOS&nbsp;14 or iPadOS&nbsp;17.</p>
       </div>
@@ -121,6 +121,7 @@ const p = flagship;
   </section>
 
   <style>
+    .kicker { margin-bottom: 1rem; }
     .ors-hero { padding: clamp(2.5rem,6vw,5rem) 0 clamp(2rem,4vw,3rem); }
     .ors-hero__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem,5vw,4rem); align-items: center; }
     .ors-hero__id { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 1.2rem; }
@@ -132,15 +133,15 @@ const p = flagship;
     .ors-hero__price { font-family: var(--font-display); font-size: 1.15rem; color: var(--ink); margin-top: 1rem; }
     .ors-hero__price-std { color: var(--ink-3); font-size: 0.88em; }
     .ors-hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1rem; }
-    .badge-soon { font-family: var(--font-sans); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.04em; color: var(--slate); border: 1px solid var(--line-strong); border-radius: 100px; padding: 0.5rem 1rem; }
+    .badge-soon { display: inline-block; font: 800 0.7rem/1.5 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; background: var(--blue); color: #fff; padding: 0.5rem 0.8rem; }
     @media (max-width:860px){ .ors-hero__grid { grid-template-columns: 1fr; } .ors-hero__media { order: -1; } }
 
     .ors-sec { padding: clamp(2.5rem,6vw,5rem) 0; }
-    .ors-sec--alt { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .ors-sec--alt { background: var(--paper-2); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
     .ors-lede { margin-top: 1rem; }
     .ors-sec__head { max-width: 50ch; margin-bottom: clamp(1.8rem,4vw,3rem); }
     .ors-sec__head .lede { margin-top: 0.8rem; }
-    .ors-sec__head em, .ors-two em { font-style: italic; color: var(--slate); }
+    .ors-sec__head em, .ors-two em { font-style: italic; color: var(--blue); }
     .ors-diff { display: grid; grid-template-columns: repeat(2,1fr); gap: clamp(1.4rem,3vw,2.4rem); }
     .ors-diff__item h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
     .ors-diff__item p { color: var(--ink-2); line-height: 1.55; }
@@ -150,14 +151,14 @@ const p = flagship;
     @media (max-width:760px){ .ors-two { grid-template-columns: 1fr; } }
     .ors-list { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: 0.9rem; }
     .ors-list li { position: relative; padding-left: 1.6rem; color: var(--ink-2); line-height: 1.5; }
-    .ors-list li::before { content: "→"; position: absolute; left: 0; color: var(--bronze); }
+    .ors-list li::before { content: "→"; position: absolute; left: 0; color: var(--blue); }
     .ors-list strong { color: var(--ink); }
 
-    .ors-close { padding: clamp(3rem,7vw,6rem) 0; text-align: center; background: var(--paper-2); border-top: 1px solid var(--line); }
+    .ors-close { padding: clamp(3rem,7vw,6rem) 0; text-align: center; background: var(--paper-2); border-top: 2px solid var(--ink); }
     .ors-close .seal { margin: 0 auto 1.2rem; color: var(--ink); }
     .ors-close h2 { max-width: 20ch; margin: 0 auto 1rem; }
     .ors-close .lede { max-width: 54ch; margin: 0 auto; }
     .ors-close__note { margin-top: 1.4rem; color: var(--ink-2); }
-    .ors-close__note a { color: var(--slate); text-decoration: underline; text-underline-offset: 2px; }
+    .ors-close__note a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
   </style>
 </BaseLayout>

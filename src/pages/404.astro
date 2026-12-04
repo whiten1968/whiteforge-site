@@ -6,7 +6,7 @@ import Seal from '../components/Seal.astro';
   <section class="nf">
     <div class="wrap wrap--narrow nf__inner">
       <span class="nf__seal"><Seal size={52} /></span>
-      <p class="eyebrow">Error 404</p>
+      <p class="kicker">Error 404</p>
       <h1 class="nf__h">This page isn’t <span class="hl">here.</span></h1>
       <p class="lede nf__lede">
         The link may be out of date, or the page may have moved. Everything
@@ -30,6 +30,7 @@ import Seal from '../components/Seal.astro';
 <style>
   .nf { padding-block: clamp(3rem, 8vw, 6rem); }
   .nf__seal { color: var(--ink); display: inline-flex; margin-bottom: 1.4rem; }
+  .nf .kicker { margin-bottom: 1.1rem; }
   .nf__h { font-size: clamp(2.3rem, 1rem + 5vw, 4.4rem); line-height: 1.02; text-wrap: balance; }
   .nf__lede { margin-top: 1.2rem; max-width: 48ch; }
   .nf__links {

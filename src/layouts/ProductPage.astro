@@ -47,7 +47,7 @@ const jsonld = {
     <section class="pp-hero">
       <div class="wrap pp-hero__grid">
         <div>
-          <p class="eyebrow">{statusLabel}{p.flagship ? ' · Flagship' : ''}</p>
+          <p class="kicker">{statusLabel}{p.flagship ? ' · Flagship' : ''}</p>
           <div class="pp-hero__id">
             <img src={p.icon} width="88" height="88" alt="" class="pp-hero__icon" />
             <div>
@@ -76,7 +76,7 @@ const jsonld = {
     <!-- OVERVIEW -->
     <section class="pp-sec">
       <div class="wrap wrap--narrow" data-reveal>
-        <p class="eyebrow">Overview</p>
+        <p class="kicker">Overview</p>
         <p class="pp-overview">{p.description}</p>
       </div>
     </section>
@@ -100,7 +100,7 @@ const jsonld = {
     <section class="pp-sec">
       <div class="wrap wrap--narrow pp-get" data-reveal>
         <div>
-          <p class="eyebrow">{p.channel === 'none' ? 'Availability' : 'Get it'}</p>
+          <p class="kicker">{p.channel === 'none' ? 'Availability' : 'Get it'}</p>
           <h2 class="h2">{p.status === 'available' ? 'Available now.' : 'Coming soon.'}</h2>
           {p.price && <p class="pp-price">{p.price}{p.channel === 'both' ? ' · one-time, for Mac' : p.channel === 'lemonsqueezy' ? ' · one-time licence' : ''}</p>}
           <div class="pp-hero__cta">
@@ -130,6 +130,7 @@ const jsonld = {
 
   <style>
     /* Direction C — flat ledger product page: 2px ink rules, blue/lime accents */
+    .pp .kicker { margin-bottom: 1rem; }
     .pp-hero { padding: clamp(2.5rem,6vw,4.5rem) 0 clamp(1.5rem,3vw,2.5rem); border-bottom: 2px solid var(--ink); }
     .pp-hero__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem,5vw,4rem); align-items: center; }
     .pp-hero__grid:has(.pp-hero__media) { grid-template-columns: 1fr 1fr; }
@@ -155,11 +156,23 @@ const jsonld = {
     .pp-dl a { font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; margin-left: 0.6rem; }
     .pp-dl a:hover { color: var(--blue); }
 
-    .pp-links { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 1rem; }
-    .pp-link { display: flex; flex-direction: column; gap: 0.2rem; padding: 1.1rem 1.3rem; background: var(--card); border: 2px solid var(--ink); transition: transform 0.12s ease; }
-    .pp-link:hover { transform: translateY(-2px); }
+    /* Support / legal — flat ledger rows: 2px ink head rule, thin dividers */
+    .pp-links { border-top: 2px solid var(--ink); }
+    .pp-link {
+      display: grid; grid-template-columns: minmax(7rem,12rem) 1fr auto;
+      align-items: baseline; gap: 1.1rem;
+      padding: 0.85rem 0.35rem; border-bottom: 1px solid var(--thin);
+      transition: background 0.1s ease;
+    }
+    .pp-link::after { content: "→"; font-weight: 800; color: var(--blue); transition: transform 0.12s ease; }
+    .pp-link:hover { background: #fff; }
     .pp-link:hover strong { color: var(--blue); }
+    .pp-link:hover::after { transform: translateX(3px); }
     .pp-link strong { font: 800 1.02rem/1.35 var(--font-sans); letter-spacing: -0.01em; }
-    .pp-link span { color: var(--ink-3); font-size: 0.85rem; }
+    .pp-link span { color: var(--ink-2); font-size: 0.92rem; font-weight: 450; }
+    @media (max-width:640px){
+      .pp-link { grid-template-columns: 1fr auto; gap: 0.15rem 1rem; }
+      .pp-link span { grid-column: 1 / -1; }
+    }
   </style>
 </BaseLayout>

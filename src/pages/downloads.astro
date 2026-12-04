@@ -1,4 +1,7 @@
 ---
+// Downloads — Direction C: kicker + heavy heading + flat ledger groups.
+// All download links preserved: direct DMGs (aarch64 / x86_64), product pages,
+// and App Store listings.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { products } from '../data/products.js';
 const direct = products.filter((p) => p.downloads);
@@ -8,53 +11,79 @@ const mac = products.filter((p) => p.channel === 'lemonsqueezy' && !p.downloads)
 <BaseLayout title="Downloads" description="Download Whiteforge applications — direct Mac downloads and App Store links." path="/downloads/">
   <section class="dl">
     <div class="wrap wrap--narrow">
-      <p class="eyebrow">Downloads</p>
-      <h1 class="display" style="font-size:var(--step-4)">Get Whiteforge apps.</h1>
+      <p class="kicker">Downloads</p>
+      <h1 class="dl-h1">Get Whiteforge <span class="hl">apps.</span></h1>
 
-      <h2 class="h3 dl-h">Direct Mac downloads</h2>
-      <p class="dl-note">Notarised by Apple. Updates are delivered inside the app.</p>
-      <div class="dl-grid">
-        {direct.map((p) => (
-          <div class="dl-card">
-            <img src={p.icon} width="48" height="48" alt="" />
-            <div class="dl-card__body">
-              <a href={`/${p.slug}/`} class="dl-card__name">{p.name}</a>
-              <p class="dl-card__links">
+      <div class="dl-group">
+        <h2 class="ledger-label">Direct Mac downloads</h2>
+        <p class="dl-note">Notarised by Apple. Updates are delivered inside the app.</p>
+        <ul class="dl-ledger">
+          {direct.map((p) => (
+            <li class="dl-row">
+              <img src={p.icon} width="38" height="38" alt="" loading="lazy" />
+              <a href={`/${p.slug}/`} class="dl-row__name">{p.name}</a>
+              <span class="dl-row__links">
                 <a href={p.downloads.aarch64}>Apple silicon</a>
                 <a href={p.downloads.x86_64}>Intel</a>
-              </p>
-            </div>
-          </div>
-        ))}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {mac.length > 0 && (
-        <>
-          <h2 class="h3 dl-h">Purchased for Mac</h2>
+        <div class="dl-group">
+          <h2 class="ledger-label">Purchased for Mac</h2>
           <p class="dl-note">Delivered on purchase. Visit the product page to buy or re-download.</p>
-          <ul class="dl-list">
-            {mac.map((p) => <li><a href={`/${p.slug}/`}>{p.name}{p.price ? ` — ${p.price}` : ''}</a></li>)}
+          <ul class="dl-ledger">
+            {mac.map((p) => (
+              <li class="dl-row dl-row--plain">
+                <a href={`/${p.slug}/`} class="dl-row__name">{p.name}</a>
+                {p.price && <span class="dl-row__meta">{p.price}</span>}
+              </li>
+            ))}
           </ul>
-        </>
+        </div>
       )}
 
-      <h2 class="h3 dl-h">On the App Store</h2>
-      <ul class="dl-list">
-        {appstore.map((p) => <li><a href={p.appStore}>{p.name}</a> — {p.platforms.join(' · ')}</li>)}
-      </ul>
+      <div class="dl-group">
+        <h2 class="ledger-label">On the App Store</h2>
+        <ul class="dl-ledger">
+          {appstore.map((p) => (
+            <li class="dl-row dl-row--plain">
+              <a href={p.appStore} class="dl-row__name">{p.name}</a>
+              <span class="dl-row__meta">{p.platforms.join(' · ')}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 </BaseLayout>
 <style>
-  .dl{padding:clamp(3rem,7vw,5rem) 0}
-  .dl-h{margin:2.4rem 0 0.3rem}
-  .dl-note{color:var(--ink-3);font-size:0.9rem;margin-bottom:1.2rem}
-  .dl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
-  .dl-card{display:flex;gap:0.9rem;align-items:center;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
-  .dl-card img{border-radius:11px}
-  .dl-card__name{font-family:var(--font-display);font-weight:500;font-size:1.1rem}
-  .dl-card__links{margin-top:0.2rem;display:flex;gap:0.9rem}
-  .dl-card__links a{color:var(--slate);text-decoration:underline;text-underline-offset:2px;font-size:0.9rem}
-  .dl-list{list-style:none;padding:0;margin:0;display:grid;gap:0.6rem}
-  .dl-list a{color:var(--slate);text-decoration:underline;text-underline-offset:2px}
+  .dl{padding-block:clamp(3rem,7vw,5.5rem)}
+  .dl-h1{font-size:clamp(2.4rem,1rem + 5vw,4.6rem);line-height:1.02;margin-top:1.2rem;text-wrap:balance}
+  .dl-group{margin-top:clamp(2.2rem,4.5vw,3.2rem)}
+  .dl-note{color:var(--ink-2);font-weight:450;font-size:0.92rem;margin-top:0.7rem}
+  .dl-ledger{list-style:none;margin:0.4rem 0 0;padding:0}
+  .dl-row{
+    display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:1.1rem;
+    padding:0.8rem 0.35rem;border-bottom:1px solid var(--thin);
+    transition:background 0.1s ease;
+  }
+  .dl-row:hover{background:#fff}
+  .dl-row--plain{grid-template-columns:1fr auto}
+  .dl-row img{border-radius:8px}
+  .dl-row__name{font:800 1.02rem/1.35 var(--font-sans);letter-spacing:-0.01em;color:var(--ink)}
+  .dl-row__name:hover{color:var(--blue)}
+  .dl-row__links{display:inline-flex;gap:1.1rem;white-space:nowrap}
+  .dl-row__links a{font:750 0.88rem/1.4 var(--font-sans);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+  .dl-row__links a:hover{color:var(--blue)}
+  .dl-row__meta{font:750 0.88rem/1.4 var(--font-sans);color:var(--ink-3);white-space:nowrap}
+  @media(max-width:480px){
+    .dl-row{grid-template-columns:38px 1fr;gap:0.4rem 0.9rem}
+    .dl-row__links{grid-column:2}
+    .dl-row--plain{grid-template-columns:1fr}
+    .dl-row--plain .dl-row__meta{grid-column:1}
+  }
 </style>
