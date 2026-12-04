@@ -31,21 +31,11 @@ export const products = [
     channel: 'appstore', appStore: 'https://apps.apple.com/app/id6823935116',
   },
   {
-    slug: 'caliber', name: 'Caliber', category: 'watch', status: 'available',
-    platforms: ['macOS', 'iOS', 'iPadOS'],
-    tagline: 'A proper record of every watch you own.',
-    description: 'A proper record of every watch you own — references and calibers, service history with reminders, timing readings and six-position sets, straps, wear logs, photos and paperwork. Syncs privately through your own iCloud across iPhone, iPad and Mac. Also a direct Mac download.',
-    icon: '/assets/caliber-icon.png', price: '£9.99',
-    channel: 'both',
-    checkout: 'https://whiteforge.lemonsqueezy.com/checkout/buy/bc07b65e-dea0-446f-ac88-ee0443684ca8',
-    appStore: 'https://apps.apple.com/gb/app/caliber',
-  },
-  {
     slug: 'horocalc', name: 'HoroCalc', category: 'watch', status: 'available',
     platforms: ['iOS', 'iPadOS'],
     tagline: 'A watchmaker’s workshop in your pocket.',
     description: 'Twelve precision tools for mechanical watch and clock work — mainspring, beat rate, hairspring, gear train, depthing, pendulum and power-reserve calculators, a six-position regulation worksheet, saved movements with timing logs, converters, lubrication tables and a reference library. Works entirely offline.',
-    icon: '/assets/horocalc-icon.png', price: '£4.99',
+    icon: '/assets/horocalc-icon.png',
     channel: 'appstore', appStore: 'https://apps.apple.com/gb/app/horocalc/id6782066808',
   },
   {

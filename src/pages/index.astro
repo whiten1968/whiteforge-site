@@ -11,7 +11,7 @@ const appCount = products.filter((x) => x.status === 'available').length;
 
 // The catalogue — shipping apps only; 'soon'-status mail products intentionally absent.
 const groups = [
-  { label: 'Watch timing', apps: [p('caliber'), p('horocalc'), p('tgtimer'), p('tg')] },
+  { label: 'Watch timing', apps: [p('horocalc'), p('tgtimer'), p('tg')] },
   { label: 'Privacy', apps: [p('pdfredaction'), p('pdfsanitizer'), p('imagesanitizer'), p('docsanitizer')], bundle: bundles[0] },
   { label: 'Chess', apps: [p('chessshorts')] },
 ];
