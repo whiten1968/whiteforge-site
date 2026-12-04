@@ -20,6 +20,13 @@ const videos = [
   { img: 'cr-live-5.jpg', title: 'Woodward vs Michael Adams', meta: 'London Chess Classic 2026', url: 'https://youtu.be/Mx6YwjCcrow' },
   { img: 'cr-live-6.jpg', title: 'Aronian vs Gawain Jones', meta: 'London Chess Classic 2026', url: 'https://youtu.be/AC-mhLPrKYo' },
 ];
+
+// Long-form videos — full guides and deep dives (not shorts). Genuine channel thumbnails + real titles.
+const longform = [
+  { img: 'cr-long-1.jpg', title: 'How to Play Chess for Complete Beginners', meta: 'Step-by-step guide', url: 'https://youtu.be/5Kv_KCcWbiY' },
+  { img: 'cr-long-3.jpg', title: 'Gukesh vs Ding — All 14 Games', meta: '2024 World Chess Championship', url: 'https://youtu.be/j3UC7HsYk7U' },
+  { img: 'cr-long-2.jpg', title: '60 Years of Chess Rankings, 1967–2026', meta: 'Who really dominated?', url: 'https://youtu.be/E1OnR0g8Al4' },
+];
 ---
 <BaseLayout
   title="Media"
@@ -99,6 +106,29 @@ const videos = [
         And between rounds, the all-time classics — Morphy, Fischer, Anderssen —
         get the same treatment.
       </p>
+    </div>
+  </section>
+
+  <!-- ░░ 2b · LONG FORM ░░ -->
+  <section class="md-long sec--rule">
+    <div class="wrap">
+      <div class="md-long__head" data-reveal>
+        <h2 class="md-long__h">Not just shorts.<br /><span class="hl">Long form, too.</span></h2>
+        <p class="md-long__p">
+          Full guides and deep dives — from a complete-beginner walkthrough to an
+          entire World Championship match, game by game.
+        </p>
+      </div>
+      <div class="md-long__grid" data-reveal>
+        {longform.map((v) => (
+          <a class="lcard" href={v.url} target="_blank" rel="noopener">
+            <img src={`/assets/img/${v.img}`} width="1280" height="720"
+              alt={`Chess Replays long-form video — ${v.title}`} loading="lazy" />
+            <b>{v.title}</b>
+            <span>{v.meta}</span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -222,6 +252,19 @@ const videos = [
   }
   .md-band__after { margin-top: 1.8rem; font-size: 0.95rem; font-weight: 450; opacity: 0.92; max-width: 56ch; }
 
+  /* ========== 2b · LONG FORM ========== */
+  .md-long { padding-block: clamp(2.4rem, 5vw, 4.4rem); }
+  .md-long__head { max-width: 60rem; }
+  .md-long__h { font-size: clamp(1.9rem, 1rem + 3.2vw, 3.4rem); line-height: 1.02; }
+  .md-long__p { margin-top: 1rem; font-size: 1.05rem; font-weight: 450; color: var(--ink-2); max-width: 54ch; }
+  .md-long__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.2rem, 2.5vw, 2rem); margin-top: clamp(1.8rem, 3.5vw, 2.6rem); }
+  .lcard { display: block; min-width: 0; color: var(--ink9); transition: transform 0.12s ease; }
+  .lcard:hover { transform: translateY(-2px); }
+  .lcard img { width: 100%; display: block; border: 2px solid var(--ink9); background: #000; }
+  .lcard b { display: block; margin-top: 0.55rem; font: 800 0.98rem/1.25 var(--font-sans); letter-spacing: -0.01em; }
+  .lcard:hover b { color: var(--blue); }
+  .lcard span { display: block; margin-top: 0.15rem; font: 650 0.78rem/1.4 var(--font-sans); letter-spacing: 0.04em; color: var(--ink-3); }
+
   /* ========== 3 · FROM THE SAME STUDIO ========== */
   .md-make__grid {
     display: grid;
@@ -252,6 +295,7 @@ const videos = [
     .md-hero__stage { max-width: 560px; }
     .md-band__head { grid-template-columns: 1fr; gap: 1.4rem; }
     .md-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .md-long__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .md-make__grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
