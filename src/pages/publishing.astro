@@ -43,31 +43,44 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </div>
 
   <div class="wrap pdf" data-reveal>
-    <div class="pdf__grid">
-      <figure class="pdf__media">
-        <div class="pdf__block" aria-hidden="true"></div>
-        <img src="/assets/img/ors-pdf-sheet.webp" width="694" height="902"
-          alt="A page from a Quick Study Sheet PDF exported by Opening Research Studio — repertoire lines with diagrams and plans for both sides" loading="lazy" />
-        <figcaption><span class="tag tag--lime">PDF</span> A Quick Study Sheet page, exported by ORS</figcaption>
-      </figure>
-      <div class="pdf__copy">
-        <h2 class="pdf__h">And on paper — <span class="hl">print-ready.</span></h2>
-        <p class="pdf__p">
-          Opening Research Studio exports its study material as print-ready
-          PDFs, in A4 or US Letter — so the research leaves the app as a
-          document you can print, carry and mark up.
-        </p>
-        <ul class="pdf__kinds">
-          <li><span>Quick Study Sheet</span>The whole repertoire at a glance, for one-page revision</li>
-          <li><span>Full Repertoire Booklet</span>Chapter by chapter, with diagrams and plans for both sides</li>
-          <li><span>Revision Workbook</span>Exercises built from your lines, with an answer key</li>
-        </ul>
-        <p class="pdf__note">
-          Publishing today means exactly these documents — produced by ORS from
-          the dossier library and your own research.
-        </p>
-      </div>
+    <div class="pdf__head">
+      <h2 class="pdf__h">And on paper — <span class="hl">print-ready.</span></h2>
+      <p class="pdf__p">
+        Opening Research Studio exports its study material as print-ready PDFs,
+        in A4 or US Letter — the research leaves the app as a document you can
+        print, carry and mark up. Three formats from one dossier:
+      </p>
     </div>
+    <div class="pdf__row">
+      <figure class="pdf3">
+        <img src="/assets/img/ors-pdf-sheet.webp" width="694" height="902"
+          alt="A Quick Study Sheet page exported by Opening Research Studio" loading="lazy" />
+        <figcaption>
+          <span class="pdf3__label"><span class="tag tag--lime">PDF</span> <b>Quick Study Sheet</b></span>
+          <span class="pdf3__desc">The whole repertoire at a glance, for one-page revision.</span>
+        </figcaption>
+      </figure>
+      <figure class="pdf3">
+        <img src="/assets/img/ors-pdf-booklet.jpg" width="772" height="1000"
+          alt="A Full Repertoire Booklet page exported by Opening Research Studio" loading="lazy" />
+        <figcaption>
+          <span class="pdf3__label"><span class="tag tag--blue">PDF</span> <b>Full Repertoire Booklet</b></span>
+          <span class="pdf3__desc">Chapter by chapter, with diagrams and plans for both sides.</span>
+        </figcaption>
+      </figure>
+      <figure class="pdf3">
+        <img src="/assets/img/ors-pdf-workbook.jpg" width="772" height="1000"
+          alt="A Revision Workbook page exported by Opening Research Studio" loading="lazy" />
+        <figcaption>
+          <span class="pdf3__label"><span class="tag tag--red">PDF</span> <b>Revision Workbook</b></span>
+          <span class="pdf3__desc">Exercises built from your lines, with an answer key.</span>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="pdf__note">
+      Publishing today means exactly these documents — produced by ORS from the
+      dossier library and your own research.
+    </p>
   </div>
 </section>
 
@@ -105,51 +118,34 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   /* ===== Print-ready PDFs ===== */
-  .pdf { margin-top: clamp(2.6rem, 5vw, 4.2rem); }
-  .pdf__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(2rem, 4.5vw, 4.5rem);
-    align-items: center;
+  .pdf {
+    margin-top: clamp(2.6rem, 5vw, 4.2rem);
     border-top: 2px solid var(--ink9);
     padding-top: clamp(2.2rem, 4.5vw, 3.6rem);
   }
+  .pdf__head { max-width: 62rem; }
   .pdf__h { font-size: clamp(1.7rem, 1rem + 2.4vw, 2.6rem); line-height: 1.05; text-wrap: balance; }
-  .pdf__p { margin-top: 1rem; font-weight: 450; max-width: 52ch; }
-  .pdf__kinds { list-style: none; margin: 1.4rem 0 0; padding: 0; }
-  .pdf__kinds li {
-    display: grid; grid-template-columns: 11.5rem 1fr; gap: 1rem; align-items: baseline;
-    padding: 0.6rem 0; border-top: 1px solid rgba(16, 16, 21, 0.12);
-    font-size: 0.93rem; font-weight: 450;
+  .pdf__p { margin-top: 1rem; font-weight: 450; max-width: 62ch; }
+  .pdf__row {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.4rem, 3vw, 2.6rem);
+    margin-top: clamp(1.8rem, 3.5vw, 2.8rem);
+    align-items: start;
   }
-  .pdf__kinds li:last-child { border-bottom: 1px solid rgba(16, 16, 21, 0.12); }
-  .pdf__kinds li span {
-    font: 800 0.7rem/1.5 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--blue);
-  }
-  .pdf__note { margin-top: 1.1rem; color: var(--ink-2); max-width: 56ch; line-height: 1.6; font-weight: 450; font-size: 0.95rem; }
-
-  .pdf__media { position: relative; margin: 0; max-width: 400px; width: 100%; }
-  .pdf__block {
-    position: absolute; z-index: 0;
-    bottom: 2rem; left: -1.1rem;
-    width: 56%; height: 46%;
-    background: var(--blue);
-  }
-  .pdf__media img { position: relative; z-index: 1; width: 100%; border: 2px solid var(--ink9); background: #fff; }
-  .pdf__media figcaption {
-    position: relative; z-index: 1;
-    margin-top: 0.6rem;
-    font: 650 0.78rem/1.4 var(--font-sans);
-    display: inline-flex; align-items: center; gap: 0.5rem;
-  }
+  .pdf3 { margin: 0; }
+  .pdf3 img { width: 100%; display: block; border: 2px solid var(--ink9); background: #fff; }
+  .pdf3 figcaption { margin-top: 0.7rem; }
+  .pdf3__label { display: flex; align-items: center; gap: 0.45rem; font: 800 0.95rem/1.3 var(--font-sans); color: var(--ink9); }
+  .pdf3__desc { display: block; margin-top: 0.35rem; font-size: 0.86rem; font-weight: 450; line-height: 1.5; color: var(--ink-2); }
+  .pdf__note { margin-top: clamp(1.6rem, 3vw, 2.2rem); color: var(--ink-2); max-width: 70ch; line-height: 1.6; font-weight: 450; font-size: 0.95rem; }
 
   @media (max-width: 960px) {
     .pub__grid { grid-template-columns: 1fr; }
     .pub__media { justify-self: start; margin-top: 1rem; }
     .pub__block { right: auto; left: -0.9rem; top: -0.9rem; }
-    .pdf__grid { grid-template-columns: 1fr; }
-    .pdf__kinds li { grid-template-columns: 1fr; gap: 0.15rem; }
+  }
+  @media (max-width: 680px) {
+    .pdf__row { grid-template-columns: 1fr; max-width: 420px; }
   }
 </style>
 </BaseLayout>
