@@ -17,11 +17,18 @@ valid games (PGN).
 |---|---|
 | `ors-research.webp`, `ors-annotated.webp`, `ors-reading.webp`, `ors-desktop.webp` | Real **Opening Research Studio** screenshots (Mac), 1300–1600 px |
 | `ors-study.webp` | Real **ORS on iPad** — the *Ruy Lopez — Complete Guide (C60–C99)* research volume |
-| `cr-morphy.webp`, `cr-byrne.webp`, `cr-evergreen.webp` (1080×1440) | **Chess Replays** frames exported at native resolution from the genuine Chess Shorts video masters (1080×1920): Morphy–Duke Karl/Isouard 1858, Byrne–Fischer 1956, Anderssen–Dufresne 1852. Rendered 2026-12-03 with ffmpeg + cwebp, downscale-free crops |
-| `cr-lesson-ruy.webp` (1600×900) | Frame from the genuine Chess Replays *Ruy Lopez* opening-lesson master (1920×1080) |
-| `cr1–4.webp`, `chess-replays-still.webp` | Older, smaller Chess Replays frames — superseded on the homepage by the native-resolution exports above |
+| `ors-pdf-sheet.webp` (694×902) | Genuine **ORS PDF export** — a real Quick Study Sheet page (Caro-Kann Defence — White), cropped 2026-12-04 from a frame of the genuine `ORS-pdf-film-1080p.mp4` (ffmpeg, t≈13 s) and encoded with cwebp. ORS's three real `ExportKind` PDF exports: Quick Study Sheet, Full Repertoire Booklet, Revision Workbook (A4 / US Letter) |
+| `chess-replays-logo.png` (500×500) | **Genuine Chess Replays channel avatar** — the real @chessreplays101 YouTube channel logo (gold knight + wordmark). © Chess Replays / Whiteforge — own content |
+| `cr-live-1.jpg` … `cr-live-6.jpg` (1280×720) | **Real recent video thumbnails** from the @chessreplays101 YouTube channel, fetched 2026-12-04. © Chess Replays / Whiteforge — own content. 1: Abdusattorov vs Woodward, London Chess Classic 2026 (youtu.be/4UUSeRfvql4) · 2: Gukesh vs Sindarov, World Championship 2026 G8 (youtu.be/S7UHB-NEOy4) · 3: Woodward vs Gawain Jones, London Chess Classic 2026 (youtu.be/XEXSCKPttH0) · 4: Sindarov vs Gukesh, World Championship 2026 G7 (youtu.be/8Y6XAhpPp9M) · 5: Woodward vs Michael Adams, London Chess Classic 2026 (youtu.be/Mx6YwjCcrow) · 6: Aronian vs Gawain Jones, London Chess Classic 2026 (youtu.be/AC-mhLPrKYo) |
 | `chessshorts-home.webp` | Genuine **Chess Shorts** app screenshot |
 | (`/assets/tgtimer-*.webp`) | Genuine **TG Timer** app screenshots |
+
+### Unused (superseded, kept on disk only)
+| File | Status |
+|---|---|
+| `cr-morphy.webp`, `cr-byrne.webp`, `cr-evergreen.webp` (1080×1440) | **Unused** since 2026-12-04. PGN-rendered frames of historical games (Morphy–Duke Karl/Isouard 1858, Byrne–Fischer 1956, Anderssen–Dufresne 1852) produced with the Chess Shorts pipeline — mockups, not real channel uploads; replaced everywhere by the genuine `cr-live-*.jpg` channel thumbnails |
+| `cr-lesson-ruy.webp` (1600×900) | **Unused** — same mockup provenance as above |
+| `cr1–4.webp`, `chess-replays-still.webp` | **Unused** — older mockup frames, no longer referenced by any page |
 
 ## Audio / video
 | File | Music / source | Licence |

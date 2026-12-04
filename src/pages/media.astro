@@ -1,18 +1,29 @@
 ---
 // Media — Chess Replays brand page, Direction C.
 // Mirrors and expands the homepage's electric-blue Chess Replays band.
-// Genuine frames only (see /public/assets/img/CREDITS.md): real episodes of
-// Morphy–Duke Karl 1858, Byrne–Fischer 1956, Anderssen–Dufresne 1852,
-// and the Ruy Lopez opening lesson. No AI boards, no fabricated UI.
+// Genuine channel assets only (see /public/assets/img/CREDITS.md): the real
+// @chessreplays101 avatar (chess-replays-logo.png) and real recent video
+// thumbnails (cr-live-1..6.jpg) from the FIDE World Championship 2026 and the
+// London Chess Classic 2026, each linking to its video. No mockups, no AI.
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const yt = 'https://www.youtube.com/@chessreplays101';
 const ig = 'https://www.instagram.com/chessreplays/';
 const tt = 'https://www.tiktok.com/@chessreplays101';
+
+// Real recent videos from the channel — genuine thumbnails, real titles, live links.
+const videos = [
+  { img: 'cr-live-2.jpg', title: 'Gukesh vs Sindarov', meta: 'World Championship 2026 · Game 8', url: 'https://youtu.be/S7UHB-NEOy4' },
+  { img: 'cr-live-4.jpg', title: 'Sindarov vs Gukesh', meta: 'World Championship 2026 · Game 7', url: 'https://youtu.be/8Y6XAhpPp9M' },
+  { img: 'cr-live-1.jpg', title: 'Abdusattorov vs Woodward', meta: 'London Chess Classic 2026', url: 'https://youtu.be/4UUSeRfvql4' },
+  { img: 'cr-live-3.jpg', title: 'Woodward vs Gawain Jones', meta: 'London Chess Classic 2026', url: 'https://youtu.be/XEXSCKPttH0' },
+  { img: 'cr-live-5.jpg', title: 'Woodward vs Michael Adams', meta: 'London Chess Classic 2026', url: 'https://youtu.be/Mx6YwjCcrow' },
+  { img: 'cr-live-6.jpg', title: 'Aronian vs Gawain Jones', meta: 'London Chess Classic 2026', url: 'https://youtu.be/AC-mhLPrKYo' },
+];
 ---
 <BaseLayout
   title="Media"
-  description="Chess Replays — the biggest games in chess, from the latest World Championship to the all-time classics, replayed in minutes. 250+ videos on YouTube and Instagram."
+  description="Chess Replays — the FIDE World Championship 2026 and the London Chess Classic 2026, replayed move by move in minutes. 250+ videos on YouTube and Instagram."
   path="/media/"
 >
 <div class="md">
@@ -24,10 +35,10 @@ const tt = 'https://www.tiktok.com/@chessreplays101';
         <p class="kicker">Media · A Whiteforge brand</p>
         <h1 class="md-hero__h">Chess<br /><span class="hl">Replays</span></h1>
         <p class="lede md-hero__lede">
-          The biggest games in chess — the latest World Championship and major
-          events as they happen, alongside the all-time classics — replayed
-          move by move on a clean board, in minutes. New videos on YouTube and
-          Instagram, 250+ and counting.
+          The biggest games in chess, as they happen. Right now that means the
+          FIDE World Championship 2026 and the London Chess Classic 2026 —
+          replayed move by move on a clean board, in minutes. New videos on
+          YouTube and Instagram, 250+ and counting.
         </p>
         <div class="cta-row">
           <a class="cta cta--ink" href={yt} target="_blank" rel="noopener">Subscribe on YouTube</a>
@@ -35,29 +46,33 @@ const tt = 'https://www.tiktok.com/@chessreplays101';
         </div>
       </div>
 
-      <div class="md-hero__stage" aria-label="A Chess Replays episode">
+      <div class="md-hero__stage" aria-label="The latest Chess Replays video">
         <div class="md-stage__blue" aria-hidden="true"></div>
         <div class="md-stage__lime" aria-hidden="true"></div>
         <figure class="md-stage__frame">
-          <img src="/assets/img/cr-evergreen.webp" width="1080" height="1440"
-            alt="Chess Replays episode — the Evergreen Game, Anderssen against Dufresne, Berlin 1852"
-            loading="eager" fetchpriority="high" />
-          <figcaption><span class="tag tag--red">Series</span> The Evergreen Game — Berlin, 1852</figcaption>
+          <a href="https://youtu.be/S7UHB-NEOy4" target="_blank" rel="noopener">
+            <img src="/assets/img/cr-live-2.jpg" width="1280" height="720"
+              alt="Chess Replays video — Gukesh vs Sindarov, World Championship 2026, Game 8"
+              loading="eager" fetchpriority="high" />
+          </a>
+          <figcaption><span class="tag tag--red">Latest</span> Gukesh vs Sindarov — World Championship 2026, Game 8</figcaption>
         </figure>
+        <img class="md-stage__logo" src="/assets/img/chess-replays-logo.png" width="500" height="500"
+          alt="Chess Replays — the channel mark" loading="eager" />
       </div>
     </div>
   </section>
 
-  <!-- ░░ 2 · THE BLUE BAND — media wall ░░ -->
+  <!-- ░░ 2 · THE BLUE BAND — recent videos ░░ -->
   <section class="md-band sec--rule" id="watch">
     <div class="wrap">
       <div class="md-band__head" data-reveal>
-        <h2 class="md-band__h">Every move,<br />explained.</h2>
+        <h2 class="md-band__h">Every move,<br />as it happens.</h2>
         <div class="md-band__blurb">
           <p>
-            The latest tournaments and the games that shaped chess, replayed
-            move by move on a clean board — no commentary, just the game, in
-            minutes. 250+ videos and counting, free to watch, every day.
+            The FIDE World Championship 2026 and the London Chess Classic 2026,
+            replayed move by move on a clean board — no commentary, just the
+            game, in minutes. 250+ videos and counting, free to watch, every day.
           </p>
           <div class="md-band__links">
             <a class="cta cta--lime" href={yt} target="_blank" rel="noopener">Subscribe on YouTube</a>
@@ -69,23 +84,21 @@ const tt = 'https://www.tiktok.com/@chessreplays101';
         </div>
       </div>
 
-      <div class="md-band__frames" data-reveal>
-        <figure class="mframe mframe--morphy">
-          <img src="/assets/img/cr-morphy.webp" width="1080" height="1440"
-            alt="Chess Replays episode — Paul Morphy against Duke Karl and Count Isouard, Paris Opera, 1858" loading="lazy" />
-          <figcaption>Morphy at the Opera — Paris, 1858</figcaption>
-        </figure>
-        <figure class="mframe mframe--byrne">
-          <img src="/assets/img/cr-byrne.webp" width="1080" height="1440"
-            alt="Chess Replays episode — the Game of the Century, Byrne against Fischer, New York 1956" loading="lazy" />
-          <figcaption>The Game of the Century — New York, 1956</figcaption>
-        </figure>
-        <figure class="mframe mframe--still">
-          <img src="/assets/img/chess-replays-still.webp" width="760" height="1351"
-            alt="Chess Replays episode frame — a game in progress with the evaluation bar beside the board" loading="lazy" />
-          <figcaption>Live evaluation, every move</figcaption>
-        </figure>
+      <div class="md-videos" data-reveal>
+        {videos.map((v) => (
+          <a class="vcard" href={v.url} target="_blank" rel="noopener">
+            <img src={`/assets/img/${v.img}`} width="1280" height="720"
+              alt={`Chess Replays video — ${v.title}, ${v.meta.replace(' · ', ', ')}`} loading="lazy" />
+            <b>{v.title}</b>
+            <span>{v.meta}</span>
+          </a>
+        ))}
       </div>
+
+      <p class="md-band__after" data-reveal>
+        And between rounds, the all-time classics — Morphy, Fischer, Anderssen —
+        get the same treatment.
+      </p>
     </div>
   </section>
 
@@ -118,7 +131,7 @@ const tt = 'https://www.tiktok.com/@chessreplays101';
   /* ========== 1 · HERO ========== */
   .md-hero__grid {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
     gap: clamp(1.5rem, 4vw, 4rem);
     align-items: center;
     padding-block: clamp(2.4rem, 5.5vw, 5rem);
@@ -131,27 +144,35 @@ const tt = 'https://www.tiktok.com/@chessreplays101';
   }
   .md-hero__lede { margin-top: 1.5rem; max-width: 34rem; }
 
-  .md-hero__stage {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    grid-template-rows: repeat(12, minmax(0, 1fr));
-    aspect-ratio: 10 / 11;
-    min-height: 400px;
+  .md-hero__stage { position: relative; }
+  .md-stage__blue {
+    position: absolute; top: 0; right: 0;
+    width: 86%; height: 70%;
+    background: var(--blue);
   }
-  .md-stage__blue { grid-column: 4 / 13; grid-row: 1 / 9; background: var(--blue); }
-  .md-stage__lime { grid-column: 1 / 5; grid-row: 8 / 13; background: var(--lime); }
+  .md-stage__lime {
+    position: absolute; left: 0; bottom: 0;
+    width: 38%; height: 44%;
+    background: var(--lime);
+  }
   .md-stage__frame {
-    grid-column: 2 / 11; grid-row: 2 / 12; z-index: 2; margin: 0;
-    display: flex; flex-direction: column;
+    position: relative; z-index: 2;
+    margin: clamp(1.6rem, 3vw, 2.4rem) clamp(1rem, 2vw, 1.8rem) clamp(1.8rem, 3.2vw, 2.6rem) clamp(1.6rem, 3vw, 2.6rem);
   }
-  .md-stage__frame img { width: 100%; flex: 1; min-height: 0; object-fit: cover; border: 2px solid var(--ink9); }
+  .md-stage__frame a { display: block; }
+  .md-stage__frame img { width: 100%; display: block; border: 2px solid var(--ink9); }
   .md-stage__frame figcaption {
     margin-top: 0.5rem;
     font: 650 0.78rem/1.4 var(--font-sans);
     display: inline-flex; align-items: center; gap: 0.5rem;
     background: var(--bg); padding: 0.3rem 0.5rem 0.3rem 0;
-    align-self: flex-start;
+  }
+  .md-stage__logo {
+    position: absolute; z-index: 3;
+    left: clamp(0.2rem, 1vw, 0.8rem); bottom: clamp(4.6rem, 7vw, 5.4rem);
+    width: clamp(72px, 8vw, 108px); height: auto;
+    border-radius: 50%;
+    border: 2px solid var(--ink9);
   }
 
   /* ========== 2 · BLUE BAND ========== */
@@ -177,41 +198,29 @@ const tt = 'https://www.tiktok.com/@chessreplays101';
   }
   .md-band__minor:hover { opacity: 1; }
 
-  .md-band__frames {
+  /* Video cards — the channel's real 16:9 thumbnails, each linking to its video */
+  .md-videos {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    gap: 0 1rem;
-    align-items: start;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.2rem, 2.5vw, 1.8rem) clamp(1rem, 2vw, 1.4rem);
     margin-top: clamp(2.2rem, 4.5vw, 3.6rem);
   }
-  .mframe { min-width: 0; margin: 0; }
-  .mframe img { border: 2px solid var(--ink9); width: 100%; }
-  .mframe figcaption { margin-top: 0.5rem; font: 700 0.82rem/1.4 var(--font-sans); }
-  .mframe--morphy { grid-column: 1 / 5; margin-top: 2.4rem; }
-  .mframe--byrne { grid-column: 5 / 10; }
-  .mframe--byrne figcaption { font-size: 0.95rem; }
-  .mframe--still { grid-column: 10 / 13; margin-top: 4rem; }
-
-  .md-lesson {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: clamp(1.2rem, 2.5vw, 2.2rem);
-    align-items: center;
-    margin-top: clamp(2rem, 4vw, 3rem);
-    border: 2px solid var(--ink9);
-    background: #fff; color: var(--ink9);
-    transition: transform 0.12s ease;
-  }
-  .md-lesson:hover { transform: translateY(-2px); }
-  .md-lesson img { width: 100%; display: block; }
-  .md-lesson__text { padding: 1.1rem 1.4rem 1.1rem 0; font-size: 0.95rem; line-height: 1.55; }
-  .md-lesson__text b {
+  .vcard { display: block; min-width: 0; transition: transform 0.12s ease; }
+  .vcard:hover { transform: translateY(-2px); }
+  .vcard img { width: 100%; display: block; border: 2px solid var(--ink9); background: #000; }
+  .vcard b {
     display: block;
-    font: 800 0.66rem/1.4 var(--font-sans); letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--blue); margin-bottom: 0.4rem;
+    margin-top: 0.55rem;
+    font: 800 0.98rem/1.25 var(--font-sans); letter-spacing: -0.01em;
   }
-  .md-lesson__text i { display: block; font: 700 0.9rem/1.4 var(--font-sans); font-style: normal; margin-top: 0.6rem; }
-  .md-lesson:hover .md-lesson__text i { color: var(--blue); }
+  .vcard:hover b { color: var(--lime); }
+  .vcard span {
+    display: block;
+    margin-top: 0.15rem;
+    font: 650 0.78rem/1.4 var(--font-sans); letter-spacing: 0.04em;
+    opacity: 0.85;
+  }
+  .md-band__after { margin-top: 1.8rem; font-size: 0.95rem; font-weight: 450; opacity: 0.92; max-width: 56ch; }
 
   /* ========== 3 · FROM THE SAME STUDIO ========== */
   .md-make__grid {
@@ -240,17 +249,14 @@ const tt = 'https://www.tiktok.com/@chessreplays101';
   /* ========== responsive ========== */
   @media (max-width: 960px) {
     .md-hero__grid { grid-template-columns: 1fr; }
-    .md-hero__stage { max-width: 520px; }
+    .md-hero__stage { max-width: 560px; }
     .md-band__head { grid-template-columns: 1fr; gap: 1.4rem; }
-    .md-lesson { grid-template-columns: 1fr; }
-    .md-lesson__text { padding: 0 1.3rem 1.2rem; }
+    .md-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .md-make__grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
-    .md-hero__stage { min-height: 340px; }
-    .mframe--morphy { grid-column: 1 / 7; margin-top: 1.6rem; }
-    .mframe--byrne { grid-column: 7 / 13; margin-top: 0; }
-    .mframe--still { grid-column: 4 / 10; margin-top: 1rem; }
+    .md-videos { grid-template-columns: 1fr; }
+    .md-stage__logo { width: 64px; }
   }
 </style>
 </BaseLayout>
